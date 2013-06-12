@@ -1,9 +1,9 @@
-# Установка Dropbox в Ubuntu: графический интерфейс
+## Установка Dropbox в Ubuntu: графический интерфейс
 
 Просто зайти на страницу https://www.dropbox.com/downloading?os=lnx и следовать инструкциям.
 
 
-# Установка Dropbox в Ubuntu: командная строка, без X-ов
+## Установка Dropbox в Ubuntu: командная строка, без X-ов
 
 1. Установить пакет `python-gpgme` - это зависимость для проприетарного демона Dropbox:
     ```bash
@@ -49,17 +49,17 @@
 8. Запустим Dropbox “нормальной командой” (через скрипт `dropbox.py`): `./dropbox.py start`
 
 
-## Автозапуск дропбокса после перезагрузки
+### Автозапуск дропбокса после перезагрузки
 
 @todo
 
 
-## Дополнительные ссылки
+### Дополнительные ссылки
 * Инструкция [здесь](http://wiki.dropbox.com/TipsAndTricks/TextBasedLinuxInstall)
 * [Не нашел, как сделать Selective Sync?](http://forums.dropbox.com/topic.php?id=20966)
 
 
-# Обновление Dropbox в Ubuntu: графический интерфейс
+## Обновление Dropbox в Ubuntu: графический интерфейс
 
 **Тестировалось на Ubuntu 10.10 Desktop**
 
