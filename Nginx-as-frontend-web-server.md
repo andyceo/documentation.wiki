@@ -35,6 +35,7 @@ proxy_buffers           32 4k;
 user                    www-data;
 worker_processes        4;
 pid                     /var/run/nginx.pid;
+error_log               /var/log/nginx/error.log;
 
 events {
     use epoll;
