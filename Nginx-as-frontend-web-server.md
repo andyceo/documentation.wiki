@@ -248,3 +248,10 @@ server {
 #}
 #}
 ```
+
+## Ссылки ##
+
+  * http://sysoev.ru/nginx/links.html
+  * http://greenmice.info/ru/node/115
+  * http://adw0rd.ru/2009/nginx-and-apache-install/
+  * http://www.zalas.eu/setting-up-a-php-development-environment-with-nginx-on-ubuntu-1004
