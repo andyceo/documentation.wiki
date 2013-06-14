@@ -19,7 +19,7 @@ sudo aptitude install apache2 libapache2-mod-rpaf
   5. [**mime**](http://httpd.apache.org/docs/2.2/mod/mod_mime.html)
   6. [**reqtimeout**](http://httpd.apache.org/docs/2.2/mod/mod_reqtimeout.html) - для работы директивы `RequestReadTimeout`
   7. [**rewrite**](http://httpd.apache.org/docs/2.2/mod/mod_rewrite.html) - для работы директив RewriteXXX
-  8. **rpaf** - для передачи настоящего IP-адреса
+  8. [**rpaf**](http://stderr.net/apache/rpaf/) - для передачи настоящего IP-адреса
   9. [**status**](http://httpd.apache.org/docs/2.2/mod/mod_status.html|status) - для получения страницы со статусом веб-сервера (необязательно для работы приложений)
 
 Также могут потребоваться, в зависимости от ваших нужд, следующие модули:
