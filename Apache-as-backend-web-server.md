@@ -173,53 +173,6 @@ Listen 127.0.0.1:8080
 ```
 
 
-## Описание основных настроек ##
-
-Скажем пару слов о самых важных директивах настройки Apache:
-
-* [**ServerName**](http://httpd.apache.org/docs/2.2/mod/core.html#servername).
-    Эта директива может быть как на уровне настройки сервера, так и на уровне <VirtualHost>. Сейчас нас интересует уровень сервера. На уровне самого сервера, она определяет доменное имя (или IP) компьютера, на котором запускается Apache. Т.е. какое доменное имя использовать Apache`у самому по себе, когда еще не задан ни один виртуальный хост.
-
-    Директива нужна, чтобы настроить Apache на использование нужного нам доменного имени.
-
-    Многие, наверняка встречались со следующей мозолящей глаза ошибкой:
-
-        andyceo@dellicious:/etc/apache2$ sudo service apache2 restart
-         * Restarting web server apache2
-        apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1 for ServerName
-         ... waiting ..apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1 for ServerName
-
-        [ OK ]
-
-    Здесь нужно знать о [FQDN](http://ru.wikipedia.org/wiki/FQDN). FQDN - это Fully Qualified Domain Name, "полностью определённое имя домена", иногда сокращается до "полное имя домена" - имя домена, не имеющее неоднозначностей в определении. Применительно к `Apache`, когда он стартует, то пытается определить, какой домен у компьютера, на котором он запускается, и делает это через `fallback DNS resolve`. Если он не может этого определить, то возникает вышеуказанная ошибка и Apache использует IP-адрес в качестве своего ServerName.
-
-    Хорошую дискуссию об этой директиве и ошибке, вызываемой некорректным ее заданием на уровне сервера, ней можно почитать [тут](http://serverfault.com/questions/103426/apache2-could-not-reliably-determine-the-servers-fully-qualified-domain-name).
-
-    Ну а теперь главное. Т.к. мы настраиваем Apache в качестве бекенда, то он не должен принимать запросы извне вообще, и следовательно, не должен откликаться на FQDN компьютера. Чтобы этого достичь, в файле конфигурации Apache ''/etc/apache2/httpd.conf'' в самом начале прописываем:
-
-        ServerName localhost:8080
-
-    Теперь эта директива задана корректно, а за то, чтобы Apache никуда не смотрел и ничего более не слушал, кроме localhost, как раз отвечает следующая рассматриваемая нами директива NameVirtualHost.
-
-* [**NameVirtualHost**](http://httpd.apache.org/docs/2.2/mod/core.html#namevirtualhost)
-    @todo: описание директивы
-
-
-## Возможные проблемы ##
-
-* При перезагрузке/старте Apache пишет: **`apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1 for ServerName`**
-    Решение подробно описывается на этой странице в разделе "**Описание основных настроек**".
-* При работе nginx как фронтенда и Apache как бекенда, на 403 и 404 страницах до начала html-документа выдаются какие-то цифры/буквы, длиной 4 символа. Эта проблема носит название **`nginx http 1.1 protocol reverse-proxy`**
-
-  * [Как убрать мусор с 404 и 403 страниц drupal](http://bestblog.name/2010/08/kak-ubrat-musor-s-404-i-403-stranic-drupal/)
-  * [Посторонние символы при посещении не существующих страниц](http://drupal.ru/node/25750)
-  * [random hex characters when behind a proxy](http://drupal.org/node/355170)
-  * [nginx to nginx proxy header problem.](http://www.ruby-forum.com/topic/180597)
-  * [Замены для nginx (Web Sockets)](http://habrahabr.ru/blogs/webdev/96354/)
-  * [Использование nginx как reverse-proxy для увеличения производительности сервера](http://www.linux.org.ru/news/doc/1404227)
-  * [nginx не понимает chunked?](http://forum.searchengines.ru/archive/index.php/t-446551.html)
-
-
 ## Полезные ссылки ##
 
   * [Список директив Apache 2.x](http://httpd.apache.org/docs/2.2/mod/directives.html): здесь приводится список всех директив, которые доступны в стандартном дистрибутиве `Apache`. Для каждой директивы даётся краткое описание, а смысл всех терминов, использованных при этом, можно найти в Глоссарии терминов. Также доступно Краткое руководство по директивам, в котором приводится суммарная информация по всем директивам.
