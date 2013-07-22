@@ -51,6 +51,8 @@ git config --global core.pager "vim -"
 
 ## Основные команды GIT
 
+### Извлечение (клонирование) репозитория ###
+
   * Извлечь репозиторий полностью в папку (latest development version): `git clone путь-к-репозиторию папка-куда-извлечь`.
         ```bash
         git clone /home/alice/project myrepo
@@ -60,7 +62,13 @@ git config --global core.pager "vim -"
         git clone --depth 1 your_repo_url
         git clone --depth 1 git://phpmyadmin.git.sourceforge.net/gitroot/phpmyadmin/phpmyadmin pma.ruware.com
         ```
+
+### Обновление репозитория ###
+
   * Обновить (находясь в папке репозитория): `git pull`
+
+### Переключение между ветками, тегами, коммитами и т.п. ###
+
   * Извлечь определенную метку: `git checkout имя_метки`
   * Извлечь из ветки:
         ```bash
@@ -68,7 +76,13 @@ git config --global core.pager "vim -"
         git branch --track MAINT_3_3_5 origin/MAINT_3_3_5
         git checkout MAINT_3_3_5
         ```
+
+### Работа с логами ###
+
   *  Выводим ASCII-репрезентацию истории коммитов: `git log --graph`
+
+### Работа с удаленным репозиторием ###
+
   * Создание новой ветки на сервере: 
         ```bash
         # Создание удаленной ветки
@@ -88,7 +102,7 @@ git config --global core.pager "vim -"
         ```
 
 
-# Основные команды GIT - продоллжение #
+# Основные команды GIT - продолжение #
 
 git init - новый репозиторий git status - состояние: что было редактировано, что добавлено в индекс для коммита
 
