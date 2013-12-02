@@ -11,18 +11,114 @@
 
 # Настройка #
 
-В разделе `Network -> DHCP and DNS`, возможно, нужно будет снять галочку `Rebind protection` или задать исключения (у провайдера 2KOM иначе не работают ресурсы dc.2com.net, radio.2kom.ru и т.п. Также как обходной путь, можно узнать IP-адрес этих узлов на роутере, зайдя на него по ssh, и затем прописав этим доменам узнанный таким образом ip в разделе `Network -> Hostnames`. Источник: http://forum.2kom.ru/viewtopic.php?f=27&t=23686)
+  * **Настройка для провайдера 2KOM**. В разделе `Network -> DHCP and DNS`, возможно, нужно будет снять галочку `Rebind protection` или задать исключения (у провайдера 2KOM иначе не работают ресурсы dc.2com.net, radio.2kom.ru и т.п. Также как обходной путь, можно узнать IP-адрес этих узлов на роутере, зайдя на него по ssh, и затем прописав этим доменам узнанный таким образом ip в разделе `Network -> Hostnames`. Источник: http://forum.2kom.ru/viewtopic.php?f=27&t=23686)
+  * **Настройка доступа к роутеру по ключу**
+    * **Вариант 1**. Зайти на страницу `/admin/system/admin` и там в разделе `SSH Access`, в подразделе `SSH-Keys` добавить публичный ключ того компьютера, с которого планируется заходить на роутер. 
+    * **Вариант 2**. Документация доступна на странице [Dropbear public-key authentication HowTo](http://wiki.openwrt.org/doc/howto/dropbear.public-key.auth)
+            
+            ssh root@openwrt "echo $(cat ~/.ssh/id_rsa.pub) >>/etc/dropbear/authorized_keys;chmod 0600 /etc/dropbear/authorized_keys"
+        
+  * **Настройка удаленного доступа по SSH**
+    1. Сначала настраиваем сам демон SSH (в случае OpenWRT это dropbear): на странице `/admin/system/admin/` устанавливаем следующие значения:
+    
+            --Dropbear Instance--
+            Interface: unspecified
+            Port:22
+            Password authentication: Enabled
+            Allow root logins with password: Enabled
+            Gateway ports: Enabled
+            
+            --SSH-Keys--
+            ENTER-YOUR-SSH-KEYS
+        
+        Нажимаем Save&Apply.
+        
+    2. Затем нужно открыть порт для удаленного доступа по SSH: на странице `/admin/network/firewall/rules/` создаем правило для удаленного доступа к SSH-демону, чтобы файервол пропускал трафик к демону. Создаем `New forward rule`:
+            
+            --New forward rule--
+            Name: SSH
+            Source zone: wan
+            Destination zone: lan
 
-# Установка дополнительного софта #
-  * [Dynamic DNS](http://wiki.openwrt.org/doc/howto/ddns.client) ([dyndns.org](dyndns.org))
+        Жмем `Add&Edit`. Далее:
+            
+            Name: SSH
+            Restrict to address family: IPv4 only
+            Protocol: TCP
+            Match ICMP type: any
+            Source zone: wan
+            Source MAC address: any
+            Source address: any
+            Source port: any
+            Destination zone: Device (input)
+            Destination address: any
+            Destination port: 22
+            Action: accept
+    
+  * **Настройка удаленного доступа по WEB**
+    1. Устанавливаем пакет `luci-ssl` для поддержки SSL на странице управления пакетами `/admin/system/packages/`, или делаем это через консоль под рутом: 
+    
+            opkg install luci-ssl
+    
+    2. Открываем порт 443 для доступа к LUCI через Web: на странице `/admin/network/firewall/rules/` создаем правило для удаленного доступа к WEB-интерфейсу, чтобы файервол пропускал трафик к LUCI. Создаем `New forward rule`:
+
+            --New forward rule--
+            Name: WEB LUCI
+            Source zone: wan
+            Destination zone: lan
+
+        Жмем `Add&Edit`. Далее:
+            
+            Name: WEB LUCI
+            Restrict to address family: IPv4 only
+            Protocol: TCP
+            Match ICMP type: any
+            Source zone: wan
+            Source MAC address: any
+            Source address: any
+            Source port: any
+            Destination zone: Device (input)
+            Destination address: any
+            Destination port: 443
+            Action: accept
+           
+  * **Настройка удаленной файловой системы (@todo)**. Пока смотри https://forum.openwrt.org/viewtopic.php?id=36994  http://flux242.blogspot.de/2012/06/mount-webdav-resources-with-davfs-and.html  http://www.3open.org/d/openwrt/mount_opt_on_a_remote_filesystem
+  * **Защита внешних портов (22-SSH, 443-HTTPS),  от атак**
+    1. Устанавливаем пакет `iptables-mod-tarpit` (чтобы работал tarpit) и `iptables-mod-conntrack-extra` (чтобы работал match (-m) recent в правилах) на странице управления пакетами `/admin/system/packages/`, или делаем это через консоль под рутом: 
+    
+            opkg install iptables-mod-tarpit iptables-mod-conntrack-extra
+
+    2. Добавляем собственные правила для iptables на странице `/admin/network/firewall/custom/`:
+    
+            ################ TARPIT secure the SSH 22 port: START ################
+            # see https://forum.openwrt.org/viewtopic.php?id=35154
+            iptables -N ssh_flood
+            iptables -A ssh_flood -i eth1 -j RETURN
+            iptables -A ssh_flood -p tcp -m recent --name SSH --update --seconds 300 --hitcount 1 -j TARPIT
+            iptables -A ssh_flood -p tcp -m recent --name SSH --set
+            iptables -I zone_wan_forward -p tcp -m tcp --dport 22 -m state --state NEW -j ssh_flood
+            ################# TARPIT secure the SSH 22 port: END #################
+            
+            ############## TARPIT secure the HTTPS 443 port: START ###############
+            # see https://forum.openwrt.org/viewtopic.php?id=35154
+            iptables -N https_flood
+            iptables -A https_flood -i eth1 -j RETURN
+            iptables -A https_flood -p tcp -m recent --name HTTPS --update --seconds 300 --hitcount 1 -j TARPIT
+            iptables -A https_flood -p tcp -m recent --name HTTPS --set
+            iptables -I zone_wan_forward -p tcp -m tcp --dport 443 -m state --state NEW -j https_flood
+            ############### TARPIT secure the HTTPS 443 port: END ################
+         
+  * **Настройка VPN (@todo)**
+  * **Настройка [Dynamic DNS](http://wiki.openwrt.org/doc/howto/ddns.client) (На примере сервиса [dyndns.org](dyndns.org))**
     1. В разделе `Software` обновить список софта
     2. Поставить пакет `luci-app-ddns`. Этот пакет дополнительно поставит основной пакет `ddns-scripts`, его настройки лежат в `/etc/config/ddns`. После настройки через графический интерфейс можно удалить пакет `luci-app-ddns` (а можно было его и вообще не устанавливать - это просто интерфейс для удобной записи конфига для `ddns-scripts`, который и делает всю работу)
-  * htop
-    1. В разделе `Software` обновить список софта
-    2. Поставить пакет `htop`.
-
+  * **Установка и настройка различных полезных утилит**
+      * **htop**
+        1. В разделе `Software` обновить список софта
+        2. Поставить пакет `htop`.
 
 # Ссылки #
   * http://wiki.openwrt.org/toh/d-link/dir-615#installation
   * http://we.easyelectronics.ru/Lifelover/prevraschaem-nedorogoy-router-v-domashniy-server.html
-
+  * http://autohome.org.ua/12-openwrt/14-otkrytie-dostupa-na-openwrt-iz-interneta
+  * https://forum.openwrt.org/viewtopic.php?id=35154
