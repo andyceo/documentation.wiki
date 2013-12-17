@@ -14,3 +14,4 @@
     * [etckeeper](etckeeper)
     * [OpenWRT](OpenWRT)
     * [LVM](LVM)
+    * [Ansible](Ansible)
