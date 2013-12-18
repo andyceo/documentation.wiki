@@ -15,4 +15,4 @@
     * [OpenWRT](OpenWRT)
     * [LVM](LVM)
     * [Ansible](Ansible)
-    * [logrotate](logrotate)
+    * [logrotate](wiki/logrotate)
