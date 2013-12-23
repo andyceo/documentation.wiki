@@ -1,0 +1,39 @@
+Ссылки
+
+
+MySQL:
+
+  * http://toly-blog.ru/programming/python-recepty-druzhim-python-i-mysql/
+  * http://python.su/blog/public/2008/09/17/dostup-k-bazam-dannyih-python-and-mysql/
+
+Скачивание страниц:
+
+  * http://python.su/forum/viewtopic.php?id=6907
+  * http://whiteglasses.livejournal.com/112996.html
+  * http://blenderartists.org/forum/showthread.php?204431-Python-3-URLlib()
+
+Классы и ООП
+
+  * http://www.ibm.com/developerworks/ru/library/l-python_part_6/index.html
+
+Регулярки:
+
+  * http://ru.wikisource.org/wiki/%D0%9F%D0%BE%D0%B3%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_Python_3_(%D0%9F%D0%B8%D0%BB%D0%B3%D1%80%D0%B8%D0%BC)/%D0%A0%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F
+  * http://docs.python.org/py3k/library/re.html
+  * http://www.linux.org.ru/forum/development/3804180
+
+bpython и python3 по умолчанию
+
+  * http://groups.google.com/group/bpython/browse_thread/thread/5dc4d455e8e5287e#
+  * http://otvety.google.ru/otvety/thread?tid=220fab22d6f36357&pli=1
+
+демон или служба на python в windows
+
+  * http://xgu.ru/wiki/Python#.D0.9A.D0.B0.D0.BA_.D1.81.D0.BE.D0.B7.D0.B4.D0.B0.D1.82.D1.8C_.D0.BF.D1.80.D0.BE.D0.B3.D1.80.D0.B0.D0.BC.D0.BC.D1.83-.D0.B4.D0.B5.D0.BC.D0.BE.D0.BD.3F
+  * http://ru.w3support.net/index.php?db=so&id=32404
+
+трейдинг на python
+
+  * http://pypi.python.org/pypi/marketwizard (оно же http://marketwizard.algomarkets.ru/moin.wsgi/MarketWizard, http://marketwizard.algomarkets.ru/moin.wsgi/%D0%A3%D1%87%D0%B5%D0%B1%D0%BD%D0%B8%D0%BA, также: http://www.ux.ua/a1493/?nt=102, http://www.linuxformat.ru/free-projects/marketwizard.phtml)
+  * http://sourceforge.net/projects/itrade/
+  * http://ta-lib.org/hdr_lnk.html

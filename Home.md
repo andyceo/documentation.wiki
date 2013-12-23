@@ -1,18 +1,21 @@
-* [Веб-серверы](Web Servers)
+* Языки программмирования
+    * [PHP](PHP/wiki)
+    * [Python](Python/wiki)
+* [Веб-серверы](Web Servers/wiki)
 * Базы данных и поиск, индексация
-    * [MySQL](MySQL)
-    * [Sphinx](Sphinx)
+    * [MySQL](MySQL/wiki)
+    * [Sphinx](Sphinx/wiki)
 * Системы контроля версий
-    * [Git](Git)
-    * [Gitosis](Gitosis)
+    * [Git](Git/wiki)
+    * [Gitosis](Gitosis/wiki)
 * Сеть
-    * [SSH](SSH)
+    * [SSH](SSH/wiki)
 * Drupal
-    * [Drush](Drush)
+    * [Drush](Drush/wiki)
 * Разное
-    * [Dropbox](Dropbox)
-    * [etckeeper](etckeeper)
-    * [OpenWRT](OpenWRT)
-    * [LVM](LVM)
-    * [Ansible](Ansible)
-    * [logrotate](wiki/logrotate)
+    * [Dropbox](Dropbox/wiki)
+    * [etckeeper](etckeeper/wiki)
+    * [OpenWRT](OpenWRT/wiki)
+    * [LVM](LVM/wiki)
+    * [Ansible](Ansible/wiki)
+    * [logrotate](logrotate/wiki)
