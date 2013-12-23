@@ -1,9 +1,16 @@
 * Языки программмирования
     * [PHP](wiki/PHP)
-        * [XHProf](wiki/XHProf)
-        * [XDebug](wiki/XDebug)
-        * [Pinba](wiki/Pinba)
-        * [Downgrade PHP to 5.2.x on Ubuntu 10.04](wiki/Downgrade-PHP-to-5.2.x-on-Ubuntu-10.04)
+        * Отладчики, профилировщики
+            * [XHProf](wiki/XHProf)
+            * [XDebug](wiki/XDebug)
+            * [Pinba](wiki/Pinba)
+        * Опкодеры (opcode), акселераторы PHP
+            * [APC](wiki/APC)
+            * [eaccelerator](wiki/eaccelerator)
+            * [Zend Optimiser+](wiki/Zend-Optimiser+)
+        * Разное
+            * [Downgrade PHP to 5.2.x on Ubuntu 10.04](wiki/Downgrade-PHP-to-5.2.x-on-Ubuntu-10.04)
+            * [PHP GD libraries on Ubuntu 8.04.md](wiki/PHP-GD-libraries-on-Ubuntu-8.04.md)
     * [Python](wiki/Python)
 * [Веб-серверы](wiki/Web Servers)
 * Базы данных и поиск, индексация
