@@ -1,0 +1,2 @@
+- http://habrahabr.ru/blogs/php/129042/
+- pinba.ru

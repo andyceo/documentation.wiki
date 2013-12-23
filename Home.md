@@ -1,5 +1,9 @@
 * Языки программмирования
     * [PHP](PHP/wiki)
+        * [XHProf](XHProf/wiki)
+        * [XDebug](XDebug/wiki)
+        * [Pinba](Pinba/wiki)
+        * [Downgrade PHP to 5.2.x on Ubuntu 10.04](Downgrade-PHP-to-5.2.x-on-Ubuntu-10.04/wiki)
     * [Python](Python/wiki)
 * [Веб-серверы](Web Servers/wiki)
 * Базы данных и поиск, индексация

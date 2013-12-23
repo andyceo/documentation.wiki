@@ -1,0 +1,2 @@
+- http://devzone.zend.com/1139/profiling-php-applications-with-xdebug/
+- http://inroot.ru/2010-09/profiling-wit-xdebug.html
