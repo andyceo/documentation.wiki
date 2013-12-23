@@ -23,6 +23,7 @@
     * [SSH](wiki/SSH)
 * Drupal
     * [Drush](wiki/Drush)
+    * [Drupal 8](wiki/Drupal-8)
 * Разное
     * [Dropbox](wiki/Dropbox)
     * [etckeeper](wiki/etckeeper)
