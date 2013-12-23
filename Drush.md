@@ -1,4 +1,4 @@
-# Drush - the Drupal Shell #
+Drush - the Drupal Shell
 
 
 ## Применимые версии ##
