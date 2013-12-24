@@ -156,20 +156,28 @@ lsmod | grep capability
 
 Две ошибки происходят при логине пользователя, после настройки vsftpd по вышеприведенной инструкции:
 
-  - '' libgcc_s.so.1 must be installed for pthread_cancel to work'' - решается установкой libpam-ldap: <code bash>sudo aptitude install libpam-ldap</code> Настроить его надо так:<code>
-LDAP server Uniform Resource Identifier: <--  ENTER
-Distinguished name of the search base: <-- ENTER
-LDAP version to use: <-- 3
-Make local root Database admin: <-- Yes
-Does the LDAP database require login?  <-- No
-LDAP account for root: <-- ENTER
-LDAP root account password: <-- ldaprootpw
-</code> Ссылка: http://www.howtoforge.com/virtual-hosting-with-vsftpd-and-mysql-on-ubuntu-12.04
-  - После устранения вышестоящей ошибки, появится такая: ''500 OOPS: vsftpd: refusing to run with writable root inside chroot ()''. Устраняется тем, что надо установить папке пользователя права root, а внутри нее уже можно создавать другие папки, с правами vsftpd-пользователя:<code bash>
-chown root:root /home/vsftpd/testuser
-mkdir /home/vsftpd/testuser/downloads
-chown vsftpd:nogroup /home/vsftpd/testuser/downloads
-</code> Ссылка: http://huinn.wordpress.com/2012/09/16/vsftpd-with-mysql-virtual-users/
+  - `libgcc_s.so.1 must be installed for pthread_cancel to work` - решается установкой `libpam-ldap`:
+
+        sudo aptitude install libpam-ldap
+
+    Настроить его надо так:
+
+        LDAP server Uniform Resource Identifier: <--  ENTER
+        Distinguished name of the search base: <-- ENTER
+        LDAP version to use: <-- 3
+        Make local root Database admin: <-- Yes
+        Does the LDAP database require login?  <-- No
+        LDAP account for root: <-- ENTER
+        LDAP root account password: <-- ldaprootpw
+
+    Ссылка: http://www.howtoforge.com/virtual-hosting-with-vsftpd-and-mysql-on-ubuntu-12.04
+  - После устранения вышестоящей ошибки, появится такая: `500 OOPS: vsftpd: refusing to run with writable root inside chroot ()`. Устраняется тем, что надо установить папке пользователя права root, а внутри нее уже можно создавать другие папки, с правами vsftpd-пользователя:
+
+        chown root:root /home/vsftpd/testuser
+        mkdir /home/vsftpd/testuser/downloads
+        chown vsftpd:nogroup /home/vsftpd/testuser/downloads
+
+    Ссылка: http://huinn.wordpress.com/2012/09/16/vsftpd-with-mysql-virtual-users/
 
 ## Ссылки ##
 
