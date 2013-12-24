@@ -13,6 +13,9 @@
             * [PHP GD libraries on Ubuntu 8.04.md](wiki/PHP-GD-libraries-on-Ubuntu-8.04)
     * [Python](wiki/Python)
 * [Веб-серверы](wiki/Web Servers)
+* FTP-серверы
+    * [vsftpd](wiki/vsftpd)
+    * [Proftpd](wiki/Proftpd)
 * Базы данных и поиск, индексация
     * [MySQL](wiki/MySQL)
     * [Sphinx](wiki/Sphinx)
