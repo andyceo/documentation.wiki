@@ -30,6 +30,9 @@
 * Hardware
     * [Видеокарта](wiki/Videocard)
     * [3g-модем](wiki/3gmodem)
+* Нагрузочное тестирование
+    * [Siege](wiki/Siege)
+    * [Yandex.Tank](wiki/YandexTank)
 * Разное
     * [Dropbox](wiki/Dropbox)
     * [etckeeper](wiki/etckeeper)
