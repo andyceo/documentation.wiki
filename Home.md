@@ -27,6 +27,9 @@
 * Drupal
     * [Drush](wiki/Drush)
     * [Drupal 8](wiki/Drupal-8)
+* Hardware
+    * [Видеокарта](wiki/Videocard)
+    * [3g-модем](wiki/3gmodem)
 * Разное
     * [Dropbox](wiki/Dropbox)
     * [etckeeper](wiki/etckeeper)
