@@ -40,3 +40,4 @@
     * [LVM](wiki/LVM)
     * [Ansible](wiki/Ansible)
     * [logrotate](wiki/logrotate)
+    * [Midnight Commander](wiki/mc)
