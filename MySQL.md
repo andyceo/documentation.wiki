@@ -1,4 +1,4 @@
-**_Протестировано под Ubuntu 8.04 и Ubuntu 10.04._**
+**Протестировано под Ubuntu 8.04 и Ubuntu 10.04.**
 
 
 ## Установка mysql ##
@@ -6,44 +6,7 @@
     sudo aptitude install mysql-server mysql-client
 
 
-## Обновление с помошью dotdeb.org ##
-
-Что получилось?
-Запуск 
-
-    sudo aptitude dist-upgrade
-
-попытался обновить мне `mysql-server`, но:
-
-    invoke-rc.d: initscript mysql, action "start" failed.
-    dpkg: error processing mysql-server-5.1 (--configure):
-     subprocess post-installation script returned error exit status 1
-    dpkg: dependency problems prevent configuration of mysql-server:
-     mysql-server depends on mysql-server-5.1; however:
-      Package mysql-server-5.1 is not configured yet.
-    dpkg: error processing mysql-server (--configure):
-     dependency problems - leaving unconfigured
-    Errors were encountered while processing:
-     mysql-server-5.1
-     mysql-server
-
-Это произошло потому, что нужно было избавиться от пакета `mysql-common` через `purge` (и все зависимые от него пакеты), а затем с чистого листа установить `mysql-server`:
-
-    sudo aptitude purge mysql-common
-
-Если спросит про другие пакеты, которые тоже надо удалить, соглашайтесь!!!
-
-ВНИМАНИЕ! Это все мне также удалило `proftpd`, и `proftpd-mysql` (надо ставить заново).
-
-Также перестал работать `cacti` и версия `mysql-server` отличается от версии `mysql-client`.
-
-ВНИМАНИЕ! Файл настроек `/etc/my.cnf` обнулился (ведь мы сделали `purge`, поэтому нужен бэкап настроек). Однако не забыть убрать упоминание о BerkeleyDB!! а то будет ошибка.
-
-**Источники:**
-* [dpkg: error processing mysql-server (--configure)](http://ubuntuforums.org/showthread.php?t=873171)
-* [Mysql fails to install after "aptitude purge mysql-server --purge-unused"](http://www.linux-archive.org/debian-user/108744-mysql-fails-install-after-aptitude-purge-mysql-server-purge-unused.html)
-
-## Установка mysql ##
+## Настройка mysql ##
 
 Ограничение на количество открываемых файлов накладывает операционная система. http://dev.mysql.com/doc/refman/5.1/en/table-cache.html
 
@@ -163,10 +126,6 @@
     #
     !includedir /etc/mysql/conf.d/
 
-Ссылка на файл настройки MySQL на сервере `hyperion`: https://bitbucket.org/andyceo/hyperion/src/master/mysql/my.cnf
-
-## Тонкая настройка mysql ##
-
 ### MyISAM ###
 
 Раздел в разработке.
@@ -185,6 +144,14 @@ WHERE engine='InnoDB') A,(SELECT 2 Power1024) B;
   * **innodb_flush_method** = O_DSYNC (обычно - другой параметр. посоветовал Панов)
 
 Ссылки: http://maxq.ru/lib/53/
+
+## Импорт в бд ##
+
+    mysql -u km -ppassword DBName  < dump.sql
+
+Ссылки:
+
+  http://dhampik.ru/blog/import-mysql-dump
 
 ## Работа с большими дампами ##
 
@@ -285,3 +252,41 @@ PS: Также можно использовать `split` (http://philipp.cuntz
 * http://ubuntu.flowconsult.at/en/mysql-set-change-reset-root-password/
 * http://www.thegeekstuff.com/2009/07/change-reset-mysql-root-password-on-unix-linux/
 * http://www.opennet.ru/tips/info/606.shtml
+
+
+## Обновление с помошью dotdeb.org ##
+
+Что получилось?
+Запуск 
+
+    sudo aptitude dist-upgrade
+
+попытался обновить мне `mysql-server`, но:
+
+    invoke-rc.d: initscript mysql, action "start" failed.
+    dpkg: error processing mysql-server-5.1 (--configure):
+     subprocess post-installation script returned error exit status 1
+    dpkg: dependency problems prevent configuration of mysql-server:
+     mysql-server depends on mysql-server-5.1; however:
+      Package mysql-server-5.1 is not configured yet.
+    dpkg: error processing mysql-server (--configure):
+     dependency problems - leaving unconfigured
+    Errors were encountered while processing:
+     mysql-server-5.1
+     mysql-server
+
+Это произошло потому, что нужно было избавиться от пакета `mysql-common` через `purge` (и все зависимые от него пакеты), а затем с чистого листа установить `mysql-server`:
+
+    sudo aptitude purge mysql-common
+
+Если спросит про другие пакеты, которые тоже надо удалить, соглашайтесь!!!
+
+ВНИМАНИЕ! Это все мне также удалило `proftpd`, и `proftpd-mysql` (надо ставить заново).
+
+Также перестал работать `cacti` и версия `mysql-server` отличается от версии `mysql-client`.
+
+ВНИМАНИЕ! Файл настроек `/etc/my.cnf` обнулился (ведь мы сделали `purge`, поэтому нужен бэкап настроек). Однако не забыть убрать упоминание о BerkeleyDB!! а то будет ошибка.
+
+**Источники:**
+* [dpkg: error processing mysql-server (--configure)](http://ubuntuforums.org/showthread.php?t=873171)
+* [Mysql fails to install after "aptitude purge mysql-server --purge-unused"](http://www.linux-archive.org/debian-user/108744-mysql-fails-install-after-aptitude-purge-mysql-server-purge-unused.html)
