@@ -92,6 +92,7 @@
     
             ################ TARPIT secure the SSH 22 port: START ################
             # see https://forum.openwrt.org/viewtopic.php?id=35154
+            # see https://github.com/andyceo/documentation/wiki/OpenWRT
             iptables -N ssh_flood
             iptables -A ssh_flood -i eth1 -j RETURN
             iptables -A ssh_flood -p tcp -m recent --name SSH --update --seconds 300 --hitcount 1 -j TARPIT
@@ -101,6 +102,7 @@
             
             ############## TARPIT secure the HTTPS 443 port: START ###############
             # see https://forum.openwrt.org/viewtopic.php?id=35154
+            # see https://github.com/andyceo/documentation/wiki/OpenWRT
             iptables -N https_flood
             iptables -A https_flood -i eth1 -j RETURN
             iptables -A https_flood -p tcp -m recent --name HTTPS --update --seconds 300 --hitcount 1 -j TARPIT
