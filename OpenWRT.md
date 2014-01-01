@@ -109,7 +109,9 @@
             iptables -A https_flood -p tcp -m recent --name HTTPS --set
             iptables -I zone_wan_forward -p tcp -m tcp --dport 443 -m state --state NEW -j https_flood
             ############### TARPIT secure the HTTPS 443 port: END ################
-         
+
+       Необходимо перезапустить сеть после внесенных изменений, или просто перезагрузить роутер.
+
   * **Настройка VPN (@todo)**
   * **Настройка [Dynamic DNS](http://wiki.openwrt.org/doc/howto/ddns.client) (На примере сервиса [dyndns.org](dyndns.org))**
     1. В разделе `Software` обновить список софта
