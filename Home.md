@@ -12,7 +12,7 @@
             * [Downgrade PHP to 5.2.x on Ubuntu 10.04](wiki/Downgrade-PHP-to-5.2.x-on-Ubuntu-10.04)
             * [PHP GD libraries on Ubuntu 8.04.md](wiki/PHP-GD-libraries-on-Ubuntu-8.04)
     * [Python](wiki/Python)
-* [Веб-серверы](wiki/Web Servers)
+* [Веб-серверы](wiki/webservers/Web Servers)
 * FTP-серверы
     * [vsftpd](wiki/vsftpd)
     * [Proftpd](wiki/Proftpd)
