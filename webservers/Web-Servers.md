@@ -1,11 +1,11 @@
 Есть несколько сценариев разворачивания веб-сервера.
 
-1. [Apache как единственный сервер (standalone)](Apache as standalone web server)
-2. Nginx как единственный сервер (standalone)
-3. Nginx как проксирующий сервер (frontend), Apache как бекенд (backend)
+1. [Apache как единственный сервер (standalone)](Apache as standalone web server): **apache_standalone**
+2. Nginx как единственный сервер (standalone): **nginx_standalone**
+3. Nginx как проксирующий сервер (frontend), Apache как бекенд (backend): **nginx_apache**
     1. [Установка Apache как backend](Apache as backend web server)
     2. [Установка nginx как frontend](Nginx as frontend web server)
-4. Varnish как проксирующий сервер (frontend), в качестве бекендов - nginx или Apache.
+4. Varnish как проксирующий сервер (frontend), Apache как бекенд (backend): **varnish_apache**
 
 
 Также полезные страницы на эти темы:
