@@ -1,4 +1,4 @@
-# Установка #
+## Установка ##
 
   1. Воткнуть провод от интернета в роутер. Подключить роутер к компьютеру по кабелю. Настроить компьютер на статический IP-адрес 192.168.0.2
   2. Перевести роутер в сервисный режим. Для этого: выключить роутер; нажать и удерживать кнопку резет; при нажатой кнопке резет включить у роутера питание; примерно через 10-20 секунд удерживания резета, индикатор включения будет мигать ораньжевым - то что надо.
@@ -9,7 +9,7 @@
   7. После, обновить список пакетов в ssh: ''opkg update'' или через web-интерфейс.
   8. Настроить беспроводную сеть. Собственно, все...
 
-# Настройка #
+## Настройка ##
 
   * **Настройка для провайдера 2KOM**. В разделе `Network -> DHCP and DNS`, возможно, нужно будет снять галочку `Rebind protection` или задать исключения (у провайдера 2KOM иначе не работают ресурсы dc.2com.net, radio.2kom.ru и т.п. Также как обходной путь, можно узнать IP-адрес этих узлов на роутере, зайдя на него по ssh, и затем прописав этим доменам узнанный таким образом ip в разделе `Network -> Hostnames`. Источник: http://forum.2kom.ru/viewtopic.php?f=27&t=23686)
   * **Настройка доступа к роутеру по ключу**
@@ -121,7 +121,16 @@
         1. В разделе `Software` обновить список софта
         2. Поставить пакет `htop`.
 
-# Ссылки #
+## Настройка файерволла ##
+
+* http://wiki.openwrt.org/ru/doc/uci/firewall
+* https://forum.openwrt.org/viewtopic.php?id=35154
+* https://forum.openwrt.org/viewtopic.php?id=10417
+* https://forum.openwrt.org/viewtopic.php?id=27766 - вроде работает совет, но ничего не логирует: https://forum.openwrt.org/viewtopic.php?pid=131675#p131675
+* https://forum.openwrt.org/viewtopic.php?id=32685
+* https://forum.openwrt.org/viewtopic.php?id=7493
+
+## Ссылки ##
   * http://wiki.openwrt.org/toh/d-link/dir-615#installation
   * http://we.easyelectronics.ru/Lifelover/prevraschaem-nedorogoy-router-v-domashniy-server.html
   * http://autohome.org.ua/12-openwrt/14-otkrytie-dostupa-na-openwrt-iz-interneta
