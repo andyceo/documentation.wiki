@@ -1,6 +1,6 @@
 Есть несколько сценариев разворачивания веб-сервера.
 
-1. [Apache как единственный сервер (standalone)](Apache as standalone web server): **apache_standalone**
+1. **apache_standalone**: [Apache как единственный сервер (standalone)](Apache as standalone web server)
 2. Nginx как единственный сервер (standalone): **nginx_standalone**
 3. Nginx как проксирующий сервер (frontend), Apache как бекенд (backend): **nginx_apache**
     1. [Установка Apache как backend](Apache as backend web server)
