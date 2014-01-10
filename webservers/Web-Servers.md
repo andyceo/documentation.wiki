@@ -1,11 +1,11 @@
 Есть несколько сценариев разворачивания веб-сервера.
 
-1. **apache_standalone**: [Apache как единственный сервер (standalone)](Apache as standalone web server)
-2. Nginx как единственный сервер (standalone): **nginx_standalone**
-3. Nginx как проксирующий сервер (frontend), Apache как бекенд (backend): **nginx_apache**
+1. ****. Данная страница описывает оптимальную конфигурацию веб-сервера Apache2 в Ubuntu, когда он используется в качестве единственного, основного веб-сервера.
+2. **nginx_standalone**: Nginx как единственный сервер (standalone)
+3. **nginx_apache**: Nginx как проксирующий сервер (frontend), Apache как бекенд (backend)
     1. [Установка Apache как backend](Apache as backend web server)
     2. [Установка nginx как frontend](Nginx as frontend web server)
-4. Varnish как проксирующий сервер (frontend), Apache как бекенд (backend): **varnish_apache**
+4. **varnish_apache**: Varnish как проксирующий сервер (frontend), Apache как бекенд (backend)
 
 
 Также полезные страницы на эти темы:
