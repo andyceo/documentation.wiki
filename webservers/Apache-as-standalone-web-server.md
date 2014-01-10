@@ -5,13 +5,11 @@
 ## Инструкция ##
 
 1. Файл `standalone.conf` нужно положить в папку `/etc/apache2/conf_available/`
-
 2. Подключить его командой
 
         sudo a2enconf standalone
 
 3. Поправить остальную конфигурацию Апача так, как вам необходимо
-
 4. Перезапустить Apache
 
         sudo service apache2 restart

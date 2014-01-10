@@ -1,7 +1,7 @@
-**Инструкция проверена и работает в Ubuntu 10.04 LTS, Ubuntu 12.04 LTS.**
+**Инструкция действительна для Ubuntu 13.10 и Apache 2.4.**
 
 
-## Установка ##
+## Установка необходимых модулей ##
 
 ```bash
 sudo aptitude install apache2 libapache2-mod-rpaf
@@ -44,52 +44,61 @@ sudo a2enmod alias authz_host dir env mime php5 python reqtimeout rewrite rpaf s
 
 ## Настройка Apache ##
 
-_Нужно изменять только те конфигурационные файлы, что описаны ниже! Если файла нет - значит создать. Пути к файлам заданы относительно основной папки с настройками `Apache` (обычно это `/etc/apache2`). Если про тот или иной файл ничего не сказано - значит оставить его как есть, без изменений._
+*Нужно изменять только те конфигурационные файлы, что описаны ниже! Если файла нет - значит создать. Пути к файлам заданы относительно основной папки с настройками `Apache` (обычно это `/etc/apache2`). Если про тот или иной файл ничего не сказано - значит оставить его как есть, без изменений.*
+
+1. Скопировать файл `backend.conf` в `/etc/apache2/conf-available`
+2. Подключить конфигурацию
+
+        sudo a2enconf backend
+
+3. В файле `ports.conf` изменить Listen и NameVirtualHost *(deprecated!)* на те ip и порты, куда вы определили. Обычно ограничивают апач так, чтобы он принимал запросы только с локалхоста:
+
+        NameVirtualHost 127.0.0.1:8080 # deprecated
+        Listen 127.0.0.1:8080
+
+4. В файле `/etc/apache2/sites-available/000-default.conf` изменить VirtualHost в соответствии с предыдущим пунктом про `ports.conf`. Например, сделать так:
+
+        <VirtualHost 127.0.0.1:8080>
+        
+        ...
+        
+        </VirtualHost>
+        
+5. Перезапустить Apache
+
+        sudo service apache2 restart
 
 
-### Файл конфигурации `httpd.conf` ###
+### Файл конфигурации `backend.conf` ###
 
 ```apache
-ServerName localhost:8080
+ServerName localhost
 
 Timeout 5
 KeepAlive Off
-
+MaxKeepAliveRequests 16
+KeepAliveTimeout 4
 HostnameLookups Off
 ServerTokens Prod
 ServerSignature Off
 ServerAdmin andyceo@yandex.ru
 
-<Files ~ "^\.ht">
-    Order allow,deny
-    Deny from all
-    Satisfy all
-</Files>
-
-
-###########Env module settings for nginx##########
-<IfModule env_module>
-    SetEnv force-no-vary
-    SetEnv downgrade-1.0
-</IfModule>
-#############End Env for nginx settings###########
-
 
 ################MPM Settings Section##############
 <IfModule mpm_prefork_module>
     StartServers          2
+    MaxClients           20
     MinSpareServers       2
     MaxSpareServers       5
-    MaxClients           20
     MaxRequestsPerChild   0
 </IfModule>
 
 <IfModule mpm_worker_module>
     StartServers          2
+    MaxClients           20
     MinSpareThreads       5
     MaxSpareThreads      10
     ThreadsPerChild      25
-    MaxClients           20
     MaxRequestsPerChild   0
 </IfModule>
 
@@ -104,72 +113,31 @@ ServerAdmin andyceo@yandex.ru
 ################End of MPM Settings Section##############
 
 
-###################RPAF Settings########################
+
+###########################################################
+################## BACKEND-ONLY SECTION ###################
+###########################################################
+
+###########Env module settings for nginx##########
+<IfModule env_module>
+    SetEnv force-no-vary
+    SetEnv downgrade-1.0
+</IfModule>
+#############End Env for nginx settings###########
+
+
+###################RPAF Settings#########################
 <IfModule mod_rpaf.c>
     RPAFenable On
     RPAFsethostname On
-    RPAFproxy_ips 127.0.0.1 еще.ip через.пробелы
+
+    # You can use multiple ips, list them with space delinmiter:
+    # RPAFproxy_ips 127.0.0.1 192.162.0.1
+    RPAFproxy_ips 127.0.0.1
+
     #RPAFheader X-Forwarded-For
 </IfModule>
 #################End RPAF Settings######################
-```
-
-
-### Файл конфигурации ports.conf ###
-
-```apache
-NameVirtualHost 127.0.0.1:8080
-Listen 127.0.0.1:8080
-```
-
-
-### Файл конфигурации `sites-available/default` ###
-
-```apache
-<VirtualHost 127.0.0.1:8080>
-    DocumentRoot /var/www
-
-    <Directory />
-        Options FollowSymLinks
-        AllowOverride None
-    </Directory>
-
-    <Directory /var/www/>
-        Options Indexes FollowSymLinks MultiViews
-        AllowOverride None
-        Order allow,deny
-        Allow from all
-    </Directory>
-
-    ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/
-    <Directory "/usr/lib/cgi-bin">
-        AllowOverride None
-        Options +ExecCGI -MultiViews +SymLinksIfOwnerMatch
-        Order allow,deny
-        Allow from all
-    </Directory>
-
-    ErrorLog ${APACHE_LOG_DIR}/error.log
-    # Possible values include: debug, info, notice, warn, error, crit, alert, emerg.
-    LogLevel warn
-    CustomLog ${APACHE_LOG_DIR}/access.log combined
-
-    Alias /doc/ "/usr/share/doc/"
-    <Directory "/usr/share/doc/">
-        Options Indexes MultiViews FollowSymLinks
-        AllowOverride None
-        Order deny,allow
-        Deny from all
-        Allow from 127.0.0.0/255.0.0.0 ::1/128
-    </Directory>
-
-    <Location /apache_status>
-        SetHandler server-status
-        Order Allow,Deny
-        Allow from all
-    </Location>
-
-</VirtualHost>
 ```
 
 
