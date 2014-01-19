@@ -29,6 +29,9 @@
 * Drupal
     * [Drush](wiki/Drush)
     * [Drupal 8](wiki/Drupal-8)
+    * [Drupal old](wiki/Drupal_old)
+    * [Drupal Views](wiki/Drupal Views)
+    * [Sphinx for Drupal](wiki/Sphinx for Drupal)
 * Hardware
     * [Видеокарта](wiki/Videocard)
     * [3g-модем](wiki/3gmodem)
