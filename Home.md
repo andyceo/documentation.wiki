@@ -47,3 +47,4 @@
     * [logrotate](wiki/logrotate)
     * [Midnight Commander](wiki/mc)
     * [phpMyAdmin](wiki/phpMyAdmin)
+    * [ModernCV](wiki/ModernCV)
