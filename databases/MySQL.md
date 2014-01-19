@@ -170,7 +170,7 @@
      output = substr($3,2,length($3)-2); }
     { print $data >> output }'
 
-Если возникает ошибка вроде 
+Если возникает ошибка вроде
 
     awk: program limit exceeded: maximum number of fields size=32767
       FILENAME="-" FNR=620 NR=620
@@ -219,7 +219,7 @@
 
 Однако, лично у меня этот скрипт вызвал ошибку:
 
-    andyceo@mycomp:~$ ./split.py 
+    andyceo@mycomp:~$ ./split.py
     Traceback (most recent call last):
       File "./split.py", line 9, in <module>
         for ln, l in enumerate(open(f, 'rt')):
@@ -261,10 +261,55 @@ PS: Также можно использовать `split` (http://philipp.cuntz
 * http://www.opennet.ru/tips/info/606.shtml
 
 
+## Перенос MySQL с одного сервера на другой ##
+
+- Сначала надо выключить mysql на старом сервере:
+
+        sudo /etc/init.d/mysql stop
+
+- Затем всю папку `/var/lib/mysql` положить в один ахив tar:
+
+        cd /var/lib
+        sudo tar -cf mysql.tar mysql
+
+- Залить на новый сервер этот архив
+
+- Распаковать:
+
+        sudo tar -xf mysql.tar
+
+- Переместить получившуюся директорию `mysql` в `/var/lib`
+
+- Поставить на нее следующие права и владельца:
+
+- TODO:Поправить права и владельцев директорий и папок:
+
+        sudo find /var/www/ -type f -exec chmod 644 {} \;
+        sudo find /var/www/ -type d -exec chmod 755 {} \;
+        sudo chown  www-data:www-data -R /var/www/
+
+- поправить пароль для пользователя `debian-sys` в файле `/etc/mysql/debian.cnf` на тот, что был на старом сервере. Или использовать такой метод:
+
+        # killall mysqld
+        # mysqld_safe --skip-grant-table
+        ^Z
+        # bg
+        # mysql -u root
+        > UPDATE mysql.user SET Password = PASSWORD( 'новый пароль' )
+        WHERE user.Host = 'localhost'
+        AND user.User = 'debian-sys-maint';
+        > exit
+        # fg
+        ^C
+        # /etc/init.d/mysql start
+
+    Источник: http://www.opennet.ru/tips/info/1549.shtml
+
+
 ## Обновление с помошью dotdeb.org ##
 
 Что получилось?
-Запуск 
+Запуск
 
     sudo aptitude dist-upgrade
 
