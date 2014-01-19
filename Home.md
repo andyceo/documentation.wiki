@@ -48,4 +48,5 @@
     * [Midnight Commander](wiki/mc)
     * [phpMyAdmin](wiki/phpMyAdmin)
     * [DokuWiki](wiki/DokuWiki)
+    * [Mantis](wiki/Mantis)
     * [ModernCV](wiki/ModernCV)
