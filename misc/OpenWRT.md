@@ -159,6 +159,11 @@
 
 * Вставить флешку в роутер. Пусть она там определится как `/dev/sdb`
 
+### Настройка веб-сервера uHTTPd, виртуальных хостов и PHP ###
+
+* http://wiki.openwrt.org/doc/howto/lamp
+* http://wiki.openwrt.org/doc/howto/php
+
 ### Ссылки ###
 
 * http://wiki.openwrt.org/doc/howto/usb.overview
