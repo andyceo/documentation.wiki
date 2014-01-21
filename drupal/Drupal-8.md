@@ -1,12 +1,13 @@
-Drupal 8
-
 ## Как импортировать данные с помощью модуля Migrate? ##
 
 Создать:
 
-  - source
-  - process
-  - destination
+- source
+- process
+- destination
+- migration
+- написать yml-файлик
+
 
 ### Источники: ###
 
