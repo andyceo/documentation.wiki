@@ -1,6 +1,6 @@
 Drupal 8
 
-# Как импортировать данные с помощью модуля Migrate? #
+## Как импортировать данные с помощью модуля Migrate? ##
 
 Создать:
 
@@ -8,7 +8,7 @@ Drupal 8
   - process
   - destination
 
-## Источники: ##
+### Источники: ###
 
   - [IMP](https://groups.drupal.org/imp)
   - [Migration API in Drupal 8](https://drupal.org/node/2127611)
@@ -16,6 +16,8 @@ Drupal 8
   - [chx's sandbox: IMP](https://drupal.org/sandbox/chx/2105305)
 
 
-# Как использовать свой Symfony2 бандл в модуле Drupal? #
-
+## Вопрос-ответ ##
+- Как использовать свой Symfony2 бандл в модуле Drupal?
   - [symfony2 bundle as module](https://drupal.org/node/1880196)
+- Ресурсы по Drupal 8?
+  - [Лучшие ресурсы для начала работы с Drupal 8](http://habrahabr.ru/company/first/blog/205754/)
