@@ -34,6 +34,7 @@
     - **BookNavigationBlock** (`\Drupal\book\Plugin\Block\BookNavigationBlock`)
 - Какой StorageController использовать для своей сущности?
   - Для простой сущности без полей - простой контроллер по умолчанию `DatabaseStorageController`.
+  - Для сущности, у которой поля определяются через `baseFieldDefinitions()`, нужно использовать `FieldableDatabaseStorageController`.
 - Как создать свою сущность?
   1. class YourEntity extends ContentEntityBase implements YourEntityInterface {
   2. class Slide extends ContentEntityBase { - предпочтительный вариант
