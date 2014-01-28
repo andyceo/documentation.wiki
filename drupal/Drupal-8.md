@@ -18,31 +18,95 @@
 
 
 ## Вопрос-ответ ##
-- Как использовать свой Symfony2 бандл в модуле Drupal?
-  - [symfony2 bundle as module](https://drupal.org/node/1880196)
-- Ресурсы по Drupal 8?
-  - [Лучшие ресурсы для начала работы с Drupal 8](http://habrahabr.ru/company/first/blog/205754/)
-- Как использовать Ajax-формы?
-  1. В элементе формы, на изменения которого нужно реагировать аяксом, реализовать свойство `#ajax`.
-  2. Написать php-коллбек в классе формы, который будет возвращать тот элемент страницы, который нужно перерисовать. В коллбеке нужно возвращать только тот элемент, который планируется перестроить. Не надо пытаться изменить `$form` и `$form_state`.
-  3. Вся перестройка формы осуществляется только в конструкторе формы, в зависимости от переданных в форму параметров (`$form_state`)
-  4. Примеры:
-    - форма экспорта **ConfigSingleExportForm** (`\Drupal\config\Form\ConfigSingleExportForm`)
-- Как в своем модуле предоставить блок?
-  - Нужно написать плагин блока. Он представляет из себя php-файл с классом плагина. Класс описан аннотацией блокового плагина. php-файл нужно положить в папку `yourmodule/lib/Drupal/yourmodule/Plugin/Block/YourModuleBlock.php`. Примеры:
-    - **UserLoginBlock** (`\Drupal\user\Plugin\Block\UserLoginBlock`)
-    - **BookNavigationBlock** (`\Drupal\book\Plugin\Block\BookNavigationBlock`)
-- Какой StorageController использовать для своей сущности?
-  - Для простой сущности без полей - простой контроллер по умолчанию `DatabaseStorageController`.
-  - Для сущности, у которой поля определяются через `baseFieldDefinitions()`, нужно использовать `FieldableDatabaseStorageController`.
-- Как создать свою сущность?
-  1. class YourEntity extends ContentEntityBase implements YourEntityInterface {
-  2. class Slide extends ContentEntityBase { - предпочтительный вариант
-  3. class Slide extends Entity {
-- Необходимые контроллеры сущности (без каких можно обойтись)?
- - Необходим только StorageController
-- Как определить поля в сущности? 
-  - Через реализацию метода baseFieldDefinitions($entity_type). Все получаемые поля являются типа FieldItemList
-  - Поле uuid - обязательное для любой сущности. распределенный первичный ключ
-- Где пример самого чистого кода сущностей?
-  - CustomBlock.php
+
+### Как использовать свой Symfony2 бандл в модуле Drupal? ###
+
+[symfony2 bundle as module](https://drupal.org/node/1880196)
+
+### Ресурсы по Drupal 8? ###
+
+[Лучшие ресурсы для начала работы с Drupal 8](http://habrahabr.ru/company/first/blog/205754/)
+
+### Как использовать Ajax-формы? ###
+
+1. В элементе формы, на изменения которого нужно реагировать аяксом, реализовать свойство `#ajax`.
+2. Написать php-коллбек в классе формы, который будет возвращать тот элемент страницы, который нужно перерисовать. В коллбеке нужно возвращать только тот элемент, который планируется перестроить. Не надо пытаться изменить `$form` и `$form_state`.
+3. Вся перестройка формы осуществляется только в конструкторе формы, в зависимости от переданных в форму параметров (`$form_state`)
+4. Примеры:
+  - форма экспорта **ConfigSingleExportForm** (`\Drupal\config\Form\ConfigSingleExportForm`)
+
+### Как в своем модуле предоставить блок? ###
+
+- Нужно написать плагин блока. Он представляет из себя php-файл с классом плагина. Класс описан аннотацией блокового плагина. php-файл нужно положить в папку `yourmodule/lib/Drupal/yourmodule/Plugin/Block/YourModuleBlock.php`. Примеры:
+  - **UserLoginBlock** (`\Drupal\user\Plugin\Block\UserLoginBlock`)
+  - **BookNavigationBlock** (`\Drupal\book\Plugin\Block\BookNavigationBlock`)
+
+### Как создать свою сущность? ###
+
+1. class YourEntity extends ContentEntityBase implements YourEntityInterface {
+2. class Slide extends ContentEntityBase { - предпочтительный вариант
+3. class Slide extends Entity {
+
+### Как определить поля в сущности? ###
+
+- Через реализацию метода baseFieldDefinitions($entity_type). Все получаемые поля являются типа FieldItemList
+- Поле uuid - обязательное для любой сущности. распределенный первичный ключ
+
+### Где пример самого чистого кода сущностей? ###
+
+CustomBlock.php
+
+### Какие возможные контроллеры могут быть у сущности? ###
+
+    controllers = {
+      "storage" = "Drupal\yourentity\YourEntityStorageController",
+      "view_builder" = "Drupal\yourentity\YourEntityViewBuilder",
+      "access" = "Drupal\yourentity\YourEntityAccessController",
+      "form" = {
+        "default" = "Drupal\yourentity\YourEntityFormController",
+        "delete" = "Drupal\yourentity\Form\YourEntityDeleteForm",
+        "edit" = "Drupal\yourentity\YourEntityFormController"
+      },
+      "list" = "Drupal\yourentity\YourEntityListController",
+    },
+
+- **storage** - контроллер хранилища сущности. Обязателен. Чтобы выбрать, какой контроллер использовать для вашей сущности, можно руководствоваться следующими правилами:
+  - для простой сущности без полей - простой контроллер по умолчанию `DatabaseStorageController`. При этом сохранение в бд придется писать самому, руками. Пример: `Drupal\menu_link\Entity\MenuLink`
+  - для сущности, у которой поля определяются через `baseFieldDefinitions()`, нужно использовать `FieldableDatabaseStorageController` - тогда, если в форме вы поля назвали так же, как в схеме, сохранение произойдет автоматически.
+- **view_builder** - контроллер, отвечающий за отображение сущности.
+- **access** - контроллер, отвечающий за доступ к сущности. Позволяет работать с ограничениями доступа к сущности.
+- **list** - контроллер списка сущности. Он отвечает за генерацию страницы со списком сущностей этого типа. Создается через сервис `EntityManager`, поэтому на его вход (в конструктор) идут 4 параметра:
+  - EntityTypeInterface $entity_info
+  - EntityStorageControllerInterface $storage
+  - ModuleHandlerInterface $module_handler
+  - QueryFactory $query_factor
+  Конструктор должен быть объявлен так:
+
+          public function __construct(EntityTypeInterface $entity_info, EntityStorageControllerInterface $storage, ModuleHandlerInterface $module_handler, QueryFactory $query_factory) {
+            parent::__construct($entity_info, $storage, $module_handler);
+            $this->queryFactory = $query_factory;
+            // enter your specific code here
+          }
+
+  Также необходимо реализовать метод `createInstance()`, который создаст экземпляр лист-контроллера.
+
+          public static function createInstance(ContainerInterface $container, EntityTypeInterface $entity_info) {
+            return new static(
+              $entity_info,
+              $container->get('entity.manager')->getStorageController($entity_info->id()),
+              $container->get('module_handler'),
+              $container->get('entity.query')
+            );
+          }
+
+  Как правило, контроллер списка должен содержать следующий набор методов:
+  - load()
+  - buildHeader()
+  - buildRow()
+  - render()
+- **form** - массив контроллеров формы. Контроллер формы - это класс, реализующий интерфейс `EntityFormControllerInterface`. Этот класс является расширенным вариантом обычной формы `FormBaseInterface`. Самое основное отличие от класса обычной формы - это то, что форма, реализуемая через FormController, обязательно связана с сущностью. Это форма именно для сущности. См. [Change notice](https://drupal.org/node/1734556)
+  - default
+  - delete
+  - edit
+
+Из всех контроллеров, необходимым для работы с сущностью является только **storage**-контроллер.
