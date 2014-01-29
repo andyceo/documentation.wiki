@@ -26,6 +26,8 @@
 * Сеть
     * [SSH](wiki/SSH)
     * [NTP](wiki/NTP)
+* IDEs
+    * [PhpStorm](wiki/PhpStorm)
 * Drupal
     * [Drush](wiki/Drush)
     * [Drupal 8](wiki/Drupal-8)
