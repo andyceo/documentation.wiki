@@ -110,3 +110,10 @@ CustomBlock.php
   - edit
 
 Из всех контроллеров, необходимым для работы с сущностью является только **storage**-контроллер.
+
+### Как пользоваться подсистемой конфигурации Drupal 8? ###
+
+Если подразумеваются настройки, то нужно:
+1. Создать папки `yourmodule/config` и `yourmodule/config/schema`
+2. Создать схему конфига: `yourmodule/config/schema/yourmodule.schema.yml`. Подробнее о схеме конфига: [Configuration schema/metadata](https://drupal.org/node/1905070)
+3. Создать конфиг по умолчанию: `yourmodule/config/yourmodule.settings.yml`, который содержит настройки по умолчанию.
