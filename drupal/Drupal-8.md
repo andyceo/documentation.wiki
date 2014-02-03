@@ -25,7 +25,10 @@
 
 ### Ресурсы по Drupal 8? ###
 
-[Лучшие ресурсы для начала работы с Drupal 8](http://habrahabr.ru/company/first/blog/205754/)
+- [Лучшие ресурсы для начала работы с Drupal 8](http://habrahabr.ru/company/first/blog/205754/)
+- [How to create custom entity in Drupal 8](http://drupal.stackexchange.com/questions/95200/how-to-create-custom-entity-in-drupal-8)
+- [Creating Drupal 8.x modules](https://drupal.org/developing/modules/8)
+- [Drupal 8 isn't Scary, Pt. 1: Introduction & Creating a Hello World Module](http://pingv.com/blog/drupal-8-isnt-scary-pt-1-introduction-creating-hello-world-module)
 
 ### Как использовать Ajax-формы? ###
 
