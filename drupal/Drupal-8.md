@@ -52,8 +52,36 @@
 
 ### Как определить поля в сущности? ###
 
-- Через реализацию метода baseFieldDefinitions($entity_type). Все получаемые поля являются типа FieldItemList
+- Через реализацию метода baseFieldDefinitions($entity_type). Все получаемые поля являются типа FieldItemList. Внутри метода пишем что-то вроде:
+
+        $fields['your_field'] = FieldDefinition::create('integer')
+          ->setLabel(t('Campaign ID'))
+          ->траливали();
+
+        $fields['uuid'] = FieldDefinition::create('uuid')
+          ->setLabel(t('UUID'))
+          ->setDescription(t('The YOUR_ENTITY UUID.'))
+          ->setRequired(TRUE)
+          ->setReadOnly(TRUE);
+
 - Поле uuid - обязательное для любой сущности. распределенный первичный ключ
+- Краткое описание сеттеров поля (которые FieldDefinition):
+    - **setLabel()** - задает метку поля (string)
+    - **setDescription()** - задает описание поля (string)
+    - **setReadOnly()** - объявляет поле только для чтения, неизменяемое поле (обычно для первичных ключей) (boolean)
+    - **setRequired()** - объявляет поле обязательным для заполнения (boolean)
+    - **setSetting()** - задает настройки поля в терминах поля Drupal 7. Влияет на схему данных (ограничения на хранение поля, схему БД) (array)
+    - **setDisplayOptions(string $display_context = 'view' or 'form', array $options())** - если 'form' - то задает опции отображения поля в режиме формы (ввод значений в поле). Аналогично объекту form_display у сущности (entity). Если 'view',
+    - **setDisplayConfigurable(string $display_context = 'view' or 'form', boolean $flag)** - устанавливает флаг, что данный $display_context (который может быть 'view' или 'form') можно (или нельзя) настраивать из админки.
+    - **setPropertyConstraints** - задает ограничения при сохранении поля
+    - setClass
+    - setComputed
+    - setConstraints
+    - setDataType
+    - setItemDefinition
+    - setName
+    - setQueryable
+    - setTranslatable
 
 ### Где пример самого чистого кода сущностей? ###
 
