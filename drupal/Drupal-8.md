@@ -1,10 +1,10 @@
-## Вопросы-ответы по Drupal ##
+## Вопросы-ответы по Drupal 8 ##
 
 ### Как использовать свой Symfony2 бандл в модуле Drupal? ###
 
 [symfony2 bundle as module](https://drupal.org/node/1880196)
 
-### Как импортировать данные с помощью модуля Migrate? ###
+### Как мигрировать данные с помощью модуля Migrate? ###
 
 **Процедура написания миграции полей:**
 
@@ -147,3 +147,7 @@ CustomBlock.php
 1. Создать папки `yourmodule/config` и `yourmodule/config/schema`
 2. Создать схему конфига: `yourmodule/config/schema/yourmodule.schema.yml`. Подробнее о схеме конфига: [Configuration schema/metadata](https://drupal.org/node/1905070)
 3. Создать конфиг по умолчанию: `yourmodule/config/yourmodule.settings.yml`, который содержит настройки по умолчанию.
+
+### Где можно посмотреть все возможные типы полей, поддерживаемых схемой БД Drupal? ###
+
+Ищем функцию `getFieldTypeMap()` и в классе `core/lib/Drupal/Core/Database/Driver/mysql/Schema.php` для MySQL увидим, как типы из схемы базы данных Drupal мапятся на типы полей MySQL. Аналогично можно посмотреть для `pgsql` и `sqlite`.
