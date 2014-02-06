@@ -150,4 +150,4 @@ CustomBlock.php
 
 ### Где можно посмотреть все возможные типы полей, поддерживаемых схемой БД Drupal? ###
 
-Ищем функцию `getFieldTypeMap()` и в классе `core/lib/Drupal/Core/Database/Driver/mysql/Schema.php` для MySQL увидим, как типы из схемы базы данных Drupal мапятся на типы полей MySQL. Аналогично можно посмотреть для `pgsql` и `sqlite`.
+Ищем функцию `getFieldTypeMap()` и в классе `core/lib/Drupal/Core/Database/Driver/mysql/Schema.php` для MySQL увидим, как и какие типы схемы базы данных Drupal соответвуют типам полей в MySQL. Аналогично можно посмотреть для `pgsql` и `sqlite`.
