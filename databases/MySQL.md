@@ -231,6 +231,19 @@
 
 PS: Также можно использовать `split` (http://philipp.cuntz.org/2011/01/linux-split-large-text-files.html, http://ru.wikipedia.org/wiki/Split)
 
+## Создать нового MySQL-пользователя ##
+
+Создать нового MySQL пользователя и предоставить ему все права на некую базу данных очень просто:
+
+    GRANT ALL PRIVILEGES ON database.* TO 'user'@'localhost' IDENTIFIED BY 'password';
+
+Если вы хотите предоставить пользователю возможность соединения не только с локального хоста, а вообще без всяких ограничений с любого IP-адреса, не забудьте в файле `/etc/my.cnf` закомментировать команду `bind-address`:
+
+    #bind-address = 127.0.0.1
+
+и заменить в предыдущей команде 'localhost' на '%':
+
+    GRANT ALL PRIVILEGES ON database.* TO 'user'@'%' IDENTIFIED BY 'password';
 
 ## Смена пароля для root (и других пользователей) ##
 
