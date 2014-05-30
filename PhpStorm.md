@@ -5,6 +5,8 @@
 - `Ctrl-H` (когда курсор на имени класса или интерфейса) - история наследования
 - `Ctrl-Shift-N` - найти и открыть вводимый файл
 - `Ctrl-Shift-Alt-N` - найти и открыть вводимую функцию/класс/интерфейс/etc
+- `Ctrl-Shift-A` - найти настройку/действие (показывает ассоциированную горячую клавишу)
+- `Alt-F12` - открыть/закрыть терминал
 
 ## Настройка Xdebug ##
 
@@ -47,3 +49,4 @@
 * http://xdebug.org/docs/remote
 * http://www.jetbrains.com/phpstorm/marklets/
 * http://confluence.jetbrains.com/display/PhpStorm/Zero-configuration+Web+Application+Debugging+with+Xdebug+and+PhpStorm#Zero-configurationWebApplicationDebuggingwithXdebugandPhpStorm-4.Activatedebuggeronserver
+* [Шпаргалка по клавиатурным сокращениям (англ.)](http://www.jetbrains.com/phpstorm/documentation/PhpStorm_ReferenceCard.pdf)
