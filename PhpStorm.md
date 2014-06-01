@@ -50,3 +50,5 @@
 * http://www.jetbrains.com/phpstorm/marklets/
 * http://confluence.jetbrains.com/display/PhpStorm/Zero-configuration+Web+Application+Debugging+with+Xdebug+and+PhpStorm#Zero-configurationWebApplicationDebuggingwithXdebugandPhpStorm-4.Activatedebuggeronserver
 * [Шпаргалка по клавиатурным сокращениям (англ.)](http://www.jetbrains.com/phpstorm/documentation/PhpStorm_ReferenceCard.pdf)
+* [PhpStorm — повышаем производительность (клавиатурные сокращения). Часть 1](http://habrahabr.ru/post/212077/)
+* [PhpStorm — повышаем производительность (плагины и темы оформления). Часть 2](http://habrahabr.ru/post/212153/)
