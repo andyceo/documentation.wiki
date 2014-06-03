@@ -89,30 +89,30 @@ CustomBlock.php
 ### Какие возможные контроллеры могут быть у сущности? ###
 
     controllers = {
-      "storage" = "Drupal\yourentity\YourEntityStorageController",
+      "storage" = "Drupal\yourentity\YourEntityStorage",
       "view_builder" = "Drupal\yourentity\YourEntityViewBuilder",
       "access" = "Drupal\yourentity\YourEntityAccessController",
+      "list_builder" = "Drupal\yourentity\YourEntityListBuilder",
       "form" = {
-        "default" = "Drupal\yourentity\YourEntityFormController",
+        "default" = "Drupal\yourentity\YourEntityForm",
         "delete" = "Drupal\yourentity\Form\YourEntityDeleteForm",
-        "edit" = "Drupal\yourentity\YourEntityFormController"
+        "edit" = "Drupal\yourentity\YourEntityForm"
       },
-      "list" = "Drupal\yourentity\YourEntityListController",
     },
 
-- **storage** - контроллер хранилища сущности. Обязателен. Чтобы выбрать, какой контроллер использовать для вашей сущности, можно руководствоваться следующими правилами:
-  - для простой сущности без полей - простой контроллер по умолчанию `DatabaseStorageController`. При этом сохранение в бд придется писать самому, руками. Пример: `Drupal\menu_link\Entity\MenuLink`
-  - для сущности, у которой поля определяются через `baseFieldDefinitions()`, нужно использовать `FieldableDatabaseStorageController` - тогда, если в форме вы поля назвали так же, как в схеме, сохранение произойдет автоматически.
+- **storage** - хранилище сущности. Обязателен. Чтобы выбрать, какой контроллер использовать для вашей сущности, можно руководствоваться следующими правилами:
+  - для простой сущности без полей - простой контроллер по умолчанию `EntityDatabaseStorage`. При этом сохранение в бд придется писать самому, руками. Пример: `Drupal\menu_link\Entity\MenuLink`
+  - для сущности, у которой поля определяются через `baseFieldDefinitions()`, нужно использовать `ContentEntityDatabaseStorage` - тогда, если в форме вы поля назвали так же, как в схеме, сохранение произойдет автоматически.
 - **view_builder** - контроллер, отвечающий за отображение сущности.
 - **access** - контроллер, отвечающий за доступ к сущности. Позволяет работать с ограничениями доступа к сущности.
-- **list** - контроллер списка сущности. Он отвечает за генерацию страницы со списком сущностей этого типа. Создается через сервис `EntityManager`, поэтому на его вход (в конструктор) идут 4 параметра:
+- **list_builder** - контроллер списка сущности. Он отвечает за генерацию страницы со списком сущностей этого типа. Создается через сервис `EntityManager`, поэтому на его вход (в конструктор) идут 4 параметра:
   - EntityTypeInterface $entity_info
   - EntityStorageControllerInterface $storage
   - ModuleHandlerInterface $module_handler
   - QueryFactory $query_factor
   Конструктор должен быть объявлен так:
 
-          public function __construct(EntityTypeInterface $entity_info, EntityStorageControllerInterface $storage, ModuleHandlerInterface $module_handler, QueryFactory $query_factory) {
+          public function __construct(EntityTypeInterface $entity_info, EntityStorageInterface $storage, ModuleHandlerInterface $module_handler, QueryFactory $query_factory) {
             parent::__construct($entity_info, $storage, $module_handler);
             $this->queryFactory = $query_factory;
             // enter your specific code here
@@ -123,7 +123,7 @@ CustomBlock.php
           public static function createInstance(ContainerInterface $container, EntityTypeInterface $entity_info) {
             return new static(
               $entity_info,
-              $container->get('entity.manager')->getStorageController($entity_info->id()),
+              $container->get('entity.manager')->getStorage($entity_info->id()),
               $container->get('module_handler'),
               $container->get('entity.query')
             );
@@ -134,7 +134,7 @@ CustomBlock.php
   - buildHeader()
   - buildRow()
   - render()
-- **form** - массив контроллеров формы. Контроллер формы - это класс, реализующий интерфейс `EntityFormControllerInterface`. Этот класс является расширенным вариантом обычной формы `FormBaseInterface`. Самое основное отличие от класса обычной формы - это то, что форма, реализуемая через FormController, обязательно связана с сущностью. Это форма именно для сущности. См. [Change notice](https://drupal.org/node/1734556)
+- **form** - массив форм. Формы сущности - это класс, реализующий интерфейс `EntityFormInterface`. Этот класс является расширенным вариантом обычной формы `FormInterface`. Самое основное отличие от класса обычной формы - это то, что форма, реализуемая через `EntityForm`, обязательно связана с сущностью. Это форма именно для сущности. См. [Change notice](https://drupal.org/node/1734556)
   - default
   - delete
   - edit
