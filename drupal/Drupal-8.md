@@ -42,13 +42,19 @@
   - **UserLoginBlock** (`\Drupal\user\Plugin\Block\UserLoginBlock`)
   - **BookNavigationBlock** (`\Drupal\book\Plugin\Block\BookNavigationBlock`)
 
+### Как создать свое поле? ###
+
+Нужно создать плагин типа FieldType. Также не забыть определить метод isEmpty(). Также, если какое-то свойство (property) поля - вычисляемое, то можно реализовать метод preSave(), в котором это поле будет вычисляться. В аннотации поля, нужно указать `default_widget = "SOME_WIDGET"` и `default_formatter = "SOME_FORMATTER"`. Можно не указывать дефолтные виджеты и форматтеры, только в этом случае нужно поставить флаг в аннотации `no_ui = TRUE`.
+
+Также, если ваше поле может выводиться через стандартные виджеты и форматтеры, то можно указывать их в качестве дефолтных, но при этом нужно в вашем модуле отальтерить эти виджеты, чтобы они могли цепляться к вашему полю. См. 
+
 ### Как создать свою сущность? ###
 
 1. class YourEntity extends ContentEntityBase implements YourEntityInterface {
 2. class Slide extends ContentEntityBase { - предпочтительный вариант
 3. class Slide extends Entity {
 
-### Как определить поля в сущности? ###
+### Как определить базовые поля в сущности? ###
 
 - Через реализацию метода baseFieldDefinitions($entity_type). Все получаемые поля являются типа FieldItemList. Внутри метода пишем что-то вроде:
 
