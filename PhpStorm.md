@@ -52,3 +52,19 @@
 * [Шпаргалка по клавиатурным сокращениям (англ.)](http://www.jetbrains.com/phpstorm/documentation/PhpStorm_ReferenceCard.pdf)
 * [PhpStorm — повышаем производительность (клавиатурные сокращения). Часть 1](http://habrahabr.ru/post/212077/)
 * [PhpStorm — повышаем производительность (плагины и темы оформления). Часть 2](http://habrahabr.ru/post/212153/)
+
+## Лечение глюков и тонкая настройка ##
+
+Если пропадают окошки автодополнения - то нужно файлы
+
+        bin/phpstorm.vmoptions
+        bin/phpstorm64.vmoptions
+
+дополнить опцией:
+
+        -Dide.expansion.hints.enabled=false
+
+См.:
+
+- http://stackoverflow.com/questions/23469430/phpstorm-autocompletion-dialogs-disappear-in-awesome-wm-xmonad
+- http://youtrack.jetbrains.com/issue/IDEA-101072
