@@ -2,7 +2,8 @@
 
 ### Что такое плагины? ###
 
-[Основные понятия в Plugin API](http://xandeadx.ru/blog/drupal/725)
+* [Основные понятия в Plugin API](http://xandeadx.ru/blog/drupal/725)
+* [Plugin API in Drupal 8](https://www.drupal.org/node/2087839)
 
 ### Как использовать свой Symfony2 бандл в модуле Drupal? ###
 
