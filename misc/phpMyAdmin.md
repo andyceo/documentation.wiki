@@ -1,25 +1,21 @@
-====== Установка ======
+## Установка ##
 
-<code bash>
-git clone git://phpmyadmin.git.sourceforge.net/gitroot/phpmyadmin/phpmyadmin pma.ruware.com
-cd pma.ruware.com
-git pull
-git checkout RELEASE_3_3_8
-</code>
+    git clone git://phpmyadmin.git.sourceforge.net/gitroot/phpmyadmin/phpmyadmin pma.ruware.com
+    cd pma.ruware.com
+    git pull
+    git checkout RELEASE_3_3_8
 
-или вместо последней строчки ''git checkout RELEASE_3_3_8'':
+или вместо последней строчки `git checkout RELEASE_3_3_8`:
 
-<code bash>git checkout origin/MAINT_3_3_8</code>
+`git checkout origin/MAINT_3_3_8`
 
 или:  
 
-<code bash>
-git branch --track MAINT_3_3_8 origin/MAINT_3_3_8
-git checkout MAINT_3_3_8
-</code>
+    git branch --track MAINT_3_3_8 origin/MAINT_3_3_8
+    git checkout MAINT_3_3_8
 
 
-===== Как установить phpMyAdmin со всеми возможностями =====
+## Как установить phpMyAdmin со всеми возможностями ##
 
   - Создать файл .htaccess (прописать там запрещения для файлов .svn и т.п.)
   - Создать конфиг из примера
@@ -28,83 +24,79 @@ git checkout MAINT_3_3_8
   - Выполнить скрипт создания таблиц в ./scripts/create_tables.sql
   - Задать необходимые переменные в config.inc.php для работы с доп. возможностями
 
-===== Самая быстрая установка: через пакеты =====
+## Самая быстрая установка: через пакеты ##
 
-Ставим phpmyadmin через пакеты:
-https://launchpad.net/~nijel/+archive/phpmyadmin
-<code>
-sudo apt-add-repository ppa:nijel/phpmyadmin
-sudo aptitude install phpmyadmin
-</code>
+Ставим phpmyadmin через пакеты: https://launchpad.net/~nijel/+archive/phpmyadmin
+
+    sudo apt-add-repository ppa:nijel/phpmyadmin
+    sudo aptitude install phpmyadmin
 
 Если у нас стоит nginx перед apache, то нужно добавить в основной сервер nginx (тот, который отвечает за localhost) информацию о директории phpmyadmin:
-<code>
-# этот сервер - внутри сервера с localhost
-server {
-        location /phpmyadmin {
-               root /usr/share/;
-               index index.php index.html index.htm;
-               location ~ ^/phpmyadmin/(.+\.php)$ {
-                       try_files $uri =404;
-                       root /usr/share/;
-                       proxy_pass http://backend;
-                       include /etc/nginx/proxy.conf;
-               }
-        }
-}
-</code>
+
+    # этот сервер - внутри сервера с localhost
+    server {
+            location /phpmyadmin {
+                   root /usr/share/;
+                   index index.php index.html index.htm;
+                   location ~ ^/phpmyadmin/(.+\.php)$ {
+                           try_files $uri =404;
+                           root /usr/share/;
+                           proxy_pass http://backend;
+                           include /etc/nginx/proxy.conf;
+                   }
+            }
+    }
+
 Источник: http://itbuben.org/blog/Unix-way/1740.html
 
-Вот настройка через отдельный хост (например, ''pma.lc''):
+Вот настройка через отдельный хост (например, `pma.lc`):
 
-Если вы выбрали при установке конфигурировать Apache, то у вас будет симлинк ''/etc/apache2/conf.d/phpmyadmin.conf'', который ссылается на ''/etc/phpmyadmin/apache.conf''. Если он есть, то можете нижеследующий конфиг прописать в конце этого файлика, если же его нет, то создайте конфиг в отдельном файле, например, ''pma.lc'', в папке ''/etc/apache2/sites-available''.
+Если вы выбрали при установке конфигурировать Apache, то у вас будет симлинк `/etc/apache2/conf.d/phpmyadmin.conf`, который ссылается на `/etc/phpmyadmin/apache.conf`. Если он есть, то можете нижеследующий конфиг прописать в конце этого файлика, если же его нет, то создайте конфиг в отдельном файле, например, `pma.lc`, в папке `/etc/apache2/sites-available`.
 
 **Apache:**
-<code apache>
-# phpmyadmin separate virtual host configuration
-<VirtualHost 127.0.0.1:8080>
-    ServerName pma.lc
 
-    DocumentRoot /usr/share/phpmyadmin
+    # phpmyadmin separate virtual host configuration
+    <VirtualHost 127.0.0.1:8080>
+        ServerName pma.lc
 
-    ErrorLog /var/log/apache2/phpmyadmin.error.log
-    # Possible values include: debug, info, notice, warn, error, crit, alert, emerg.
-    LogLevel warn
-    
-    CustomLog /var/log/apache2/phpmyadmin.access.log combined
-</VirtualHost>
+        DocumentRoot /usr/share/phpmyadmin
 
-</code>
+        ErrorLog /var/log/apache2/phpmyadmin.error.log
+        # Possible values include: debug, info, notice, warn, error, crit, alert, emerg.
+        LogLevel warn
+        
+        CustomLog /var/log/apache2/phpmyadmin.access.log combined
+    </VirtualHost>
 
 **Nginx:**
-<code>
-# phpmyadmin virtual host config
 
-server {
-listen   80;
-server_name pma.lc;
+    # phpmyadmin virtual host config
 
-root /usr/share/phpmyadmin;
+    server {
+    listen   80;
+    server_name pma.lc;
 
-location ~ \.php$ {
-    proxy_pass  http://backend;
-    include     /etc/nginx/proxy.conf;
-}
+    root /usr/share/phpmyadmin;
 
-#location @apache {
-#    proxy_pass  http://backend;
-#    include     /etc/nginx/proxy.conf;
-#}
+    location ~ \.php$ {
+        proxy_pass  http://backend;
+        include     /etc/nginx/proxy.conf;
+    }
 
-#log_not_found off;
-#error_page 404 403 = @apache;
+    #location @apache {
+    #    proxy_pass  http://backend;
+    #    include     /etc/nginx/proxy.conf;
+    #}
 
-location ~ /\.ht {
-    deny  all;
-}
+    #log_not_found off;
+    #error_page 404 403 = @apache;
 
-}
-</code>
+    location ~ /\.ht {
+        deny  all;
+    }
+
+    }
+
 ====== Обновление ======
 
 В папке проекта сделать:
