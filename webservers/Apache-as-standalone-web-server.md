@@ -12,7 +12,7 @@
 
         sudo touch /etc/apache2/conf_available/standalone.conf
 
-3. Содержимое файла `standalone.conf`: [standalone.conf](config/apache/standalone.conf) Скопируйте его в ваш файл `/etc/apache2/conf_available/standalone.conf`.
+3. Содержимое файла [standalone.conf](webservers/config/apache/standalone.conf) Скопируйте его в ваш файл `/etc/apache2/conf_available/standalone.conf`.
 
 4. Подключить его командой
 
