@@ -1,4 +1,4 @@
-**Инструкция действительна для Ubuntu 13.10 и Apache 2.4.**
+**Инструкция действительна для Ubuntu 13.10, Ubuntu 14.04 и Apache 2.4.**
 
 
 ## Установка необходимых модулей ##
@@ -46,7 +46,7 @@ sudo a2enmod alias authz_host dir env mime php5 python reqtimeout rewrite rpaf s
 
 *Нужно изменять только те конфигурационные файлы, что описаны ниже! Если файла нет - значит создать. Пути к файлам заданы относительно основной папки с настройками `Apache` (обычно это `/etc/apache2`). Если про тот или иной файл ничего не сказано - значит оставить его как есть, без изменений.*
 
-1. Скопировать файл `backend.conf` в `/etc/apache2/conf-available`
+1. Скопировать файл [backend.conf](webservers/config/apache/backend.conf) в `/etc/apache2/conf-available/backend.conf`
 2. Подключить конфигурацию
 
         sudo a2enconf backend
@@ -67,78 +67,6 @@ sudo a2enmod alias authz_host dir env mime php5 python reqtimeout rewrite rpaf s
 5. Перезапустить Apache
 
         sudo service apache2 restart
-
-
-### Файл конфигурации `backend.conf` ###
-
-```apache
-ServerName localhost
-
-Timeout 5
-KeepAlive Off
-MaxKeepAliveRequests 16
-KeepAliveTimeout 4
-HostnameLookups Off
-ServerTokens Prod
-ServerSignature Off
-ServerAdmin andyceo@yandex.ru
-
-
-################MPM Settings Section##############
-<IfModule mpm_prefork_module>
-    StartServers          2
-    MaxClients           20
-    MinSpareServers       2
-    MaxSpareServers       5
-    MaxRequestsPerChild   0
-</IfModule>
-
-<IfModule mpm_worker_module>
-    StartServers          2
-    MaxClients           20
-    MinSpareThreads       5
-    MaxSpareThreads      10
-    ThreadsPerChild      25
-    MaxRequestsPerChild   0
-</IfModule>
-
-<IfModule mpm_event_module>
-    StartServers          2
-    MaxClients           20
-    MinSpareThreads       5
-    MaxSpareThreads      10
-    ThreadsPerChild      25
-    MaxRequestsPerChild   0
-</IfModule>
-################End of MPM Settings Section##############
-
-
-
-###########################################################
-################## BACKEND-ONLY SECTION ###################
-###########################################################
-
-###########Env module settings for nginx##########
-<IfModule env_module>
-    SetEnv force-no-vary
-    SetEnv downgrade-1.0
-</IfModule>
-#############End Env for nginx settings###########
-
-
-###################RPAF Settings#########################
-<IfModule mod_rpaf.c>
-    RPAFenable On
-    RPAFsethostname On
-
-    # You can use multiple ips, list them with space delinmiter:
-    # RPAFproxy_ips 127.0.0.1 192.162.0.1
-    RPAFproxy_ips 127.0.0.1
-
-    #RPAFheader X-Forwarded-For
-</IfModule>
-#################End RPAF Settings######################
-```
 
 
 ## Полезные ссылки ##
