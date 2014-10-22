@@ -1,8 +1,12 @@
-## Установка ##
+## Установка OpenWRT ##
+
+Здесь описывается установка OpenWRT версий Backfire, Attitude Adjustment и Barrier Breaker.
 
 ### D-Link DIR-615 ###
 
-OpenWRT wiki: [D-Link DIR-615](http://wiki.openwrt.org/toh/d-link/dir-615)
+OpenWRT wiki: [D-Link DIR-615](http://wiki.openwrt.org/toh/d-link/dir-615#installation)
+
+Ставил версию Backfire, потом обновлял до Attitude Adjustment и Barrier Breaker.
 
   1. Воткнуть провод от интернета в роутер. Подключить роутер к компьютеру по кабелю. Настроить компьютер на статический IP-адрес 192.168.0.2
   2. Перевести роутер в сервисный режим. Для этого: выключить роутер; нажать и удерживать кнопку резет; при нажатой кнопке резет включить у роутера питание; примерно через 10-20 секунд удерживания резета, индикатор включения будет мигать ораньжевым - то что надо.
@@ -16,6 +20,8 @@ OpenWRT wiki: [D-Link DIR-615](http://wiki.openwrt.org/toh/d-link/dir-615)
 ### TP-Link WDR4300 ###
 
 OpenWRT wiki: [TP-Link TL-WDR4300](http://wiki.openwrt.org/toh/tp-link/tl-wdr4300)
+
+Ставил версию Attitude Adjustment, потом обновлял до Barrier Breaker.
 
 1. Скачать нужную прошивку
 2. Прошить ее через стандартный заводской интерфейс
@@ -176,7 +182,6 @@ OpenWRT wiki: [TP-Link TL-WDR4300](http://wiki.openwrt.org/toh/tp-link/tl-wdr430
 
 ## Ссылки ##
 
-  * http://wiki.openwrt.org/toh/d-link/dir-615#installation
   * http://we.easyelectronics.ru/Lifelover/prevraschaem-nedorogoy-router-v-domashniy-server.html
   * http://autohome.org.ua/12-openwrt/14-otkrytie-dostupa-na-openwrt-iz-interneta
   * https://forum.openwrt.org/viewtopic.php?id=35154
@@ -193,4 +198,6 @@ OpenWRT wiki: [TP-Link TL-WDR4300](http://wiki.openwrt.org/toh/tp-link/tl-wdr430
             disassoc_low_ack=0
             ...
 
-    https://forum.openwrt.org/viewtopic.php?id=4188
+    См. https://forum.openwrt.org/viewtopic.php?id=4188 Все это все равно не помогло, надо обновляться на Barrier Breaker.
+
+2. Не работает аппаратный NAT. Причина - нет open-source драйверов на AR8327N или они требуют хаков в ядро. См. https://dev.openwrt.org/ticket/11779
