@@ -12,7 +12,16 @@
             * [Downgrade PHP to 5.2.x on Ubuntu 10.04](wiki/Downgrade-PHP-to-5.2.x-on-Ubuntu-10.04)
             * [PHP GD libraries on Ubuntu 8.04.md](wiki/PHP-GD-libraries-on-Ubuntu-8.04)
     * [Python](wiki/Python)
-* [Веб-серверы](wiki/Web Servers)
+* Веб-серверы
+    * **apache_standalone** [Apache как единственный веб-сервер](Apache as standalone web server)
+    * **nginx_standalone** [Nginx как единственный веб-сервер](Nginx as standalone web server)
+    * **nginx_apache**: Nginx как проксирующий сервер (frontend), Apache как бекенд (backend)
+        1. [Установка Apache как backend](Apache as backend web server)
+        2. [Установка nginx как frontend](Nginx as frontend web server)
+    * **varnish_apache**: Varnish как проксирующий сервер (frontend), Apache как бекенд (backend)
+    * **Дополнительно**
+        * [Описание основных настроек Apache](Apache Main Settings)
+        * [Возможные проблемы в работе веб-серверов](Web Server Main Troubleshooting)
 * FTP-серверы
     * [vsftpd](wiki/vsftpd)
     * [Proftpd](wiki/Proftpd)
