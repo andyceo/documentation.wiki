@@ -1,3 +1,7 @@
+* Файлы, диски, файловые системы
+    * [LVM](LVM)
+    * [CEPH](CEPH)
+    * [GlusterFS](GlusterFS)
 * Языки программмирования
     * [PHP](wiki/PHP)
         * Отладчики, профилировщики
@@ -63,7 +67,6 @@
     * [Dropbox](wiki/Dropbox)
     * [etckeeper](wiki/etckeeper)
     * [Роутеры и OpenWRT](OpenWRT)
-    * [LVM](wiki/LVM)
     * [Ansible](wiki/Ansible)
     * [logrotate](wiki/logrotate)
     * [Midnight Commander](wiki/mc)
