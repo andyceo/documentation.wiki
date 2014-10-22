@@ -2,6 +2,8 @@
     * [LVM](LVM)
     * [CEPH](CEPH)
     * [GlusterFS](GlusterFS)
+* Виртуализация
+    * [VirtualBox](VirtualBox)
 * Языки программмирования
     * [PHP](wiki/PHP)
         * Отладчики, профилировщики
@@ -60,6 +62,7 @@
 * Hardware
     * [Видеокарта](wiki/Videocard)
     * [3g-модем](wiki/3gmodem)
+    * [Audio](Audio) - работа со звуком
 * Нагрузочное тестирование
     * [Siege](wiki/Siege)
     * [Yandex.Tank](wiki/YandexTank)
