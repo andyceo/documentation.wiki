@@ -13,13 +13,13 @@
             * [PHP GD libraries on Ubuntu 8.04.md](wiki/PHP-GD-libraries-on-Ubuntu-8.04)
     * [Python](wiki/Python)
 * Веб-серверы
-    * **apache_standalone** [Apache как единственный веб-сервер](Apache as standalone web server)
-    * **nginx_standalone** [Nginx как единственный веб-сервер](Nginx as standalone web server)
-    * **nginx_apache**: Nginx как проксирующий сервер (frontend), Apache как бекенд (backend)
+    * apache_standalone: [Apache как единственный веб-сервер](Apache as standalone web server)
+    * nginx_standalone: [Nginx как единственный веб-сервер](Nginx as standalone web server)
+    * nginx_apache: Nginx как проксирующий сервер (frontend), Apache как бекенд (backend)
         1. [Установка Apache как backend](Apache as backend web server)
         2. [Установка nginx как frontend](Nginx as frontend web server)
-    * **varnish_apache**: Varnish как проксирующий сервер (frontend), Apache как бекенд (backend)
-    * **Дополнительно**
+    * varnish_apache: Varnish как проксирующий сервер (frontend), Apache как бекенд (backend)
+    * Дополнительно
         * [Описание основных настроек Apache](Apache Main Settings)
         * [Возможные проблемы в работе веб-серверов](Web Server Main Troubleshooting)
 * FTP-серверы
@@ -34,7 +34,17 @@
     * [Subversion (SVN)](wiki/Subversion)
 * Сеть
     * [SSH](wiki/SSH)
-    * [NTP](wiki/NTP)
+    * [NTP](wiki/NTP) - служба точного времени
+    * [Remote Desktop](Remote Desktop)
+    * Туннели
+        * [httptunnel](httptunnel)
+        * [sshtunnel](sshtunnel)
+        * [gogo6](gogo6)
+    * Proxy - настройка прокси в системе
+        * cntlm - один MS-прокси для всех программ
+    * VPN
+        * [KerioVPN](KerioVPN)
+    * [Network Misc](Network Misc)
 * IDEs
     * [PhpStorm](wiki/PhpStorm)
 * Drupal
@@ -52,7 +62,7 @@
 * Разное
     * [Dropbox](wiki/Dropbox)
     * [etckeeper](wiki/etckeeper)
-    * [OpenWRT](wiki/OpenWRT)
+    * [Роутеры и OpenWRT](OpenWRT)
     * [LVM](wiki/LVM)
     * [Ansible](wiki/Ansible)
     * [logrotate](wiki/logrotate)
