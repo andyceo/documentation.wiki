@@ -70,6 +70,8 @@
     * [Drupal Views](wiki/Drupal Views)
     * [Sphinx for Drupal](wiki/Sphinx for Drupal)
     * [Similar projects](similar_projects)
+* Symfony2
+    * [Create Symfony2 Bundle](Create Symfony2 Bundle)
 * Hardware
     * [Видеокарта](wiki/Videocard)
     * [3g-модем](wiki/3gmodem)
