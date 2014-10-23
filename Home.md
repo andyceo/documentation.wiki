@@ -86,3 +86,4 @@
     * [Mantis](wiki/Mantis)
     * [ModernCV](wiki/ModernCV)
     * [Полезные программы и пакеты](Useful programs and packages)
+    * [Телефоны](Phones)
