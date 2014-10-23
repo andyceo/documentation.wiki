@@ -1,25 +1,30 @@
 ## Установка ##
 
-<code>
+```bash
 git clone git://github.com/splitbrain/dokuwiki.git dokuwiki.ruware.com
 cd dokuwiki.ruware.com
 git pull
 git checkout release_stable_2010-11-07
-</code>
+```
+
+Настройте веб-сервер по вкусу. Пример настройки для проксирующего Nginx и Apache в качестве бекенда см. конфиги виртуальных хостов:
+ 
+- Dokuwiki Nginx virtual host: [dokuwiki.conf](misc/config/nginx/dokuwiki.conf)
+- Dokuwiki Apache virtual host: [dokuwiki.conf](misc/config/apache/dokuwiki.conf)
 
 
 ## Обновление ##
 
-<code>
+```bash
 cd dokuwiki.ruware.com
 git pull
 git checkout release_stable_2010-11-07
-</code>
-
+```
 
 **Ссылки:**
-  * [GIT-репозиторий по HTTP](http://github.com/splitbrain/dokuwiki)
+
+  * [GIT-репозиторий Dokuwiki по HTTP](http://github.com/splitbrain/dokuwiki)
 
 ## Плагины ##
 
-ставим плагин удобного списка: http://aipl.ie.cuhk.edu.hk/~adrian/doku.php/software/doku_mllist
+Ставим плагин удобного списка: http://aipl.ie.cuhk.edu.hk/~adrian/doku.php/software/doku_mllist
