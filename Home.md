@@ -86,5 +86,6 @@
     * [Mantis](wiki/Mantis)
     * [ModernCV](wiki/ModernCV)
     * [Полезные программы и пакеты](Useful programs and packages)
+    * [Полезные команды](Linux commands cheat sheet)
     * [Телефоны](Phones)
     * [WindowsXP](WindowsXP)
