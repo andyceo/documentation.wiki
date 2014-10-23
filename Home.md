@@ -36,9 +36,9 @@
     * [phpMyAdmin](wiki/phpMyAdmin)
     * [Sphinx](wiki/Sphinx)
 * Системы контроля версий
-    * [Git](wiki/Git)
-    * [Gitosis](wiki/Gitosis)
-    * [Subversion (SVN)](wiki/Subversion)
+    * [Git](Git)
+    * [Gitosis](Gitosis)
+    * [Subversion (SVN)](Subversion)
 * Сеть
     * [SSH](wiki/SSH)
     * [NTP](wiki/NTP) - служба точного времени

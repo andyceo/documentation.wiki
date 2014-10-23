@@ -184,24 +184,31 @@ subtree История коммитов из внешнего проекта п�
 Источник: http://wiki.hasanov.ru/web-dev/git-help
 Также можно посмотреть: http://help.github.com/git-cheat-sheets/
 
+# Git под Windows
 
-# Разное
-
-
-## Дополнительная информация на русском
-
-  * [[http://habrahabr.ru/blogs/Git/60347/|Git Wizardry]] - !!!
-  * [[http://wiki.etersoft.ru/UsesGit|Использование Git для разработки в Etersoft]] - !!
-  * [[http://gq.net.ru/2009/12/16/git-history-rewrite/|Редактирование истории в git]] - !
-  * [[http://ru.w3support.net/index.php?db=so&id=315911|Git для начинающих: окончательное практическое руководство]] - машинный перевод с англ.?
-  * [[http://lib.custis.ru/%D0%9B%D0%B8%D0%BD%D1%83%D1%81_%D0%A2%D0%BE%D1%80%D0%B2%D0%B0%D0%BB%D1%8C%D0%B4%D1%81_%D0%BE_GIT_%D0%BD%D0%B0_Google_Talks#cite_ref-8|Линус Торвальдс о GIT на Google Talks]]
-  * [[http://www.freesource.info/wiki/RuslanHihin/GitTutorial1|Учебник введение в git (для версии 1.5.1 или более поздняя версия)]]
-  * [[http://www.freesource.info/wiki/RuslanHihin/20povsedevnyxkomandgit|20 повседневных команд git]]
-  * [[http://habrahabr.ru/blogs/Git/106912/|Удачная модель ветвления для Git]]
-  * Интересная графическая штука вроде TortoiseSVN для Gnome: http://live.gnome.org/giggle
+## Установка и настройка Git в Windows
+  
+  * [Установка git в Windows (на этот раз подробно)](http://kuroikaze85.wordpress.com/2009/12/16/git-on-windows/)
+  * [Делаем, чтобы git при pull/push не спрашивал пароли на ssh-ключ](http://help.github.com/ssh-key-passphrases/), искать "Auto-launching ssh-agent on msysgit"
+  * Доп. инфо: http://stackoverflow.com/questions/370030/git-cant-remember-my-passphrase
 
 ## Установка TorotoiseGIT под Windows XP
+
   * Сначала скачиваем и распаковываем в какую-нибудь папку проект http://code.google.com/p/msysgit/downloads/list PORTABLE последнюю версию.
   * Затем ставим http://code.google.com/p/tortoisegit/downloads/list последнюю версию.
   * Затем перезагружаем комп
   * Лезем в настройки TorotoiseGIT и настраиваем путь до проекта msysgit
+
+# Разное
+
+## Дополнительная информация на русском
+
+  * [Git Wizardry](http://habrahabr.ru/blogs/Git/60347/) - !!!
+  * [Использование Git для разработки в Etersoft](http://wiki.etersoft.ru/UsesGit) - !!
+  * [Редактирование истории в git](http://gq.net.ru/2009/12/16/git-history-rewrite/) - !
+  * [Git для начинающих: окончательное практическое руководство](http://ru.w3support.net/index.php?db=so&id=315911) - машинный перевод с англ.?
+  * [Линус Торвальдс о GIT на Google Talks](http://lib.custis.ru/%D0%9B%D0%B8%D0%BD%D1%83%D1%81_%D0%A2%D0%BE%D1%80%D0%B2%D0%B0%D0%BB%D1%8C%D0%B4%D1%81_%D0%BE_GIT_%D0%BD%D0%B0_Google_Talks#cite_ref-8)
+  * [Учебник введение в git (для версии 1.5.1 или более поздняя версия)](http://www.freesource.info/wiki/RuslanHihin/GitTutorial1)
+  * [20 повседневных команд git](http://www.freesource.info/wiki/RuslanHihin/20povsedevnyxkomandgit)
+  * [Удачная модель ветвления для Git](http://habrahabr.ru/blogs/Git/106912/)
+  * [Интересная графическая штука вроде TortoiseSVN для Gnome](http://live.gnome.org/giggle)
