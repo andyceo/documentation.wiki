@@ -24,6 +24,7 @@
     * nginx_apache: Nginx как проксирующий сервер (frontend), Apache как бекенд (backend)
         1. [Установка Apache как backend](Apache as backend web server)
         2. [Установка nginx как frontend](Nginx as frontend web server)
+        3. Дополнительно: [Инструкция для Ubuntu 8.04](nginx_apache)
     * varnish_apache: Varnish как проксирующий сервер (frontend), Apache как бекенд (backend)
     * Дополнительно
         * [Описание основных настроек Apache](Apache Main Settings)
