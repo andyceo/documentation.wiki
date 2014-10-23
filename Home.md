@@ -69,6 +69,7 @@
     * [Drupal old](wiki/Drupal_old)
     * [Drupal Views](wiki/Drupal Views)
     * [Sphinx for Drupal](wiki/Sphinx for Drupal)
+    * [Similar projects](similar_projects)
 * Hardware
     * [Видеокарта](wiki/Videocard)
     * [3g-модем](wiki/3gmodem)
@@ -93,3 +94,5 @@
     * [Телефоны](Phones)
     * [WindowsXP](WindowsXP)
     * [Бекапы](Backups)
+    * [Misc](Misc)
+    * [Trading](Trading)
