@@ -79,3 +79,34 @@ Y PPA Manager
 
 0AD (игра)
 
+
+
+====== Установка Oracle SQL Developer на Ubuntu 10.10 ======
+
+
+  - Скачать RPM-пакет SQL Developer`а с сайта Oracle: http://www.oracle.com/technetwork/developer-tools/sql-developer/downloads/index.html
+      Для этого, возможно, придется там сначала зарегистрироваться.
+  - Установить в Ubuntu утилиту alien: <code bash>sudo aptitude install alien</code>
+  - Перейти в папку, где лежит скачанный RPM-файл SQL Developer'а: <code bash>cd ~/Downloads</code>
+  - Выполнить там: <code bash>sudo alien --scripts sqldeveloper*.rpm</code> После этого в этой же папке будет лежать готовый для установки deb-пакет.
+  - Открыть папку в Nautilus и открыть файл. Будет предложено установить программу. Установить. Или так: <code bash>sudo dpkg -i sqldeveloper*.deb</code>
+  - Если попытаться запустить программу, то будет выдано примерно следующее:<code bash>
+$ sqldeveloper 
+
+Oracle SQL Developer
+ Copyright (c) 1997, 2009, Oracle and/or its affiliates.All rights reserved. 
+
+Type the full pathname of a J2SE installation (or Ctrl-C to quit), the path will be stored in ~/.sqldeveloper/jdk
+
+</code> Нужно создать директорию для настроек в профиле пользователя и файл jdk, содержащий строку пути до JDK. Делаем:
+    - Создаем папку и файл: <code bash>
+mkdir ~/.sqldeveloper
+touch ~/.sqldeveloper/jdk
+</code>
+    - Узнаем путь до Java jdk или sdk: <code bash>ls /usr/lib/jvm/</code> Путь обычно будет такой: ''/usr/lib/jvm/java-6-openjdk''
+    - Вставляем в файл этот путь: <code bash>nano ~/.sqldeveloper/jdk</code>
+  - Программа будет доступна из меню "Приложения->Программирование->SQL Developer". Запустить оттуда (или из терминала ''sqldeveloper'') и радоваться.
+
+**Ссылки:**
+
+  * http://samushka.blogspot.com/2009/04/installing-oracle-sql-developer-on.html
