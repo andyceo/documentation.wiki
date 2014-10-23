@@ -92,3 +92,4 @@
     * [bash](bash)
     * [Телефоны](Phones)
     * [WindowsXP](WindowsXP)
+    * [Бекапы](Backups)
