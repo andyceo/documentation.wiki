@@ -36,10 +36,11 @@
     * [MySQL](wiki/MySQL)
     * [phpMyAdmin](wiki/phpMyAdmin)
     * [Sphinx](wiki/Sphinx)
-* Системы контроля версий
+* Системы контроля версий (VCS)
     * [Git](Git)
     * [Gitosis](Gitosis)
     * [Subversion (SVN)](Subversion)
+    * [git-svn](git-svn)
 * Сеть
     * [SSH](wiki/SSH)
     * [NTP](wiki/NTP) - служба точного времени
@@ -70,6 +71,7 @@
     * [Drupal Views](wiki/Drupal Views)
     * [Sphinx for Drupal](wiki/Sphinx for Drupal)
     * [Similar projects](similar_projects)
+    * [Drupal 6 to 7 upgrade](Drupal 6 to 7 upgrade)
 * Symfony2
     * [Create Symfony2 Bundle](Create Symfony2 Bundle)
 * Hardware
@@ -98,3 +100,4 @@
     * [Бекапы](Backups)
     * [Misc](Misc)
     * [Trading](Trading)
+    * [Cryptocurrencies](Cryptocurrencies)

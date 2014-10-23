@@ -34,3 +34,28 @@
 ====== Класс интеграции с сайтом Финам ======
 ===== Свойства =====
 ===== Методы =====
+
+
+# Trading
+
+====== Документация торгового робота ======
+
+О торговом роботе на Python, или иногда начать с документации проще, чем прогать.
+
+  * Описание структуры
+  * Описание работы в общем
+  * Как написать по-быстрому свою торговую систему, работающую по своим алгоритмам? Протестить и т.п.
+  * Документирование функций
+
+
+  - [[trading:terminal|Терминал]] (Базовый класс)
+  - [[trading:instrument|Инструмент]] (Базовый (и единственный) класс)
+
+
+Некоторые полезные нагугленные ссылки:
+Финансовые библиотеки для Python (и не только):
+  * [[http://quantlib.org/index.shtml|Quantlib]] - свободная библиотека для количественного финансового анализа. (Есть для Python, R - в репах Ubuntu) Как иронично - [[http://andyceo.ruware.com/blog/andyceo/o-proekte-quantlib|мой пост]] в диком прошлом об этой библиотеке.
+  * [[http://www.goldb.org/ystockquote.html|Python API For Yahoo Finance Stock Data]] - небольшой модуль для работы с Yahoo Finance
+  * [[http://www.activestate.com/blog/2010/06/must-have-python-packages-finance|Must-Have Python Packages for Finance]] - постоянно попадающийся при поиске 'python finance library' список библиотек
+  * [[http://stackoverflow.com/questions/2259379/basic-financial-library-for-python|Basic Financial Library for Python]] - ответ на StackOverflow
+  * [[http://stackoverflow.com/questions/4406481/technical-analysis-in-python|Technical analysis in python]] - Технический анализ в Python, ответ на StackOverflow
