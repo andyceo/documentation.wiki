@@ -33,6 +33,7 @@
     * [Proftpd](wiki/Proftpd)
 * Базы данных и поиск, индексация
     * [MySQL](wiki/MySQL)
+    * [phpMyAdmin](wiki/phpMyAdmin)
     * [Sphinx](wiki/Sphinx)
 * Системы контроля версий
     * [Git](wiki/Git)
@@ -73,7 +74,6 @@
     * [Ansible](wiki/Ansible)
     * [logrotate](wiki/logrotate)
     * [Midnight Commander](wiki/mc)
-    * [phpMyAdmin](wiki/phpMyAdmin)
     * [DokuWiki](wiki/DokuWiki)
     * [Mantis](wiki/Mantis)
     * [ModernCV](wiki/ModernCV)
