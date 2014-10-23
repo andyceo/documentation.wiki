@@ -53,7 +53,8 @@
         * [KerioVPN](KerioVPN)
     * [Network Misc](Network Misc)
 * IDEs
-    * [PhpStorm](wiki/PhpStorm)
+    * [PhpStorm](PhpStorm)
+    * [Eclipse](Eclipse)
 * Drupal
     * [Drush](wiki/Drush)
     * [Drupal 8](wiki/Drupal-8)
