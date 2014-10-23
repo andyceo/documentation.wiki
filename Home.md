@@ -87,5 +87,6 @@
     * [ModernCV](wiki/ModernCV)
     * [Полезные программы и пакеты](Useful programs and packages)
     * [Полезные команды](Linux commands cheat sheet)
+    * [bash](bash)
     * [Телефоны](Phones)
     * [WindowsXP](WindowsXP)
