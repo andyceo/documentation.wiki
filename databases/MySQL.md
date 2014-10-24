@@ -1,12 +1,11 @@
 **Протестировано под Ubuntu 8.04 и Ubuntu 10.04.**
 
 
-## Установка mysql ##
+## Установка mysql
 
     sudo aptitude install mysql-server mysql-client
 
-
-## Настройка mysql ##
+## Настройка mysql
 
 Ограничение на количество открываемых файлов накладывает операционная система. http://dev.mysql.com/doc/refman/5.1/en/table-cache.html
 
@@ -18,119 +17,13 @@
 
 Файл настроек на конфигурацию с 2-мя Гб памяти. Помимо БД на сервере будут еще веб-сервер, фтп-сервер.
 
-    # @see http://dev.mysql.com/doc/mysql/en/server-system-variables.html
-    # Remember to edit /etc/mysql/debian.cnf when changing the socket location.
-    [client]
-    port            = 3306
-    socket          = /var/run/mysqld/mysqld.sock
+Содержимое файла `/etc/mysql/my.cnf` см. [тут](databases/config/my.cnf).
 
-    # This was formally known as [safe_mysqld]. Both versions are currently parsed.
-    [mysqld_safe]
-    socket          = /var/run/mysqld/mysqld.sock
-    nice            = 0
-
-    [mysqld]
-    user            = mysql
-    pid-file        = /var/run/mysqld/mysqld.pid
-    socket          = /var/run/mysqld/mysqld.sock
-    port            = 3306
-    basedir         = /usr
-    datadir         = /var/lib/mysql
-    tmpdir          = /tmp
-    lc-messages-dir = /usr/share/mysql
-    skip-external-locking
-
-    bind-address            = 127.0.0.1
-
-    max_allowed_packet      = 16M
-    thread_stack            = 128K
-    thread_cache_size       = 8
-    max_connections         = 20
-
-    myisam-recover          = DEFAULT
-
-    # table_open_cache was previously known as table_cache in MySQL 5.1.2 and earlier.
-    table_open_cache        = 1024
-    thread_concurrency      = 8
-
-    max_heap_table_size     = 32M
-    tmp_table_size          = 32M
-
-    # key_buffer_size was previously known as key_buffer
-    key_buffer_size         = 64M
-    key_cache_division_limit= 70
-
-    sort_buffer_size        = 16M
-    read_buffer_size        = 4M
-    read_rnd_buffer_size    = 4M
-    myisam_sort_buffer_size = 4M
-
-    # Query Cache Configuration
-    query_cache_limit       = 1M
-    query_cache_size        = 32M
-    query_cache_type        = 1
-
-
-    # Error logging goes to syslog. This is a Debian improvement :)
-    # Error logging goes to syslog due to /etc/mysql/conf.d/mysqld_safe_syslog.cnf.
-    #
-    # Here you can see queries with especially long duration
-    log_slow_queries        = /var/log/mysql/mysql-slow.log
-    long_query_time         = 3
-    #log-queries-not-using-indexes #it save MANY simple queries, so commented
-
-
-    #
-    # The following can be used as easy to replay backup logs or for replication.
-    # note: if you are setting up a replication slave, see README.Debian about
-    #       other settings you may need to change.
-    #server-id              = 1
-    #log_bin                = /var/log/mysql/mysql-bin.log
-    expire_logs_days        = 10
-    max_binlog_size         = 100M
-    #binlog_do_db           = include_database_name
-    #binlog_ignore_db       = include_database_name
-    #
-    # * InnoDB
-    #
-    # InnoDB is enabled by default with a 10MB datafile in /var/lib/mysql/.
-    # Read the manual for more InnoDB related options. There are many!
-    #
-    # * Security Features
-    #
-    # Read the manual, too, if you want chroot!
-    # chroot = /var/lib/mysql/
-    #
-    # For generating SSL certificates I recommend the OpenSSL GUI "tinyca".
-    #
-    # ssl-ca=/etc/mysql/cacert.pem
-    # ssl-cert=/etc/mysql/server-cert.pem
-    # ssl-key=/etc/mysql/server-key.pem
-    innodb_buffer_pool_size = 1024M
-
-    [mysqldump]
-    quick
-    quote-names
-    max_allowed_packet      = 16M
-
-    [mysql]
-    #no-auto-rehash # faster start of mysql but no tab completition
-
-    [isamchk]
-    key_buffer             = 16M
-
-
-    #
-    # * IMPORTANT: Additional settings that can override those from this file!
-    #   The files must end with '.cnf', otherwise they'll be ignored.
-    #
-    !includedir /etc/mysql/conf.d/
-
-### MyISAM ###
+### MyISAM
 
 Раздел в разработке.
 
-### InnoDB ###
+### InnoDB
 
   * **innodb_buffer_pool_size** - это очень важный параметр для настройки InnoDB. Таблицы этого типа гораздо более чувствительны к размеру буфера, нежели MyISAM. MyISAM может нормально работать даже при дефолтном значении `buffer_size`, в отличии от InnoDB, производительность которых будет заметно ниже при значении `innodb_buffer_pool_size` по умолчанию и больших объемах данных. Также пул буферов InnoDB самостоятельно кэширует индексы и данные, так что не нужно оставлять место для кэша ОС. Обычно предполагается выделение 70 - 80% памяти для серверов, на которых ничего не запущено, кроме InnoDB. Некоторые правила key_buffer применимы и в этом параметре: если у вас небольшие объемы данных и они не собираются стремительно увеличиваться, не завышайте значение innodb_buffer_pool_size, вы сможете найти свободной оперативной памяти лучшее применение. Вот формула в виде запроса, предложенная [здесь](http://dba.stackexchange.com/questions/4303/optimizing-innodb-default-settings), вычисляющая рекомендованное значение этого буфера:
 
@@ -146,7 +39,7 @@
 
 Ссылки: http://maxq.ru/lib/53/
 
-## Дампы ##
+## Дампы
 
 Сделать дамп:
 
@@ -160,7 +53,7 @@
 
   http://dhampik.ru/blog/import-mysql-dump
 
-## Работа с большими дампами ##
+## Работа с большими дампами
 
 Чтобы разделить большой дамп по кускам на каждую таблицу при встрече `CREATE TABLE`, можно использовать такой скрипт:
 
@@ -231,7 +124,7 @@
 
 PS: Также можно использовать `split` (http://philipp.cuntz.org/2011/01/linux-split-large-text-files.html, http://ru.wikipedia.org/wiki/Split)
 
-## Создать нового MySQL-пользователя ##
+## Создать нового MySQL-пользователя
 
 Создать нового MySQL пользователя и предоставить ему все права на некую базу данных очень просто:
 
@@ -245,7 +138,7 @@ PS: Также можно использовать `split` (http://philipp.cuntz
 
     GRANT ALL PRIVILEGES ON database.* TO 'user'@'%' IDENTIFIED BY 'password';
 
-## Смена пароля для root (и других пользователей) ##
+## Смена пароля для root (и других пользователей)
 
 Свой пароль можно поменять через:
 
@@ -274,7 +167,7 @@ PS: Также можно использовать `split` (http://philipp.cuntz
 * http://www.opennet.ru/tips/info/606.shtml
 
 
-## Перенос MySQL с одного сервера на другой ##
+## Перенос MySQL с одного сервера на другой
 
 - Сначала надо выключить mysql на старом сервере:
 
@@ -318,8 +211,7 @@ PS: Также можно использовать `split` (http://philipp.cuntz
 
     Источник: http://www.opennet.ru/tips/info/1549.shtml
 
-
-## Обновление с помошью dotdeb.org ##
+## Обновление с помошью dotdeb.org
 
 Что получилось?
 Запуск
