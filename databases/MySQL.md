@@ -17,7 +17,7 @@
 
 Файл настроек на конфигурацию с 2-мя Гб памяти. Помимо БД на сервере будут еще веб-сервер, фтп-сервер.
 
-Содержимое файла `/etc/mysql/my.cnf` см. [тут](databases/config/my.cnf).
+Содержимое файла `/etc/mysql/my.cnf` см. [тут](databases/config/mysql/my.cnf).
 
 ### MyISAM
 
