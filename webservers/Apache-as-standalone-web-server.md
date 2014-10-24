@@ -23,3 +23,8 @@
 6. Перезапустить Apache
 
         sudo service apache2 restart
+
+## Статус сервера Apache
+
+- http://petrenco.com/php.php?txt=106
+- http://www.simplecoding.org/opredelyaem-nagruzku-na-server-apache.html
