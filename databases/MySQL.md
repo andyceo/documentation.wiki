@@ -247,3 +247,8 @@ PS: Также можно использовать `split` (http://philipp.cuntz
 **Источники:**
 * [dpkg: error processing mysql-server (--configure)](http://ubuntuforums.org/showthread.php?t=873171)
 * [Mysql fails to install after "aptitude purge mysql-server --purge-unused"](http://www.linux-archive.org/debian-user/108744-mysql-fails-install-after-aptitude-purge-mysql-server-purge-unused.html)
+
+## Полезные статьи
+
+- [Принципы работы СУБД. MVCC](http://habrahabr.ru/post/208400/)
+- [Использование EXPLAIN. Улучшение запросов](http://habrahabr.ru/post/211022/)
