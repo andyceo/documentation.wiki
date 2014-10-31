@@ -83,6 +83,9 @@
 * Нагрузочное тестирование
     * [Siege](wiki/Siege)
     * [Yandex.Tank](wiki/YandexTank)
+* Терминалы, bash
+    * [bash](bash)
+    * [tmux](tmux)
 * Разное
     * [Dropbox](wiki/Dropbox)
     * [etckeeper](wiki/etckeeper)
@@ -96,7 +99,6 @@
     * [Полезные программы и пакеты](Useful programs and packages)
     * [Полезные команды](Linux commands cheat sheet)
     * [Linux - разное](Linux - misc)
-    * [bash](bash)
     * [Телефоны](Phones)
     * [WindowsXP](WindowsXP)
     * [Бекапы](Backups)
