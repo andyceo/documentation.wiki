@@ -1,9 +1,10 @@
 ## Управление сессиями
 
 - Запустить новую сессию: `tmux` | `tmux new-session` | `tmux new-session -s [имя сессии]`
-- Подключиться к уже созданной сессии: `tmux attach` | `tmux attach-session -s [имя сессии]` | `tmux -a`
+- Подключиться к уже созданной сессии: `tmux attach` | `tmux attach-session -t [имя сессии]` | `tmux -a`
+- Переименовать сессию: `tmux rename-session [-t current-name] [new-name]`
+- Просмотреть список активных сессий: `tmux ls` | `tmux list-sessions`
 - Отсоединиться от текущей сессии: `tmux detach` или **Ctrl+B D**
-- Просмотреть список активных сессий: `tmux ls`
 - Удалить сессию: `tmux kill-session -t [имя сессии]`
 - Удалить все сессии: `tmux kill-server`
 
