@@ -51,7 +51,7 @@
 
 ### Как в своем модуле предоставить блок? ###
 
-- Нужно написать плагин блока. Он представляет из себя php-файл с классом плагина. Класс описан аннотацией блокового плагина. php-файл нужно положить в папку `yourmodule/lib/Drupal/yourmodule/Plugin/Block/YourModuleBlock.php`. Примеры:
+- Нужно написать плагин блока. Он представляет из себя php-файл с классом плагина. Класс описан аннотацией блокового плагина. php-файл нужно положить в папку `yourmodule/src/Plugin/Block/YourModuleBlock.php`. Примеры:
   - **UserLoginBlock** (`\Drupal\user\Plugin\Block\UserLoginBlock`)
   - **BookNavigationBlock** (`\Drupal\book\Plugin\Block\BookNavigationBlock`)
 
