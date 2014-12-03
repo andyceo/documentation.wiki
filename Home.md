@@ -3,6 +3,7 @@
     * [CEPH](CEPH)
     * [GlusterFS](GlusterFS)
     * [Как отключить шифрование домашней папки, если вы нечаянно включили его при установке](Disable Encryption of the Home Folder)
+    * [tar - шпаргалка](tar)
 * Виртуализация
     * [VirtualBox](VirtualBox)
     * [Videocard passthrough](Videocard-passthrough)
