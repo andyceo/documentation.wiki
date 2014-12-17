@@ -107,7 +107,7 @@ CustomBlock.php
 
 ### Какие таблицы создаются для сущности? ###
 
-![Entity tables image](img/entity_tables.png)
+![Entity tables image](../drupal/img/entity_tables.png)
 
 ### Какие возможные контроллеры могут быть у сущности? ###
 
