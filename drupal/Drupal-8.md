@@ -107,7 +107,7 @@ CustomBlock.php
 
 ### Какие таблицы создаются для сущности? ###
 
-https://docs.google.com/spreadsheets/d/14QGCwKlsC1V1l0P94uXbMphsCh1fnN1ATBOnTsK27xI/edit#gid=0
+![Entity tables image](img/entity_tables.png)
 
 ### Какие возможные контроллеры могут быть у сущности? ###
 
