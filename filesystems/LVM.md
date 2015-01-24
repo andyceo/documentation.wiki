@@ -96,4 +96,5 @@ vgchange -a y vg
   * http://forum.ubuntu.ru/index.php?topic=105829.0
   * http://help.ubuntu.ru/wiki/lvm
   * http://xgu.ru/wiki/LVM
+  * [LVM | ArchWiki](https://wiki.archlinux.org/index.php/LVM_%28%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9%29)
   
