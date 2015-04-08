@@ -1,3 +1,5 @@
+## Настройка сервера
+
 В конфигурацию по умолчанию внести следующие настройки (файл `/etc/ssh/sshd_config`):
 
         PermitRootLogin no
@@ -23,11 +25,40 @@
 * http://www.openbsd.ru/docs/ssh-tips.html
 * http://habrahabr.ru/post/122445/
 
-Еще инфа:
+
+## Настройка рабочей станции
 
 1. Создаем ключ
+    
+        ssh-keygen
+        
+Если ты ненероком создал ключ с паролем (passphrase), и теперь хочешь отключить пароль, то можно сделать так:
+
+        ssh-keygen -p [-P old_passphrase] [-N new_passphrase] [-f keyfile]
+        
+Или просто напечатать `ssh-keygen -p` в терминале, и пройти процесс смены (отключения) пароля интерактивно. См. [How do I remove the passphrase for the SSH key without having to create a new key?](http://stackoverflow.com/questions/112396/how-do-i-remove-the-passphrase-for-the-ssh-key-without-having-to-create-a-new-ke)
+    
 2. Копируем на свои сервера
-3. Копируем на Github, Bitbucket
+
+        ssh-copy-id REMOTE_USER@REMOTE_SERVER
+
+3. Копируем в аккаунты Github, Bitbucket
+
+4. В случае каких-то особенных настроек, например, использования нескольких ключей, можно использовать файл `~/.ssh/config`:
+
+        Host dev
+          IdentityFile ~/.ssh/your_private_key
+          Hostname dev.example.com
+          Port 1837
+          User user_at_dev
+        
+        Host sources
+          IdentityFile ~/.ssh/your_private_key
+          Hostname sources.example.com
+          Port 1837
+          User user_at_sources
+
+После этого можно зайти на разработческий сервер так: `ssh dev`
 
 Проблемы?
 
@@ -37,13 +68,3 @@
 
 * http://help.github.com/linux-set-up-git/
 * http://www.veebsbraindump.com/2010/12/github-ubuntu-ssh-error-agent-admitted-failure-to-sign-using-the-key/
-
-Копирование ключа на другой сервер:
-
-        ssh-copy-id REMOTE_USER@REMOTE_SERVER
-        
-Если ты ненероком создал ключ с паролем (passphrase), и теперь хочешь отключить пароль, то можно сделать так:
-
-        ssh-keygen -p [-P old_passphrase] [-N new_passphrase] [-f keyfile]
-        
-Или просто напечатать `ssh-keygen -p` в терминале, и пройти процесс смены (отключения) пароля интерактивно. См. [How do I remove the passphrase for the SSH key without having to create a new key?](http://stackoverflow.com/questions/112396/how-do-i-remove-the-passphrase-for-the-ssh-key-without-having-to-create-a-new-ke)
