@@ -39,3 +39,4 @@ sudo update-grub
 - http://habrahabr.ru/post/211909/
 - http://www.pugetsystems.com/labs/articles/Multiheaded-NVIDIA-Gaming-using-Ubuntu-14-04-KVM-585/#Step1EdittheUbuntumodulesandbootloader
 - http://vfio.blogspot.nl/2014/08/iommu-groups-inside-and-out.html
+- http://ubuntovod.ru/instructions/probros-videokarty-v-kvm-iz-pod-ubuntu.html
