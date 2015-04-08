@@ -32,11 +32,11 @@
     
         ssh-keygen
         
-Если ты ненероком создал ключ с паролем (passphrase), и теперь хочешь отключить пароль, то можно сделать так:
-
+    Если ты ненероком создал ключ с паролем (passphrase), и теперь хочешь отключить пароль, то можно сделать так:
+    
         ssh-keygen -p [-P old_passphrase] [-N new_passphrase] [-f keyfile]
-        
-Или просто напечатать `ssh-keygen -p` в терминале, и пройти процесс смены (отключения) пароля интерактивно. См. [How do I remove the passphrase for the SSH key without having to create a new key?](http://stackoverflow.com/questions/112396/how-do-i-remove-the-passphrase-for-the-ssh-key-without-having-to-create-a-new-ke)
+            
+    Или просто напечатать `ssh-keygen -p` в терминале, и пройти процесс смены (отключения) пароля интерактивно. См. [How do I remove the passphrase for the SSH key without having to create a new key?](http://stackoverflow.com/questions/112396/how-do-i-remove-the-passphrase-for-the-ssh-key-without-having-to-create-a-new-ke)
     
 2. Копируем на свои сервера
 
@@ -58,7 +58,7 @@
           Port 1837
           User user_at_sources
 
-После этого можно зайти на разработческий сервер так: `ssh dev`
+    После этого можно зайти на разработческий сервер так: `ssh dev`
 
 Проблемы?
 
