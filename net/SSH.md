@@ -68,3 +68,27 @@
 
 * http://help.github.com/linux-set-up-git/
 * http://www.veebsbraindump.com/2010/12/github-ubuntu-ssh-error-agent-admitted-failure-to-sign-using-the-key/
+
+
+## SCP
+
+1. LOCAL => REMOTE:
+
+        scp file1 file2... user@host.domain:path
+        
+    Example:
+    
+        scp ann beth clyde forsythe@linux.nmt.edu:/u/forsythe/tmp
+
+2. REMOTE => LOCAL
+
+        scp user@host.domain:path file1 file2... dest
+        
+    Example:
+    
+        scp 'forsythe@linux.nmt.edu:/u/forsythe/images/*.jpg' pictures/LaborDay
+        
+Источники:
+
+* http://infohost.nmt.edu/tcc/help/xfer/scp.html
+* http://www.hypexr.org/linux_scp_help.php
