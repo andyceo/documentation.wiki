@@ -38,6 +38,7 @@
     * [Proftpd](wiki/Proftpd)
 * Базы данных и поиск, индексация
     * [MySQL](wiki/MySQL)
+    * [SQLite](wiki/SQLite)
     * [phpMyAdmin](wiki/phpMyAdmin)
     * [Sphinx](wiki/Sphinx)
 * Системы контроля версий (VCS)
