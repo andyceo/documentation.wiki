@@ -47,6 +47,7 @@
     * [Subversion (SVN)](Subversion)
     * [git-svn](git-svn)
 * Сеть
+    * [Console WiFi](Console-WiFi)
     * [SSH](wiki/SSH)
     * [NTP](wiki/NTP) - служба точного времени
     * [Remote Desktop](Remote Desktop)
