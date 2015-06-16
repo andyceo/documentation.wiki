@@ -104,6 +104,7 @@
     * [Linux - разное](Linux - misc)
     * [Телефоны](Phones)
     * [WindowsXP](WindowsXP)
+    * [Windows7](Windows7)
     * [Бекапы](Backups)
     * [Misc](Misc)
     * [Trading](Trading)
