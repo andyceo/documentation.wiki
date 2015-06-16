@@ -184,24 +184,63 @@ subtree История коммитов из внешнего проекта п�
 Источник: http://wiki.hasanov.ru/web-dev/git-help
 Также можно посмотреть: http://help.github.com/git-cheat-sheets/
 
-# Git под Windows
+## Форки, работа с Bitbucket & Github сервисами
 
-## Установка и настройка Git в Windows
+Предполагается, что вы уже форкнули какой-либо репозиторий на Bitbucket или Github, через веб-интерфейс.
+
+### Создание upstream-ветки
+
+* Создаем связь с upstream-репозиторием:
+
+        git remote add upstream git@bitbucket.org:USER_LOGIN/UPSTREAM_REPO_NAME.git
+
+* Скачиваем данные из upstream-репозитория:
+
+        git fetch upstream
+
+* Создаем локальную ветку `upstream`, которая будет связана с веткой `master` upstream-репозитория и сразу переключимся на нее:
+
+        git checkout -b upstream upstream/master
+
+### Разрешение конфликтов форка с основным репозиторием
+
+Предполагается, что вы ведете работу в ветке `master`, и у вас есть ветка `upstream` (см. Создание upstream-ветки) 
+
+    # Обновим upstream до актуального состояния
+    git checkout upstream
+    git pull
+    
+    # Сольем свой master с upstream
+    git checkout master
+    git merge upstream
+    
+    # смотрим и решаем конфликты
+    git status
+    <<<Разрешить конфликт в редакторе, например PHPStorm>>>
+    
+    # заканчиваем слияние
+    git add FILE_WITH_RESOLVED_CONFLICT
+    git commit
+    git push
+
+## Git под Windows
+
+### Установка и настройка Git в Windows
   
   * [Установка git в Windows (на этот раз подробно)](http://kuroikaze85.wordpress.com/2009/12/16/git-on-windows/)
   * [Делаем, чтобы git при pull/push не спрашивал пароли на ssh-ключ](http://help.github.com/ssh-key-passphrases/), искать "Auto-launching ssh-agent on msysgit"
   * Доп. инфо: http://stackoverflow.com/questions/370030/git-cant-remember-my-passphrase
 
-## Установка TorotoiseGIT под Windows XP
+### Установка TorotoiseGIT под Windows XP
 
   * Сначала скачиваем и распаковываем в какую-нибудь папку проект http://code.google.com/p/msysgit/downloads/list PORTABLE последнюю версию.
   * Затем ставим http://code.google.com/p/tortoisegit/downloads/list последнюю версию.
   * Затем перезагружаем комп
   * Лезем в настройки TorotoiseGIT и настраиваем путь до проекта msysgit
 
-# Разное
+## Разное
 
-## Дополнительная информация на русском
+### Дополнительная информация на русском
 
   * [Git Wizardry](http://habrahabr.ru/blogs/Git/60347/) - !!!
   * [Использование Git для разработки в Etersoft](http://wiki.etersoft.ru/UsesGit) - !!
