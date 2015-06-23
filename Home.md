@@ -78,6 +78,7 @@
     * [Sphinx for Drupal](wiki/Sphinx for Drupal)
     * [Similar projects](similar_projects)
     * [Drupal 6 to 7 upgrade](Drupal 6 to 7 upgrade)
+    * [Theming Drupal 8](wiki/Theming Drupal 8)
 * Symfony2
     * [Create Symfony2 Bundle](Create Symfony2 Bundle)
 * Hardware
