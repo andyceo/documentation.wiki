@@ -1,7 +1,7 @@
 Посмотреть, а потом удалить все правила:
 
-```bash
-iptables -vnL
-iptables -F
-iptables -X
-```
+    iptables -vnL
+    iptables -F
+    iptables -X
+
+В Ubuntu 14.04 iptables можно настроить так: https://major.io/2009/11/16/automatically-loading-iptables-on-debianubuntu/
