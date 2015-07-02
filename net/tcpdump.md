@@ -1,0 +1,1 @@
+tcpdump -i eth0 -n -s 0 port 5060 -vvv -w  dump.log
