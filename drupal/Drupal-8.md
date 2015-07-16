@@ -27,12 +27,12 @@
 
 **Источники:**
 
+- **[Migrating to Drupal 8](http://webikon.com/cases/migrating-to-drupal-8)** - рекомендую, очень подробная и обстоятельная статья.
 - [IMP](https://groups.drupal.org/imp)
 - [Migration API in Drupal 8](https://drupal.org/node/2127611)
 - [Writing D6 to D8 config entities migrations](https://groups.drupal.org/node/387488)
 - [chx's sandbox: IMP](https://drupal.org/sandbox/chx/2105305)
 - https://docs.google.com/presentation/d/1ZqvUBIo114bPKU4A0Wu4awadf1HIG0YlHJ_AWt6DrKU/edit
-- http://webikon.com/cases/migrating-to-drupal-8
 
 ### Ресурсы по Drupal 8? ###
 
