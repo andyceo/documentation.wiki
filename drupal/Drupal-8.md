@@ -175,3 +175,14 @@ CustomBlock.php
 ### Где можно посмотреть все возможные типы полей, поддерживаемых схемой БД Drupal? ###
 
 Ищем функцию `getFieldTypeMap()` и в классе `core/lib/Drupal/Core/Database/Driver/mysql/Schema.php` для MySQL увидим, как и какие типы схемы базы данных Drupal соответвуют типам полей в MySQL. Аналогично можно посмотреть для `pgsql` и `sqlite`.
+
+## Основные API ##
+
+### Render, render array, themeing
+
+- [The magic behind Drupal’s render elements](https://newsignature.com/articles/the-magic-behind-drupals-render-elements)
+- [Drupal #Attached](http://www.vdmi.nl/blog/drupal-attached)
+
+### Views
+
+- [Drupal 8 : View : Programmatic : Render with Arguments](http://gccgeek.com/content/drupal-8-view-programmatic-render-arguments)
