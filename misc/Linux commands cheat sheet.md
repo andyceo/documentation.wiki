@@ -1,99 +1,86 @@
-====== Linux Ubuntu: команды ======
+## Пользователи и группы
 
-===== Пользователи и группы =====
+Вся информация о пользователях и группах храниться в файлах `/etc/passwd`, `/etc/shadow` и `/etc/group`.
 
-Вся информация о пользователях и группах храниться в файлах ''/etc/passwd'', ''/etc/shadow'' и ''/etc/group''.
+### Добавление пользователя
 
-==== Добавление пользователя ====
+**useradd** - неинтерактивная команда
 
-=== useradd ===
-
-<code bash>sudo useradd <USERNAME></code>
+    sudo useradd <USERNAME>
 
 Данная команда добавляет пользователя, но без дополнительных опций ваш пользователь не будет иметь пароля или домашней директории.
 
-Вы можете использовать опцию ''-d'' для установки домашней директории пользователя. Опция ''-m'' принудительно заставит ''useradd'' создать домашнюю директорию. Мы попробуем создать аккаунт пользователя с этими опциями, и потом используем команду passwd  для установки пароля на данный аккаунт.  В качестве альтернативы вы можете использовать опцию ''-p'' для установки пароля, но я предпочитаю устанавливать пароль используя ''passwd''.
+Вы можете использовать опцию `-d` для установки домашней директории пользователя. Опция `-m` принудительно заставит `useradd` создать домашнюю директорию. Мы попробуем создать аккаунт пользователя с этими опциями, и потом используем команду `passwd` для установки пароля на данный аккаунт.  В качестве альтернативы вы можете использовать опцию `-p` для установки пароля, но я предпочитаю устанавливать пароль используя `passwd`.
 
-<code bash>
-sudo useradd -d /home/testuser -m testuser
-sudo passwd testuser
-</code>
+    sudo useradd -d /home/testuser -m testuser
+    sudo passwd testuser
 
-Подробнее: [[http://guruadmin.ru/page/sozdaem-polzovatelya-v-ubuntu-server|Создаем пользователя в Ubuntu Server]]
+Подробнее: [Создаем пользователя в Ubuntu Server](http://guruadmin.ru/page/sozdaem-polzovatelya-v-ubuntu-server)
 
 
-=== adduser ===
-<code>sudo adduser <USERNAME></code>
+**adduser** - интерактивная
 
-Команда ''adduser'' более простая чем команда ''useradd'', так как она спрашивает вас о каждом действии.
+    sudo adduser <USERNAME>
+
+Команда `adduser` более простая чем команда `useradd`, так как она спрашивает вас о каждом действии.
 
 Пример:
-<code bash>
-geek@ubuntuServ:/etc/skel$ sudo adduser thegeek
-    Password:
-    Adding user `thegeek'…
-    Adding new group `thegeek' (1004).
-    Adding new user `thegeek' (1004) with group `thegeek'.
-    Creating home directory `/home/thegeek'.
-    Copying files from `/etc/skel'
-    Enter new UNIX password:
-    Retype new UNIX password:
-    No password supplied
-    Enter new UNIX password:
-    Retype new UNIX password:
-    passwd: password updated successfully
-    Changing the user information for thegeek
-    Enter the new value, or press ENTER for the default
-    Full Name []: The Geek
-    Room Number []: 0
-    Work Phone []: 555-1212
-    Home Phone []: 555-1212
-    Other []:
-    Is the information correct? [y/N] y
-</code>
 
+    geek@ubuntuServ:/etc/skel$ sudo adduser thegeek
+        Password:
+        Adding user `thegeek'…
+        Adding new group `thegeek' (1004).
+        Adding new user `thegeek' (1004) with group `thegeek'.
+        Creating home directory `/home/thegeek'.
+        Copying files from `/etc/skel'
+        Enter new UNIX password:
+        Retype new UNIX password:
+        No password supplied
+        Enter new UNIX password:
+        Retype new UNIX password:
+        passwd: password updated successfully
+        Changing the user information for thegeek
+        Enter the new value, or press ENTER for the default
+        Full Name []: The Geek
+        Room Number []: 0
+        Work Phone []: 555-1212
+        Home Phone []: 555-1212
+        Other []:
+        Is the information correct? [y/N] y
 
-==== Поменять пользователю пароль: passwd ====
-<code>sudo passwd <USERNAME></code>
+### Смена пароля: passwd
+
+    sudo passwd <USERNAME>
+    
 Подробнее: http://manpages.ubuntu.com/manpages/hardy/ru/man1/passwd.1.html
 
+### Удаление пользователя: deluser; удаление группы: delgroup
 
-==== Удалить пользователя: deluser, удалить группу: delgroup ====
 http://manpages.ubuntu.com/manpages/hardy/ru/man8/deluser.8.html
 
+### Список пользователей
 
-==== Список пользователей ====
-  * http://www.linuxquestions.org/questions/linux-newbie-8/what-is-the-command-to-list-users-367164/
-  * http://ubuntuforums.org/showthread.php?t=243755
+w, users, last, vipw, who, finger
 
+### Добавление пользователя в администраторы
 
-==== Добавим пользователя в администраторы ====
+#### Для Ubuntu версии ниже 12.04
 
-=== Для Ubuntu версии ниже 12.04: ===
+Для уже существующего пользователя: `sudo usermod -a -G sudo <user>`
 
-<code bash>sudo gpasswd -a <user> admin</code>
+Также можно попробовать: `sudo adduser <username> sudo`
 
-=== Для ubuntu версии 12.04 и выше: ===
+### Детальная информация о пользователе
 
-Для уже существующего пользователя: <code bash>sudo usermod -a -G sudo <user></code>
-Также можно попробовать: <code bash>sudo adduser <username> sudo</code>
+* `id <USERNAME>`: покажет имя пользователя, uid, перечислит все группы и их gid, к которым принадлежит пользователь. Если `<USERNAME>` не задан, используется текущий пользователь. Пример: `id andyceo`
+* `groups <USERNAME>`: покажет все группы, к которым приписан пользователь. Если `USERNAME` не задан, то используется текущий пользователь. Пример: `groups andyceo`
 
-==== Детальная информация о пользователе ====
-  * ''id <USERNAME>'': покажет имя пользователя, uid, перечислит все группы и их gid, к которым принадлежит пользователь. Если ''<USERNAME>'' не задан, используется текущий пользователь.<code bash>
-$ id andyceo
-uid=1000(andyceo) gid=1000(andyceo) группы=1000(andyceo),4(adm),20(dialout),24(cdrom),46(plugdev),111(lpadmin),119(admin),122(sambashare)
-</code>
-  * ''groups <USERNAME>'': покажет все группы, к которым приписан пользователь. Если ''USERNAME'' не задан, то используется текущий пользователь.<code bash>
-$ groups andyceo
-andyceo : andyceo adm dialout cdrom plugdev lpadmin admin sambashare
-</code>
+### Детальная информация о группе
+
+* `getent group <GROUPNAME>`: покажет имена пользователей, входящих в группу `<GROUPNAME>`. Если `<GROUPNAME>` не задан, то вывод команды аналогичен выводу `cat /etc/group`.
 
 
-==== Детальная информация о группе ====
-  * ''getent group <GROUPNAME>'': покажет имена пользователей, входящих в группу ''<GROUPNAME>''. Если ''<GROUPNAME>'' не задан, то вывод команды аналогичен выводу ''cat /etc/group''.
-
-
-===== Файловая система =====
+## Файловая система
 
 ==== Скопировать файлы: cp ====
 :!: при копировании сбивается группа у директорий и файлов.
@@ -235,6 +222,7 @@ FATAL: Could not open '/boot/System.map-2.6.24-16-server': No such file or direc
 ==== Удаление старых ядер одной командой ====
 
 <code bash>sudo aptitude purge ~ilinux-.*-\[0-9\]\(\!`uname -r | sed 's/-generic//'`\)</code>
+
 ===== Как узнать версию установленной библиотеки =====
 <code bash>dpkg -s zlib1g</code>
 
@@ -275,7 +263,7 @@ cvs -z6 -d:pserver:anonymous:anonymous@cvs.drupal.org:/cvs/drupal-contrib checko
 05 * * * *  wget --no-check-certificate -t 0 -qO /dev/null 'http://elides.intecco.ru/cron.php' >/dev/null 2>&1
 
 
-##SVN
+## SVN
 Поставить svn, добавить пользователя в svn, формат файла доступа для svn - http://www.lissyara.su/?id=1669
 Добавить пользователя в SVN:
   - Поправить файл доступа svn.
@@ -292,7 +280,7 @@ anon-access = none
 auth-access = write
 password-db = userfile
 
-##Crontab:
+## Crontab:
 <code bash>
 19 * * * *      wget --no-check-certificate -t 0 -qO /dev/null 'http://example.com/cron.php' >/dev/null 2>&1
 10 * * * *      wget --no-check-certificate -t 0 -qO /dev/null 'http://victory.intecco.ru/cron.php' >/dev/null 2>&1
@@ -301,13 +289,13 @@ password-db = userfile
 
 
 Утилита для запуска каких-нибудь программ вместе с системой (автозапуск демонов):
-sysv-rc-conf
+`sysv-rc-conf`
 
 
 
 Утилита htop - продвинутый top. показывает число ядер
 
-##Узнать версию Linux:
+## Узнать версию Linux:
 - `sudo cat /etc/issue.net`
 - `lsb_release -a`
 - источник: [Как узнать версию Ubuntu](http://debianadmin.ru/ubuntu_version.html)
