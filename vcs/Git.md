@@ -17,6 +17,7 @@ sudo aptitude install git-core
 sudo aptitude install git
 ```
 
+Подробная статья на Github про установку Git: [Set Up Git](https://help.github.com/articles/set-up-git)
 
 ## Настройка Git ##
 
@@ -302,3 +303,4 @@ subtree История коммитов из внешнего проекта п�
   * [20 повседневных команд git](http://www.freesource.info/wiki/RuslanHihin/20povsedevnyxkomandgit)
   * [Удачная модель ветвления для Git](http://habrahabr.ru/blogs/Git/106912/)
   * [Интересная графическая штука вроде TortoiseSVN для Gnome](http://live.gnome.org/giggle)
+  * [Set Up Git](https://help.github.com/articles/set-up-git)
