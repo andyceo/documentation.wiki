@@ -64,7 +64,7 @@
     * [iptables](iptables)
     * [tcpdump](tcpdump)
 * Мониторинг
-    * Monit
+    * [Monit](Monit)
     * webmin
     * [ZABBIX](ZABBIX)
     * [cacti](cacti)

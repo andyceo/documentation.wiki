@@ -454,13 +454,7 @@ ssh-keygen -t rsa -C "andyceo@yandex.ru"
     * http://askubuntu.com/questions/135540/what-is-the-whoopsie-process-and-how-can-i-remove-it
     * http://blog.retep.org/2012/07/05/whoopsie-how-to-disable-it-on-ubuntu-12-04-or-mint-13/
 
-8. **monit**. Настройка мониторинга: monit
-
-        sudo aptitude install monit
-
-    После этого он будет автоматически стартовать при перезагрузке.
-
-    @todo: написать про установку и настройку monit-сервера и, возможно, cacti или munin.
+8. **monit**. [Настройка мониторинга: monit](wiki/Monit) [cacti | munin]
 
 9. **cacti**. Настройка мониторинга: cacti
 
