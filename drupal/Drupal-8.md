@@ -207,8 +207,8 @@ CustomBlock.php
 
 - [The magic behind Drupal’s render elements](https://newsignature.com/articles/the-magic-behind-drupals-render-elements)
 - [Drupal #Attached](http://www.vdmi.nl/blog/drupal-attached)
-- [The Drupal 8 render pipeline](https://www.drupal.org/developing/api/8/render/pipeline)
+- [**The Drupal 8 render pipeline**](https://www.drupal.org/developing/api/8/render/pipeline) - одна из наиболее важных документаций по рендеру.
 
 ### Views
 
-- [Drupal 8 : View : Programmatic : Render with Arguments](http://gccgeek.com/content/drupal-8-view-programmatic-render-arguments)
+- [Drupal 8 Views](wiki/Drupal-8-Views)

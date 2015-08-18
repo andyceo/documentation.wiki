@@ -1,4 +1,4 @@
-====== Drupal Views 2 API ======
+## Drupal Views 2 API
 
 Т.к. львиная доля документации Views лежит вместе с ним же, в файлах помощи Advanced Help, то мы будем давать ссылки непосредственно на страницы помощи, предполагая, что Views у нас установлен на домене http://dservers.ruware.com/
 
@@ -13,20 +13,17 @@
   - Вторая
 
 
-===== Отобразить Views программно =====
+## Отобразить Views программно
 
-<code php>
-function my_func() {
-  $view = views_get_view('my_view');
-  $view->set_display('default');
-  $view->args[0] = '1,2,3,4' // list of the arguments
-  $view->pre_execute();
-  return $view->render();
-}
-</code>
+    function my_func() {
+      $view = views_get_view('my_view');
+      $view->set_display('default');
+      $view->args[0] = '1,2,3,4' // list of the arguments
+      $view->pre_execute();
+      return $view->render();
+    }
 
-
-===== Хуки =====
+## Хуки
 
 <code php>
 /**
