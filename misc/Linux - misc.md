@@ -1,3 +1,5 @@
+### Установка Linux
+
   - Подключить к Интернету, через кабель.
   - Обновить сведения о пакетах: System/Administration/Update Manager
   - Установить aptitude, т.к. его нет в Ubuntu 10.10 по умолчанию: <code bash>sudo apt-get install aptitude</code>
@@ -43,19 +45,17 @@ mono KeePass.exe
 ##Защита от DDOS
 - На уровне Apache:  `sudo apt-get install libapache2-mod-evasive` Модуль включится, затем нужно будет сделать след. настройки в apache2:
 
-<code>
-# added by andyceo
-# tuning mod_evasive module
-<IfModule mod_evasive20.c>
-    DOSHashTableSize 3097
-    DOSPageCount 2
-    DOSSiteCount 20
-    DOSPageInterval 1
-    DOSSiteInterval 1
-    DOSBlockingPeriod 30
-    DOSEmailNotify andyceo@yandex.ru
-</IfModule>
-</code>
+        # added by andyceo
+        # tuning mod_evasive module
+        <IfModule mod_evasive20.c>
+            DOSHashTableSize 3097
+            DOSPageCount 2
+            DOSSiteCount 20
+            DOSPageInterval 1
+            DOSSiteInterval 1
+            DOSBlockingPeriod 30
+            DOSEmailNotify andyceo@yandex.ru
+        </IfModule>
 
 полезные ссылки:  
 http://www.lissyara.su/?id=1602  
@@ -63,42 +63,35 @@ http://dd0s.blogspot.com/2008/03/flood-ddos-http-moddosevasive.html
 http://blog.mironovs.com/2009/01/zashhita-ot-legkoj-flood-i-ddos-ataki-po-http-protokolu-ispolzuya-mod_dosevasive/  
 http://www.linuxcenter.ru/lib/articles/networking/apache_secure.phtml  
 
-- Fail2ban Ссылки:
- - [Fail2ban - интересная вещитца](http://linux16.net/node/267)
- - [Системный метод защиты от перебора паролей в Drupal](http://www.drupal.ru/node/31163)
 
-###APF
+### APF
+
 1. Качнуть скрипт: `wget http://www.rfxn.com/downloads/apf-current.tar.gz` (можно почитать саму страницу: http://www.rfxn.com/projects/advanced-policy-firewall/)
 2. Установить:
 
-<code>
-cd ~
-wget http://www.r-fx.ca/downloads/apf-current.tar.gz
-tar -xvf ./apf-current.tar.gz
-cd apf-9.6-5 - заменить версию на свою!
-sudo ./install.sh
-</code>
+        cd ~
+        wget http://www.r-fx.ca/downloads/apf-current.tar.gz
+        tar -xvf ./apf-current.tar.gz
+        cd apf-9.6-5 - заменить версию на свою!
+        sudo ./install.sh
+
 3. затем:
 
-<code>
-cd ~
-удалить apf-9.6-5 - заменить версию на свою!
-запустить скрипт:
-apf -s
-</code>
+        cd ~
+        удалить apf-9.6-5 - заменить версию на свою!
+        запустить скрипт:
+        apf -s
+
 4. Разершить протокол SSH
 
 
-(источник: http://adminco.org/2008/11/firewall-dlya-hosting-servera/)
+Ссылки:
 
+* источник: http://adminco.org/2008/11/firewall-dlya-hosting-servera
+* Полезная ссылка по APF: [Advanced Policy Firewall (APF)](http://www.scriptinstallation.in/apf.html)
 
-Полезная ссылка по APF: [[http://www.scriptinstallation.in/apf.html|Advanced Policy Firewall (APF)]]
+## Установить imap для Atrium
 
-
-
-
-
-##Установить imap для Atrium
 - `sudo aptitude install php5-imap`
 - Далее, в файле php.ini проверим, чтобы IMAP загрузился нормально:
 
