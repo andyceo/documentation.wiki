@@ -201,6 +201,16 @@ CustomBlock.php
 
 Ищем функцию `getFieldTypeMap()` и в классе `core/lib/Drupal/Core/Database/Driver/mysql/Schema.php` для MySQL увидим, как и какие типы схемы базы данных Drupal соответвуют типам полей в MySQL. Аналогично можно посмотреть для `pgsql` и `sqlite`.
 
+### Я создал поле типа entity reference, по ошибке оно указывает на неправильную сущность. Можно ли это поменять? ###
+
+Да. Нужно обновить конфигурацию. Например, нужно поменять ссылку с сущности `user` на сущность `person` для `Field storage` и самого `Field` (в данном примере поле называется `field_person`, находится оно в сущности `user` и ссылается на `person`):
+
+    drush cset field.storage.user.field_person settings.target_type person
+    drush cset field.field.user.user.field_person settings.handler 'default:person'
+    drush cr
+
+После этого, все должно заработать. Старый контент нужно было бы мигрировать вручную. 
+
 ## Основные API ##
 
 ### Render, render array, themeing
