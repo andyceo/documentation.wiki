@@ -93,6 +93,9 @@
 * Терминалы, bash
     * [bash](bash)
     * [tmux](tmux)
+* VoIP
+    * [Asterisk](Asterisk)
+    * [Sip-клиенты (софтфоны)](Sip-clients)
 * Разное
     * [Dropbox](wiki/Dropbox)
     * [etckeeper](wiki/etckeeper)
