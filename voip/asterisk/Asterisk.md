@@ -104,9 +104,17 @@
 
 2. конфигурируем dial plan
 
+## Полезные команды консоли Asterisk
+
+- Вызвать консоль: `sudo asterisk -r`
+- Перезагрузить все конфиги: `reload`
+- Перезагрузить sip-каналы (изменения в файле `sip.conf`): `sip reload`
+- Показать подключенных пользователей: `sip show peers`
+- Перезагрузить расширения (`extensions.conf`): `dialplan reload`
 
 ## Статьи про Астериск
 
+- [Asterisk от простого — к сложному](http://habrahabr.ru/post/122898/)
 - [http://habrahabr.ru/post/157545/](http://habrahabr.ru/post/157545/)
 - [http://habrahabr.ru/post/262675/](http://habrahabr.ru/post/262675/)
 - [https://toster.ru/q/68076](https://toster.ru/q/68076) - возможно, это поправили в iptables.
