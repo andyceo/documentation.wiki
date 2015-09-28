@@ -144,6 +144,10 @@ w, users, last, vipw, who, finger
 
 * **gzip, gunzip**
 
+### Ссылки
+
+* [типы файлов](http://help.ubuntu.ru/manual/%D1%82%D0%B8%D0%BF%D1%8B_%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2)
+
 
 ## Работа с пакетами
 
