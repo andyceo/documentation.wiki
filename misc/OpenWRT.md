@@ -148,16 +148,12 @@ OpenWRT wiki: [TP-Link TL-WDR4300](http://wiki.openwrt.org/toh/tp-link/tl-wdr430
 * https://forum.openwrt.org/viewtopic.php?id=32685
 * https://forum.openwrt.org/viewtopic.php?id=7493
 
-### Настройка usb storage ###
+## Настройка USB Storage в Chaos Calmer ##
 
 * Установить следующие пакеты:
-  * kmod-usb-core
-  * kmod-usb2
-  * kmod-usb-storage
-  * kmod-ledtrig-usbdev
-  * kmod-fs-vfat
-  * kmod-fs-ext4
-  * block-hotplug
+  * kmod-usb-storage - для поддержки USB-накопителей (флешки)
+  * kmod-fs-ext4 - для поддержки на внешнем накопителе файловой системы ext4
+  * block-mount - для монтирования, поддержки fstab, hotplug
 * Приготовить флешку
   * Вставить в компьютер. Если флешка примонтируется, то пусть ей будет присвоено имя `/dev/sdc`, и на ней один раздел: `/dev/sdc1`
   * Отмонтировать флешку:
@@ -168,17 +164,38 @@ OpenWRT wiki: [TP-Link TL-WDR4300](http://wiki.openwrt.org/toh/tp-link/tl-wdr430
 
         mkfs.ext4 /dev/sdc1
 
-* Вставить флешку в роутер. Пусть она там определится как `/dev/sdb`
+* Вставить флешку в роутер. Пусть она там определится как `/dev/sda`
+* Создать файл `/etc/config/fstab` и заполнить его текущей конфигурацией:
+    
+        block detect > /etc/config/fstab
 
-### Настройка веб-сервера uHTTPd, виртуальных хостов и PHP ###
+* В секции `config 'mount'` нужно поправить параметр `target` на `/mnt/sda1`, если вы хотите, чтобы флешка просто монтировалась куда-то на файловую систему, или на `/`, чтобы перенести корневую файловую систему на эту флешку. Также, нужно поправить параметр `enabled '1'`, чтобы флешка монтировалась при перезагрузке системы.
+
+Ссылки:
+
+- [USB Storage](http://wiki.openwrt.org/doc/howto/usb.storage)
+- [The USB Port: An Overview](http://wiki.openwrt.org/doc/howto/usb.overview)
+
+## Обновление OpenWRT на следующую версию ##
+
+1. Документирование программ и настроек, которые нужно будет установить после обновления
+
+    1. 
+
+2. Выбор правильного образа для обновления
+3. Обновление через веб-интерфейс
+
+## Джентельменский набор утилит на роутере ##
+
+* luci-app-ddns
+* diffutils
+* htop
+* luci-ssl
+
+## Настройка веб-сервера uHTTPd, виртуальных хостов и PHP ##
 
 * http://wiki.openwrt.org/doc/howto/lamp
 * http://wiki.openwrt.org/doc/howto/php
-
-### Ссылки ###
-
-* http://wiki.openwrt.org/doc/howto/usb.overview
-* http://wiki.openwrt.org/doc/howto/usb.storage
 
 ## Ссылки ##
 
@@ -189,7 +206,7 @@ OpenWRT wiki: [TP-Link TL-WDR4300](http://wiki.openwrt.org/toh/tp-link/tl-wdr430
 
 ## Неполадки, баги и лечение ##
 
-### TP-Link WDR4300 ###
+### Attitude Adjustment on TP-Link WDR4300 ###
 
 1. Периодический разрыв связи в сети 2,4 ГГц:
 
