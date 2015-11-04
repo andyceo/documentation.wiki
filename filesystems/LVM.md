@@ -97,6 +97,11 @@
     без переданного параметра размера - задаст максимальный размер. Иногда эта команда возвращает ошибку `fsadm: Cannot get readlink "/media/data"`, тогда можно попробовать другую:
 
           sudo resize2fs /dev/hddlvg/lvdata
+          
+    Также, можно перед изменением размера, отмонтировать файловую систему, и проверить ее на ошибки:
+    
+          sudo umount /dev/hddlvg/lvdata
+          sudo fsck -f /dev/hddlvg/lvdata
     
   * **lvextend** - почти то же самое, что `lvresize`.
     
