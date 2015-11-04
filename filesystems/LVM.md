@@ -94,7 +94,9 @@
     
           sudo fsadm resize /dev/ssdlvg/lvvarwww
           
-    без переданного параметра размера - задаст максимальный размер.
+    без переданного параметра размера - задаст максимальный размер. Иногда эта команда возвращает ошибку `fsadm: Cannot get readlink "/media/data"`, тогда можно попробовать другую:
+
+          sudo resize2fs /dev/hddlvg/lvdata
     
   * **lvextend** - почти то же самое, что `lvresize`.
     
