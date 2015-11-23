@@ -49,6 +49,10 @@
 
     mysqldump -u root -p mydatabase > mydatabase.sql
     
+Сделать дамп только структуры таблиц, без данных:
+
+    mysqldump --no-data -u root -p mydatabase > mydatabase.sql
+    
 Создание дампа, в котором только первые 100 строк из каждой таблицы (пароль будет запрошен):
 
     mysqldump --opt --where="1 LIMIT 100" -uroot -p DATABASE_NAME > DUMP.sql
@@ -59,7 +63,16 @@
     
 Импорт дампа базы данных, упакованных в gzip (*.sql.gz):
 
-    gunzip < dump.sql.gz | mysql -u db_user -p db_name
+    gunzip < mydatabase.sql.gz | mysql -u root -p mydatabase
+    
+Вывести список таблиц, удовлетворяющих какому-либо критерию в базе `mydatabase`:
+
+    echo "show tables where Tables_in_mydatabase not like 'fias%' and Tables_in_mydatabase not like 'cache%';" | mysql -uroot -p hsbo
+
+Сделать дамп всех таблиц в базе данных `mydatabase`, кроме `fias%` и `cache%`:
+
+    mysqldump -uroot -p"password" mydatabase `echo "show tables where Tables_in_mydatabase not like 'fias%' and Tables_in_mydatabase not like 'cache%';" | mysql -uroot -p"password" mydatabase | sed '/Tables_in/d'` > mydatabase.sql
+
 
 Ссылки:
 
