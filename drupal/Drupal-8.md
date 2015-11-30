@@ -224,3 +224,9 @@ CustomBlock.php
 ### Views
 
 - [Drupal 8 Views](Drupal-8-Views)
+
+## Работа с базой данных
+
+### Прямые запросы
+
+Если прямой запрос к базе данных, то смотреть класс \Drupal\Core\Database\Query\Select
