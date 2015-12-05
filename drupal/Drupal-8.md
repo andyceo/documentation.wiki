@@ -229,4 +229,17 @@ CustomBlock.php
 
 ### Прямые запросы
 
-Если прямой запрос к базе данных, то смотреть класс \Drupal\Core\Database\Query\Select
+Если прямой запрос к базе данных, то смотреть класс `\Drupal\Core\Database\Query\Select`. 
+
+Он имплементирует интерфейсы:
+
+- Drupal\Core\Database\Query\SelectInterface
+- Drupal\Core\Database\Query\ConditionInterface
+    - condition()
+    - where()
+    - isNull($field)
+    - isNotNull($field)
+    - exists(SelectInterface $select) - Sets a condition that the specified subquery returns values.
+    - notExists(SelectInterface $select) - Sets a condition that the specified subquery returns no values.
+    - andConditionGroup()
+    - orConditionGroup()
