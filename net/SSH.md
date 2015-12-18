@@ -37,6 +37,12 @@
         ssh-keygen -p [-P old_passphrase] [-N new_passphrase] [-f keyfile]
             
     Или просто напечатать `ssh-keygen -p` в терминале, и пройти процесс смены (отключения) пароля интерактивно. См. [How do I remove the passphrase for the SSH key without having to create a new key?](http://stackoverflow.com/questions/112396/how-do-i-remove-the-passphrase-for-the-ssh-key-without-having-to-create-a-new-ke)
+
+    На github.com рекомендуется использовать следующую команду:
+
+        ssh-keygen -t rsa -b 4096 -C "you@servername"
+
+    Опция `-С` задает метку ключа и может быть любой строкой.
     
 2. Копируем на свои сервера
 
