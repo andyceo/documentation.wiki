@@ -98,6 +98,7 @@
     * [Sip-клиенты (софтфоны)](Sip-clients)
 * Разное
     * [Dropbox](wiki/Dropbox)
+    * [Docker](Docker)
     * [etckeeper](wiki/etckeeper)
     * [Роутеры и OpenWRT](OpenWRT)
     * [Ansible](wiki/Ansible)
