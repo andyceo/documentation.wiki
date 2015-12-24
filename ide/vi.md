@@ -1,6 +1,7 @@
 ## Переключение режимов
 
 Command Mode (CM) -> (i) -> Insert Mode (IM), back: (ESC)
+
 Command Mode (CM) -> (:) -> Last Line Mode (LLM), back: (ESC)
 
 Стартует vi в Command Mode (CM).
