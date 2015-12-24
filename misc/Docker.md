@@ -2,30 +2,30 @@
 
     sudo apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 58118E89F3A912897C070ADBF76221572C52609D
     sudo mcedit /etc/apt/sources.list.d/docker.list
-    
+
     # File docker.list should be clear.
     #
-    # Add line to the docker.list: 
+    # Add line to the docker.list:
     # deb https://apt.dockerproject.org/repo ubuntu-trusty main
-    
+
     sudo aptitude update
     sudo aptitude purge lxc-docker
-    
+
     # Verify that apt is pulling from the right repository
     # apt-cache policy docker-engine
-    
+
     # Install linux-image-extra to use aufs storage driver.
     sudo aptitude install linux-image-extra-$(uname -r)
-    
+
     # Finally install docker
     sudo aptitude install docker-engine
-    
+
     # Start docker daemon
     sudo service docker start
-    
+
     # Verify docker installed correctly
     # sudo docker run hello-world
-	
+
 
 Подробно: https://docs.docker.com/engine/installation/ubuntulinux/
 
@@ -33,48 +33,48 @@
 
 1. Создание образа (image) из Dockerfile:
 
-	   sudo docker build -t andyceo/your_container_name .
+        sudo docker build -t andyceo/your_container_name .
 
 1. Если создание образа закончилось неудачно, файловую систему в контейнере можно посмотреть, запустив контейнер на основе последнего удачного образа (docker создает промежуточный образ каждый раз, когда выполняет инструкции в Dockerfile):
 
-	sudo docker run --rm -it <id_of_the_last_success_container> bash -il
+        sudo docker run --rm -it <id_of_the_last_success_container> bash -il
 
 1. Показать активные контейнеры:
 
-	   sudo docker ps
+        sudo docker ps
 
 1. Показать все контейнеры:
-	
-	   sudo docker ps -a
+
+        sudo docker ps -a
 
 1. Показать образы:
 
-	   sudo docker images
+        sudo docker images
 
 1. Запустить контейнер на основе образа andyceo/your_container_name, пробросить порт 80 в контейнере на порт 8082 на хосте и освободить терминал (-d):
 
-	   sudo docker run -d -p 8082:80 -t -i --name dokuwiki andyceo/your_container_name
+        sudo docker run -d -p 8082:80 -t -i --name dokuwiki andyceo/your_container_name
 
 1. Выполнить команду в работающем контейнере:
 
-	   sudo docker exec -ti dokuwiki bash -il
+        sudo docker exec -ti dokuwiki bash -il
 
 1. Найти неиспользуемые (зависшие, dangled, orphaned) volumes:
 
-	   sudo docker volume ls -f dangling=true
+        sudo docker volume ls -f dangling=true
 
 1. Удалить неиспользуемые volumes:
 
-	   sudo docker volume rm $(docker volume ls -qf dangling=true)
+        sudo docker volume rm $(docker volume ls -qf dangling=true)
 
 1. Остановить и удалить контейнер:
 
-	   sudo docker rm -f dokuwiki
+        sudo docker rm -f dokuwiki
 
 1. Удалить остановленный контейнер:
 
-	   sudo docker rm dokuwiki
+        sudo docker rm dokuwiki
 
 1. Удалить образ:
 
-	   sudo docker rmi dokuwiki
+        sudo docker rmi dokuwiki
