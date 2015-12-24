@@ -69,9 +69,10 @@
     * webmin
     * [ZABBIX](ZABBIX)
     * [cacti](cacti)
-* IDEs
+* IDEs и редакторы
     * [PhpStorm](PhpStorm)
     * [Eclipse](Eclipse)
+    * [vi](vi)
 * Drupal
     * [Drush](wiki/Drush)
     * [Drupal 8](wiki/Drupal-8)
