@@ -107,7 +107,7 @@ git config --global core.pager "vim -"
 
 ### Работа с удаленным репозиторием ###
 
-  * Создание новой ветки на сервере: 
+  * Создание новой ветки на сервере:
         ```bash
         # Создание удаленной ветки
         git push origin origin:refs/heads/new_branch
@@ -205,20 +205,20 @@ subtree История коммитов из внешнего проекта п�
 
 ### Разрешение конфликтов форка с основным репозиторием
 
-Предполагается, что вы ведете работу в ветке `master`, и у вас есть ветка `upstream` (см. [Создание upstream-ветки](Git#Создание-upstream-ветки)) 
+Предполагается, что вы ведете работу в ветке `master`, и у вас есть ветка `upstream` (см. [Создание upstream-ветки](Git#Создание-upstream-ветки))
 
     # Обновим upstream до актуального состояния
     git checkout upstream
     git pull
-    
+
     # Сольем свой master с upstream
     git checkout master
     git merge upstream
-    
+
     # смотрим и решаем конфликты
     git status
     <<<Разрешить конфликт в редакторе, например PHPStorm>>>
-    
+
     # заканчиваем слияние
     git add FILE_WITH_RESOLVED_CONFLICT
     git commit
@@ -255,7 +255,7 @@ subtree История коммитов из внешнего проекта п�
             git push origin --delete clean_code
 
       - синхронизируйте ваш репозиторий с основным
-      
+
 ### Порядок работы над задачей (для разработчика)
 
 Исходные данные: у вас должна быть настроена локальная копия для разработки, исходные коды проекта управляются Git, репозиторий лежит на Bitbucket. Для справки по Git-командам для подготовки Pull Request см. [Работа с Git при подготовке Pull Request для Bitbucket без истории коммитов](Git#Работа-с-git-при-подготовке-pull-request-для-bitbucket-без-истории-коммитов)
@@ -278,7 +278,30 @@ subtree История коммитов из внешнего проекта п�
 ## Git под Windows
 
 ### Установка и настройка Git в Windows
-  
+
+1. Скачать дистрибутив Git для Windows: https://git-scm.com/download/win
+1. Сгенерировать SSH-ключ: https://help.github.com/articles/generating-ssh-keys/#platform-windows
+1. В Git Bash, запустиь ssh-agent:
+
+  eval `ssh-agent -s`
+
+1. Добавить ключ в ssh-agent:
+
+  ssh-add ~/.ssh/id_rsa
+
+1. Скопировать ключ на все машины, куда с этой виндовой машины планируется заходить:
+
+    ssh-copy-id your_login_on_example_com@example.com
+
+1. По необходимости, настроить ~/.ssh/config:
+
+  Host example
+  Hostname example.com
+  User your_login_on_example_com
+
+1. После этого, можно будет логиниться на сервера: `ssh example`. Также, PhpStorm под виндой сможет выкачивать проекты, соединяясь по sftp по ключу.
+
+
   * [Установка git в Windows (на этот раз подробно)](http://kuroikaze85.wordpress.com/2009/12/16/git-on-windows/)
   * [Делаем, чтобы git при pull/push не спрашивал пароли на ssh-ключ](http://help.github.com/ssh-key-passphrases/), искать "Auto-launching ssh-agent on msysgit"
   * Доп. инфо: http://stackoverflow.com/questions/370030/git-cant-remember-my-passphrase
