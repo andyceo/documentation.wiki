@@ -65,7 +65,7 @@
 
 1. Удалить неиспользуемые volumes:
 
-        sudo docker volume rm $(docker volume ls -qf dangling=true)
+        sudo docker volume rm $(sudo docker volume ls -qf dangling=true)
 
 1. Остановить и удалить контейнер:
 
