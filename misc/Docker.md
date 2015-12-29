@@ -83,11 +83,11 @@
 
 1. Посмотреть все остановленные контейнеры
 
-    sudo docker ps -f status=exited
+        sudo docker ps -f status=exited
 
 1. Удалить все остановленные контейнеры
 
-    sudo docker rm $(sudo docker ps -q -f status=exited)
+        sudo docker rm $(sudo docker ps -q -f status=exited)
 
 1. Удалить образ:
 
