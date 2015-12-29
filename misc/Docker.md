@@ -59,6 +59,10 @@
 
         sudo docker exec -ti dokuwiki bash -il
 
+1. Посмотреть внешние томы (volumes) контейнера с именем `example`
+
+        sudo docker inspect --format "{{ .Mounts }}" example
+
 1. Найти неиспользуемые (зависшие, dangled, orphaned) volumes:
 
         sudo docker volume ls -f dangling=true
@@ -66,6 +70,8 @@
 1. Удалить неиспользуемые volumes:
 
         sudo docker volume rm $(sudo docker volume ls -qf dangling=true)
+
+    подробнее про управление данными в контейнере: https://docs.docker.com/engine/userguide/dockervolumes/
 
 1. Остановить и удалить контейнер:
 
@@ -75,6 +81,22 @@
 
         sudo docker rm dokuwiki
 
+1. Посмотреть все остановленные контейнеры
+
+    sudo docker ps -f status=exited
+
+1. Удалить все остановленные контейнеры
+
+    sudo docker rm $(sudo docker ps -q -f status=exited)
+
 1. Удалить образ:
 
         sudo docker rmi dokuwiki
+
+1. Более дружелюбный `docker ps` (без переноса строк)
+
+        sudo docker ps -q | xargs sudo docker inspect --format '{{printf "%.12s\t%s" .Id .Config.Cmd}}'
+
+    или
+
+        sudo docker ps | less -S
