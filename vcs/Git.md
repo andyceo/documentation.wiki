@@ -283,21 +283,21 @@ subtree История коммитов из внешнего проекта п�
 1. Сгенерировать SSH-ключ: https://help.github.com/articles/generating-ssh-keys/#platform-windows
 1. В Git Bash, запустиь `ssh-agent`:
 
-    eval `ssh-agent -s`
+        eval `ssh-agent -s`
 
 1. Добавить ключ в `ssh-agent`:
 
-    ssh-add ~/.ssh/id_rsa
+        ssh-add ~/.ssh/id_rsa
 
 1. Скопировать ключ на все машины, куда с этой виндовой машины планируется заходить:
 
-    ssh-copy-id your_login_on_example_com@example.com
+        ssh-copy-id your_login_on_example_com@example.com
 
 1. По необходимости, настроить `~/.ssh/config`:
 
-    Host example
-    Hostname example.com
-    User your_login_on_example_com
+        Host example
+        Hostname example.com
+        User your_login_on_example_com
 
 1. После этого, можно будет логиниться на сервера: `ssh example`. Также, PhpStorm под виндой сможет выкачивать проекты, соединяясь по sftp по ключу.
 
