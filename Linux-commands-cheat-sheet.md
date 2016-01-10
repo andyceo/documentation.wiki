@@ -110,6 +110,10 @@ w, users, last, vipw, who, finger
     * покажет только общий размер самой директории, без поддиректорий: `du -sh /home`
     * покажет общий размер директории в КБ, не выводя каждую поддиректорию: `du -ks /home`
     * то же самое, только в МБ: `du -ksh /home`
+    
+* **stat** - вывод информации о файле (структура POSIX stat).
+
+* **hd** или **hexdump** - вывод файла в шестнадцатиричном виде.
 
 ### Поиск файлов, в том числе по содержимому
 
@@ -311,9 +315,7 @@ password-db = userfile
 ## Узнать версию Linux:
 - `sudo cat /etc/issue.net`
 - `lsb_release -a`
-- источник: [Как узнать версию Ubuntu](http://debianadmin.ru/ubuntu_version.html)
-
-
+- источник: [Как узнать версию Ubuntu](http://debianadmin.ru/ubuntu_version.html) 
 
 
 
@@ -398,6 +400,7 @@ ufw status – текущий статус и правила
 ufw allow port – разрешить соединения по порту port
 ufw deny port – закрыть port
 ufw deny from ip – заблокировать ip адрес
+
 Имена приложений
 nautilus – файловый менеджер (GNOME)
 dolphin – файловый менеджер (KDE)

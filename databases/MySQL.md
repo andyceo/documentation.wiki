@@ -309,3 +309,62 @@ PS: Также можно использовать `split` (http://philipp.cuntz
 
 - [Принципы работы СУБД. MVCC](http://habrahabr.ru/post/208400/)
 - [Использование EXPLAIN. Улучшение запросов](http://habrahabr.ru/post/211022/)
+- maatkit - утилита анализа логов mysql от percona
+
+### Хранение иерархичных и графовых структур в MySQL:
+
+- [Trees and Other Hierarchies in MySQL](https://www.artfulsoftware.com/mysqlbook/sampler/mysqled1ch20.html)
+- [Storing a Directed Graph in SQL](http://www.eisbox.net/blog/2009/03/15/storing-a-directed-graph-in-sql/)
+- [MySQL storing undirected graph edges efficiently](http://stackoverflow.com/questions/7277857/mysql-storing-undirected-graph-edges-efficiently)
+- [Models for hierarchical data](http://www.slideshare.net/billkarwin/models-for-hierarchical-data)
+
+
+Полезный флаг в консоли MySQL, который переворачивает строки со столбцами (удобно смотреть, если строка длинная):
+
+    mysql> select * from users_field_data;
+    +-----+----------+--------------------+--------------------------+------+---------------------------------------------------------+----------------------------+---------------+--------+------------+------------+------------+------------+----------------------------+------------------+
+    | uid | langcode | preferred_langcode | preferred_admin_langcode | name | pass                                                    | mail                       | timezone      | status | created    | changed    | access     | login      | init                       | default_langcode |
+    +-----+----------+--------------------+--------------------------+------+---------------------------------------------------------+----------------------------+---------------+--------+------------+------------+------------+------------+----------------------------+------------------+
+    |   0 | ru       | ru                 | NULL                     |      | NULL                                                    | NULL                       |               |      0 | 1451669332 | 1451669332 |          0 |          0 | NULL                       |                1 |
+    |   1 | ru       | ru                 | NULL                     | root | $S$EhBCsTciNdQFHxLPgwfFIXY.7GLGjyzjiiX.JXJ6DM1ZO.rEkFzm | noreply@drupal8-core.local | Europe/Moscow |      1 | 1451669332 | 1451818176 | 1452261434 | 1452251276 | noreply@drupal8-core.local |                1 |
+    +-----+----------+--------------------+--------------------------+------+---------------------------------------------------------+----------------------------+---------------+--------+------------+------------+------------+------------+----------------------------+------------------+
+    2 rows in set (0.00 sec)
+    
+Попробуем:
+
+    mysql> select * from users_field_data\G
+    *************************** 1. row ***************************
+                         uid: 0
+                    langcode: ru
+          preferred_langcode: ru
+    preferred_admin_langcode: NULL
+                        name: 
+                        pass: NULL
+                        mail: NULL
+                    timezone: 
+                      status: 0
+                     created: 1451669332
+                     changed: 1451669332
+                      access: 0
+                       login: 0
+                        init: NULL
+            default_langcode: 1
+    *************************** 2. row ***************************
+                         uid: 1
+                    langcode: ru
+          preferred_langcode: ru
+    preferred_admin_langcode: NULL
+                        name: root
+                        pass: $S$EhBCsTciNdQFHxLPgwfFIXY.7GLGjyzjiiX.JXJ6DM1ZO.rEkFzm
+                        mail: noreply@drupal8-core.local
+                    timezone: Europe/Moscow
+                      status: 1
+                     created: 1451669332
+                     changed: 1451818176
+                      access: 1452261434
+                       login: 1452251276
+                        init: noreply@drupal8-core.local
+            default_langcode: 1
+    2 rows in set (0.00 sec)
+    
+т.е. `\G` вместо `;`.
