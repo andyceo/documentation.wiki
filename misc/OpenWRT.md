@@ -8,14 +8,14 @@ OpenWRT wiki: [D-Link DIR-615](http://wiki.openwrt.org/toh/d-link/dir-615#instal
 
 Ставил версию Backfire, потом обновлял до Attitude Adjustment и Barrier Breaker.
 
-  1. Воткнуть провод от интернета в роутер. Подключить роутер к компьютеру по кабелю. Настроить компьютер на статический IP-адрес 192.168.0.2
-  2. Перевести роутер в сервисный режим. Для этого: выключить роутер; нажать и удерживать кнопку резет; при нажатой кнопке резет включить у роутера питание; примерно через 10-20 секунд удерживания резета, индикатор включения будет мигать ораньжевым - то что надо.
-  3. Зайти в браузере на адрес 192.168.0.1 и залить заранее приготовленную прошивку. Нормально, если роутер перезагрузится, когда счетчик на странице еще не дойдет до 100%
-  4. после перезагрузки роутера, поставить динамическую настройку ip-адреса в сетевом соединении.
-  5. войти по telnet на роутер по адресу 192.168.1.1 и задать пароль root-пользователю. Это отключит дальнейший доступ по telnet и включит доступ по ssh. выйти из телнет.
-  6. Войти на роутер по ssh. войти на роутер по web-интерфейсу и настроить интернет.
-  7. После, обновить список пакетов в ssh: ''opkg update'' или через web-интерфейс.
-  8. Настроить беспроводную сеть. Собственно, все...
+1. Воткнуть провод от интернета в роутер. Подключить роутер к компьютеру по кабелю. Настроить компьютер на использование статического IP-адреса `192.168.0.2`
+2. Перевести роутер в сервисный режим. Для этого: выключить роутер; нажать и удерживать кнопку резет; при нажатой кнопке резет включить у роутера питание; примерно через 10-20 секунд удерживания резета, индикатор включения будет мигать оранжевым - то что надо.
+3. Зайти в браузере на адрес `192.168.0.1` и залить заранее приготовленную прошивку. Нормально, если роутер перезагрузится, когда счетчик на странице еще не дойдет до 100%
+4. После перезагрузки роутера, поставить динамическую настройку ip-адреса в сетевом соединении.
+5. Войти по telnet на роутер по адресу `192.168.1.1` и задать пароль root-пользователю. Это отключит дальнейший доступ по telnet и включит доступ по ssh. Выйти из телнет.
+6. Войти на роутер по ssh. войти на роутер по web-интерфейсу и настроить интернет.
+7. После, обновить список пакетов в ssh: `opkg update` или через web-интерфейс.
+8. Настроить беспроводную сеть. Собственно, все...
 
 ### TP-Link WDR4300 ###
 
@@ -218,3 +218,113 @@ OpenWRT wiki: [TP-Link TL-WDR4300](http://wiki.openwrt.org/toh/tp-link/tl-wdr430
     См. https://forum.openwrt.org/viewtopic.php?id=4188 Все это все равно не помогло, надо обновляться на Barrier Breaker.
 
 2. Не работает аппаратный NAT. Причина - нет open-source драйверов на AR8327N или они требуют хаков в ядро. См. https://dev.openwrt.org/ticket/11779
+
+
+Подготавливаем флешку (3 раздела, overlay - 200 Mb, swap - 200 Mb, data - остатки)
+2 раздела - overlay на почти весь диск, и swap - 200 Mb для swap
+Потом:
+
+ls /dev/sda* - убеждаемся, что есть наша флешка sda, и что есть на ней разделы: sda1, sda2
+
+mount /dev/sda1 /mnt ; tar -C /overlay -cvf - . | tar -C /mnt -xf - ; umount /mnt
+
+block detect > /etc/config/fstab ; vi /etc/config/fstab
+
+Правим /etc/config/fstab, а также не забываем добавить:
+
+config mount
+  option target /mnt/overlay-boot
+  option device /dev/mtdblock3
+  option fstype jffs2
+  option options  rw,sync
+  option enabled  1
+  option enabled_fsck 0
+
+Затем позволяем opkg ставить пакеты больше чем rom:
+
+echo option force_space >> /etc/opkg.conf
+
+
+Источник: http://wiki.openwrt.org/doc/howto/extroot
+
+
+Ставим mysql:
+mysql-server
+libmysqlclient
+
+Меняем параметры в /etc/config/my.cnf
+Потом mysql_install_db --force
+Потом меняем пароль для root:
+/usr/bin/mysqladmin -u root password 'new-password'
+Также не забыть поменять пароль root для других хостов!
+
+
+
+Ставим php:
+php5-mod-pdo-mysql
+
+
+Ставим git
+
+
+
+
+http://wiki.openwrt.org/doc/howto/secure.access
+
+
+
+
+Обновление Dir-615 с Barrier Braker на Chaos Calmer
+
+Package: libc
+Package: opkg
+Package: busybox
+Package: odhcpd
+Package: swconfig
+Package: base-files
+Package: netifd
+Package: uboot-envtools
+Package: dnsmasq
+Package: firewall
+Package: odhcp6c
+Package: fstools
+Package: kmod-ath9k
+Package: uci
+Package: wpad-mini
+Package: dropbear
+Package: mtd
+Package: libgcc
+Package: ppp
+Package: kmod-gpio-button-hotplug
+Package: iptables
+Package: kmod-ipt-nathelper
+Package: ip6tables
+Package: luci
+Package: kernel
+Package: ppp-mod-pppoe
+
+## Chaos Calmer
+
+- Сбросить настройки wifi:
+
+        rm -f /etc/config/wireless
+        wifi detect > /etc/config/wireless
+        
+- Правка файлов конфигурации в `/etc/config` не даст эффекта, нужно делать как-то так:
+ 
+        uci set wireless.radio0.htmode=HT20
+        uci commit wireless
+        
+  или править конфигурацию в web-интерфейса. Подробнее: [UCI](https://wiki.openwrt.org/doc/uci)
+  
+- Смена внутреннего (локального) ip-адреса можно сделать из админки: **Network / Interfaces / LAN(edit)**
+
+- Проброс SSH-туннеля с роутера на какой-либо сервер возможно сделать командой в кроне:
+
+        * * * * * /usr/bin/pgrep -f "/usr/bin/dbclient -f -N -R 23022:localhost:22 -i /etc/dropbear/dropbear_rsa_host_key unsecure@dellishadow.hosts.ruware.com" > /dev/null 2>&1 || /usr/bin/dbclient -f -N -R 23022:localhost:22 -i /etc/dropbear/dropbear_rsa_host_key unsecure@dellishadow.hosts.ruware.com
+
+    однако, конструкция `||` в кроне OpenWRT версии Chaos Calmer почему-то не действует, и потому пришлось создать скрипт `/root/sshtunnel.sh`, в котором лежит указанная команда, а сам скрипт запускается в кроне.
+    
+        * * * * * /root/sshtunnel.sh
+        
+    или, можно воспользоваться пакетом [`sshtunnel`](https://wiki.openwrt.org/doc/uci/sshtunnel). Однако, этот пакет требует установки полноценного ssh-сервера, и не может довольствоваться предустановленным `dropbear`. Иными словами, он может не влезть на роутер.
