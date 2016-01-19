@@ -447,7 +447,7 @@ S - означает "спит". Байка перестроечного вре�
 - round-robin - способ подписывать смертный приговор - подписи ставились по кругу, чтобы не было известно, кто первый подписал. планировщик обслуживает процессы по кругу.
 - многоуровневые очереди с обратной связью (CFQ). многоуровневость заключается в том, что процессы классифицируется, по времени исполнения между прерываниями, и в заисимости от того, как быстро процесс возвращает управление, он попадает в ту или иную очередь. Дальше планировщик каждую очередь обрабатывает отдельно. У него есть дерево раскрашенное.
 
-Также процесс обладает атрибутами - интерактивный или нет (например, процесс, обслуживающий сетевюу файловую систему) и значит его приоритет не очень большой.
+Также процесс обладает атрибутами - интерактивный или нет (например, процесс, обслуживающий сетевую файловую систему) и значит его приоритет не очень большой.
 
 ## Память
 
@@ -457,35 +457,36 @@ S - означает "спит". Байка перестроечного вре�
 - логическая организация (сегменты)
 - физическая организация (подкачка)
 
-Планирование ввода/вывода
+### Планирование ввода/вывода
 
 В зависимости от сценария запуска Linux, можно выбрать планировщик (виртуалка - noop, бд - deadline - отдает весь ввод вывод одному процессу, а затем отнимает - и следующему)
 
 по умолчанию - CFQ.
 
-Управление памятью
+### Управление памятью
 
 кеш-буфер
 промахи страниц (жесткие, мягкие)
 Алоритмы виртуальной памяти LRU, опережающая подгрузка ...
 
 
-Производительность в числах
+### Производительность в числах
 
-Operation                           Time (nsec)
-L1 cache reference                  0.5
-Branch mispredict                   5
-L2 cache reference                  7
-Mutex lock/unlock                   25
-Main memory reference               100
-System call overhead                400
-Compress 1KB bytes with Zippy       3,000
-Context switch between processes    3,000
-Send 2K bytes over 1 Gbps network   20,000
-fork() (statically-linked binary)   70,000
-fork() (dynamically-linked binary)  160,000
-Read 1MB sequentially from memory   250,000
-Roundtrip within same datacenter    500,000
-Disk seek                           10,000,000
-Read 1MB sequentially from disk     20,000,000
-Send packet CA -> Netherlands -> CA 150,000,000
+Operation                           |Time (nsec)
+:-----------------------------------|:-----------
+L1 cache reference                  |0.5
+Branch mispredict                   |5
+L2 cache reference                  |7
+Mutex lock/unlock                   |25
+Main memory reference               |100
+System call overhead                |400
+Compress 1KB bytes with Zippy       |3,000
+Context switch between processes    |3,000
+Send 2K bytes over 1 Gbps network   |20,000
+fork() (statically-linked binary)   |70,000
+fork() (dynamically-linked binary)  |160,000
+Read 1MB sequentially from memory   |250,000
+Roundtrip within same datacenter    |500,000
+Disk seek                           |10,000,000
+Read 1MB sequentially from disk     |20,000,000
+Send packet CA -> Netherlands -> CA |150,000,000
