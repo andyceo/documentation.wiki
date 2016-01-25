@@ -29,13 +29,13 @@
 ## Настройка рабочей станции
 
 1. Создаем ключ
-    
+
         ssh-keygen
-        
+
     Если ты ненероком создал ключ с паролем (passphrase), и теперь хочешь отключить пароль, то можно сделать так:
-    
+
         ssh-keygen -p [-P old_passphrase] [-N new_passphrase] [-f keyfile]
-            
+
     Или просто напечатать `ssh-keygen -p` в терминале, и пройти процесс смены (отключения) пароля интерактивно. См. [How do I remove the passphrase for the SSH key without having to create a new key?](http://stackoverflow.com/questions/112396/how-do-i-remove-the-passphrase-for-the-ssh-key-without-having-to-create-a-new-ke)
 
     На github.com рекомендуется использовать следующую команду:
@@ -43,7 +43,7 @@
         ssh-keygen -t rsa -b 4096 -C "you@servername"
 
     Опция `-С` задает метку ключа и может быть любой строкой.
-    
+
 2. Копируем на свои сервера
 
         ssh-copy-id REMOTE_USER@REMOTE_SERVER
@@ -57,7 +57,7 @@
           Hostname dev.example.com
           Port 1837
           User user_at_dev
-        
+
         Host sources
           IdentityFile ~/.ssh/your_private_key
           Hostname sources.example.com
@@ -78,22 +78,30 @@
 
 ## SCP
 
+Указать порт можно опцией `-P 2022` (в отличии от ssh, в котором порт ставится маленькой буквой `-p 2022`):
+
+    scp -P 2022 ....
+
 1. LOCAL => REMOTE:
 
+Запускаем на `LOCAL`, чтобы положить файлы на `REMOTE`:
+
         scp file1 file2... user@host.domain:path
-        
-    Example:
-    
+
+    Пример:
+
         scp ann beth clyde forsythe@linux.nmt.edu:/u/forsythe/tmp
 
 2. REMOTE => LOCAL
 
+Запускаем на `LOCAL`, чтобы взять файлы с `REMOTE`:
+
         scp user@host.domain:path file1 file2... dest
-        
-    Example:
-    
+
+    Пример:
+
         scp 'forsythe@linux.nmt.edu:/u/forsythe/images/*.jpg' pictures/LaborDay
-        
+
 Источники:
 
 * http://infohost.nmt.edu/tcc/help/xfer/scp.html
