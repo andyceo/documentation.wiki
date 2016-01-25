@@ -34,6 +34,7 @@
     * Дополнительно
         * [Описание основных настроек Apache](Apache Main Settings)
         * [Возможные проблемы в работе веб-серверов](Web Server Main Troubleshooting)
+        * [Настройка SSL в nginx](Nginx with SSL)
 * FTP-серверы
     * [vsftpd](wiki/vsftpd)
     * [Proftpd](wiki/Proftpd)

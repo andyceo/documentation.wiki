@@ -87,8 +87,4 @@
 
 ### Получение бесплатного сертификата с помощью letsencrypt.org
 
-@todo: дописать
-
-Ссылки:
-
-- https://community.letsencrypt.org/c/docs/
+@todo: дописать, интересная ссылка: https://community.letsencrypt.org/c/docs/
