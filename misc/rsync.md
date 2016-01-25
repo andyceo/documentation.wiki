@@ -18,8 +18,6 @@
 
     rsync -ahz /var/www root@127.0.0.1:2022/var/
 
-    rsync -ahz --stats --delete --exclude='logs' --exclude='bower_components' --exclude='node_modules' --exclude='tests' --exclude='htdocs/log' -e 'ssh -p 2022' /var/www root@10.1.20.90:/var/www
-
 Простейший скрипт:
 
     RSYNC=/usr/bin/rsync
