@@ -93,6 +93,10 @@
 
         sudo docker rmi dokuwiki
 
+1. Удалить старые, неиспользуемые образы
+
+        sudo docker rmi -f $(sudo docker images | grep "<none>" | awk "{print \$3}")
+
 1. Более дружелюбный `docker ps` (без переноса строк)
 
         sudo docker ps -q | xargs sudo docker inspect --format '{{printf "%.12s\t%s" .Id .Config.Cmd}}'
@@ -100,3 +104,12 @@
     или
 
         sudo docker ps | less -S
+
+Ссылки:
+
+- [Best practices for writing Dockerfiles](https://docs.docker.com/engine/articles/dockerfile_best-practices/)
+- [Еще одни Dockerfile best practices](http://crosbymichael.com/dockerfile-best-practices.html)
+- [Большой Docker FAQ: отвечаем на самые важные вопросы](https://xakep.ru/2015/06/04/docker-faq/)
+- [Using Supervisor with Docker - запускаем несколько процессов внутри контейнера](https://docs.docker.com/engine/articles/using_supervisord/)
+- [Overview of Docker Compose - Orchestration](https://docs.docker.com/compose/)
+- [Как я уменьшил Docker образ на 98.8% при помощи fanotify - интересное в комментах, про образы](http://habrahabr.ru/post/259021/)
