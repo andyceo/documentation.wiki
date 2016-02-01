@@ -21,3 +21,7 @@ location ~ \.php$ {
   fastcgi_index index.php;
   include fastcgi_params;
 }
+
+Ссылки:
+
+- http://help.ubuntu.ru/wiki/nginx-phpfpm
