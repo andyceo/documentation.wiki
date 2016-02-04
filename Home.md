@@ -49,6 +49,7 @@
     * [Gitosis](Gitosis)
     * [Subversion (SVN)](Subversion)
     * [git-svn](git-svn)
+    * [Gitlab](Gitlab)
 * Сеть
     * [Console WiFi](Console-WiFi)
     * [SSH](wiki/SSH)

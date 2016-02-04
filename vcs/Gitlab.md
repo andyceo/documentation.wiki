@@ -1,0 +1,141 @@
+На этой странице рассказывается, как поднять Gitlab и настроить внутри него Continuous Integration, используя докер-контейнеры.
+
+На этой странице будет использоваться версия `8.4.1-ce.0`, если вам нужна другая, поменяйте везде в тексте на нужную.
+
+При работе с Docker hub, всегда рекомендуется использовать конкретные версии (а не `latest` или вообще без указания версий), для более эффективного использования кеша файловой системы.
+
+Для обеспечения непересекающегося проброса портов из контейнера на хост-систему, будет использован префикс портов `2501`. Это значит, например, что порт `80` в контейнере будет проброшен на `2581` на хост-системе. 
+
+
+## Установка Gitlab из докер-образа
+
+Ссылка на официальную инструкцию Gitlab на английском языке: [GitLab Docker images](http://doc.gitlab.com/omnibus/docker/)
+
+Ссылка на официальный Docker-образ Gitlab CE (Community Edition): [gitlab/gitlab-ce](https://hub.docker.com/r/gitlab/gitlab-ce/)
+
+1. Установка:
+
+        sudo docker run -d -h gitlab.example.com --name gitlab --restart always
+          -p 2944:443 -p 2581:80 --p 2523:22 
+          -v /data/gitlab/config:/etc/gitlab
+          -v /data/gitlab/logs:/var/log/gitlab
+          -v /data/gitlab/data:/var/opt/gitlab
+          -e "GITLAB_SHELL_SSH_PORT=2523"
+          gitlab/gitlab-ce:8.4.1-ce.0
+    
+    Более подробно читайте на [GitLab Docker images](http://doc.gitlab.com/omnibus/docker/).
+    
+2. Подключаемся к docker-образу, если нам надо сделать там какие-то настройки:
+   
+            sudo docker exec -it gitlab bash
+           
+       Например, если ваш докер-контейнер гитлаба пробросил свой `22` порт (SSH) на какой-то отличный от `22` порт на хостовой системе (в нашем примере это порт `2523`, нужно указать это в настройках (файл `/etc/gitlab/gitlab.rb` внутри контейнера):
+   
+            sudo docker exec -it gitlab bash
+            nano /etc/gitlab/gitlab.rb
+            gitlab_rails['gitlab_shell_ssh_port'] = 2523
+
+Ссылки:
+
+- [GitLab Docker images](http://doc.gitlab.com/omnibus/docker/)
+- [gitlab/gitlab-ce](https://hub.docker.com/r/gitlab/gitlab-ce/)
+
+
+## Обновление Gitlab через Docker
+
+Выпуск новой версии, устранение косяков в Dockerfile, который собирает Gitlab - возможные причниы обновиться.
+
+1. Остановить работающий контейнер:
+
+        sudo docker stop gitlab
+    
+2. Удалим старый контейнер:
+
+        sudo docker rm gitlab
+        
+    Или последние два пункта можно сделать одной командой:
+    
+        sudo docker rm -f gitlab
+    
+3. Скачаем docker-образ с новым контейнером:
+
+        sudo docker pull gitlab/gitlab-ce:8.4.1-ce.0
+    
+4. Создадим и запустим контейнер с теми же опциями, с которыми мы запускали старый контейнер (см. команду `sudo docker run` в пункте **Установка Gitlab из докер-образа**.
+
+
+## Добавление уже существующих репозиториев в Gitlab 
+
+Добавим в свежеустановленный Gitlab уже существующий репозиторий, и настроим репозиторий на одновременное использование нескольких удаленных репозиториев (одни из которых будет направлен в Gitlab).
+
+Также, мы начнем эксперименты с CI.
+ 
+1. Создадим проект (репозиторий) в админке Gitlab.
+
+1. Добавляем дополнительный удаленный репозиторий:
+
+        git remote add gitlab ssh://git@gitlab.example.com:2523/root/example.com.git
+
+5. Заливаем локальную master-ветку в новый удаленный репозиторий:
+
+        git push gitlab master
+        
+6. Создаем новую ветку на основе удаленного master в новом репозитории:
+
+        git checkout -b gitlab-master gitlab/master
+        
+7. Положим специальный файл для Gitlab CI с описанием сборки и тестов `.gitlab-ci.yml`, следующего содержания:
+
+        before_script:
+          - uname -a
+        
+        job1:
+          script:
+            - php -v
+        
+        job2:
+          script:
+            - php -v
+
+8. Коммит, пуш (находимся на ветке `gitlab-master`):
+
+        git add .
+        git commit -am "Added .gitlab-ci.yml file"
+        git push gitlab HEAD:master
+
+Ссылки:
+
+- [Configuration of your builds with .gitlab-ci.yml](http://doc.gitlab.com/ce/ci/yaml/README.html)
+
+## Создание, запуск, настройка (подключение к Gitlab) и обновление пускателей (раннеров, Runners) для CI
+
+1. Запустим контейнер с раннером внутри для Gitlab CI (докер-раннер, см. [Run gitlab-runner in a container](https://gitlab.com/gitlab-org/gitlab-ci-multi-runner/blob/master/docs/install/docker.md)). Для того, чтобы этот раннер мог использовать докер-образы, упомянутые в `.gitlab-ci.yml` и нужные для сборки проекта, необходимо пробросить ему сокет докера на хост-системе (опция `-v /var/run/docker.sock:/var/run/docker.sock`):
+    
+        sudo docker run -d --name gitlab-runner --restart always \
+          -v /var/run/docker.sock:/var/run/docker.sock \
+          -v /data/gitlab-runner/config:/etc/gitlab-runner \
+          gitlab/gitlab-runner:latest
+
+2. Обновление раннера можно сделать так: сначала удалим его образ целиком (но оставим подключенные папки данных, volumes):
+    
+        sudo docker rm -f gitlab-runner
+    
+    затем запустим контейнер заново, с теми же опциями (см. `sudo docker run` в этом разделе). Т.к. при запуске контейнера мы не указывали конкретную версию раннера, будет скачана последняя (`latest`). Не забывайте пробрасывать папки данных (volumes), чтобы не настраивать раннер повторно (не проходить повторно регистрацию в Gitlab, и т.п.)
+    
+2. Регистрируем раннер в Gitlab:
+
+        sudo docker exec -it gitlab-runner gitlab-runner register
+        
+    Когда указываете URL гитлаба к которому будет прикреплен раннер, будьте внимательны! Возможно, потребуется указать IP хост-сервера и хост-порт, на который проброшен гитхаб:
+    
+        http://192.168.2.3:2581/ci
+        
+    Также, если в ваших файлах `.gitlab-ci.yml` используется какой-либо docker-образ для сборки, то надо указать executor'ом `docker`.
+        
+    Также, когда указываете образ по умолчанию, указывайте его вместе с тегом (версией), особенно если это ваш вручную собранный образ и у вас нет репозитория образов. Если не указать тег (версию), то executor будет пытаться найти `latest`, не найдет, пойдет на официальный Docker Hub, не найдет и там - и завершится с ошибкой.
+     
+После этого, раннер сможет подхватывать задания и выполнять их. Вы должны увидеть статусы сборок в разделе **Builds** репозитория. Сборки происходят на каждый коммит. Тажке можно видеть текущие раннеры в админке, в соответствующем разделе админки [Runners](http://gitlab.example.com/admin/runners).
+
+Ссылки:
+
+- [Run gitlab-runner in a container](https://gitlab.com/gitlab-org/gitlab-ci-multi-runner/blob/master/docs/install/docker.md)
