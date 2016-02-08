@@ -40,6 +40,7 @@
         URL: gitlab.example.com:2581
         Login: root
         Password: 5iveL!fe
+
     По умолчанию, по HTTPS Gitlab не настроен работать.
 
 Ссылки:
