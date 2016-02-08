@@ -71,6 +71,11 @@
     
 4. Создадим и запустим контейнер с теми же опциями, с которыми мы запускали старый контейнер (см. команду `sudo docker run` в пункте **Установка Gitlab из докер-образа**.
 
+5. Т.к. id пользователей Linux между разными версиями контейнеров могут не сохраниться, то нужно выполнить следующие команды для восстановления прав и пользователей на файлы:
+
+        sudo docker exec gitlab update-permissions
+        sudo docker restart gitlab
+
 
 ## Добавление уже существующих репозиториев в Gitlab 
 
@@ -149,3 +154,82 @@
 
 - [Run gitlab-runner in a container](https://gitlab.com/gitlab-org/gitlab-ci-multi-runner/blob/master/docs/install/docker.md)
 - [GitLab Runner at Docker Hub](https://hub.docker.com/r/gitlab/gitlab-runner/)
+
+
+## Gitlab - перенос данных с omnibus-установки в docker-установку и обновление до последней версии
+
+Старая версия, omnibus-установка:  `8.2.2` (соответствующий тег докер-образа - `8.2.2-ce.0`)
+Новая версия, docker-установка:  `8.4.3` (соответствующий тег докер-образа - `8.4.3-ce.0`)
+
+1. Делаем бекап omnibus-установки:
+
+        sudo gitlab-rake gitlab:backup:create
+    
+    Он будет лежать там, где указано в настройке backup_path (файл `config/application.yml`). По умолчанию это `/var/opt/gitlab/backups`.
+
+2. Устанавливаем gitlab из докера:
+
+        sudo docker run -d -h gitlab.example.com --name gitlab --restart always \
+          -p 2944:443 -p 2581:80 -p 2523:22 \
+          -v /data/gitlab/config:/etc/gitlab \
+          -v /data/gitlab/logs:/var/log/gitlab \
+          -v /data/gitlab/data:/var/opt/gitlab \
+          -e "GITLAB_SHELL_SSH_PORT=2523" \
+          gitlab/gitlab-ce:8.2.2-ce.0
+
+3. В вышеприведенной команде, на хост-системе будет автоматически создана папка `/data/gitlab/data`. Внутри будет подпапка `backups`. Скопируем туда свежесделанный бекап:
+
+        sudo cp /var/opt/gitlab/backups/1454922293_gitlab_backup.tar /data/gitlab/data/backups
+
+4. Внутри контейнера `gitlab`, исправим пользователя и права на файл с бэкапом, они могли скопироваться неправильно:
+
+        sudo docker exec -it gitlab bash
+        
+        chmod 600 /var/opt/gitlab/backups/1454922293_gitlab_backup.tar
+        chown git:git /var/opt/gitlab/backups/1454922293_gitlab_backup.tar
+        
+5. Восстановим бэкап:
+
+        sudo docker exec -it gitlab bash
+        
+        # Stop processes that are connected to the database
+        gitlab-ctl stop unicorn
+        gitlab-ctl stop sidekiq
+        
+        # This command will overwrite the contents of your GitLab database!
+        sudo gitlab-rake gitlab:backup:restore BACKUP=1454922293
+        
+        # Start GitLab
+        gitlab-ctl start
+        
+        # Check GitLab
+        gitlab-rake gitlab:check SANITIZE=true
+
+6. Проверим, что можем залогиниться в браузере:
+
+        URL: gitlab.example.com:2583
+        Login: root
+        Password (default): 5iveL!fe
+        
+7. Обновим Gitlab:
+
+        sudo docker rm -f gitlab
+        
+        sudo docker run -d -h gitlab.example.com --name gitlab --restart always \
+          -p 2944:443 -p 2581:80 -p 2523:22 \
+          -v /data/gitlab/config:/etc/gitlab \
+          -v /data/gitlab/logs:/var/log/gitlab \
+          -v /data/gitlab/data:/var/opt/gitlab \
+          -e "GITLAB_SHELL_SSH_PORT=2523" \
+          gitlab/gitlab-ce:8.4.3-ce.0
+          
+    При первом запуске, Gitlab сам запустит все необходимые процедуры обновления.
+    
+8. Поправим права и пользователей файлов:
+
+        sudo docker exec gitlab update-permissions
+        sudo docker restart gitlab
+
+Ссылки:
+
+- https://gitlab.com/gitlab-org/gitlab-ce/blob/master/doc/raketasks/backup_restore.md
