@@ -15,12 +15,12 @@
 
 1. Установка:
 
-        sudo docker run -d -h gitlab.example.com --name gitlab --restart always
-          -p 2944:443 -p 2581:80 --p 2523:22 
-          -v /data/gitlab/config:/etc/gitlab
-          -v /data/gitlab/logs:/var/log/gitlab
-          -v /data/gitlab/data:/var/opt/gitlab
-          -e "GITLAB_SHELL_SSH_PORT=2523"
+        sudo docker run -d -h gitlab.example.com --name gitlab --restart always \
+          -p 2944:443 -p 2581:80 --p 2523:22 \
+          -v /data/gitlab/config:/etc/gitlab \
+          -v /data/gitlab/logs:/var/log/gitlab \
+          -v /data/gitlab/data:/var/opt/gitlab \
+          -e "GITLAB_SHELL_SSH_PORT=2523" \
           gitlab/gitlab-ce:8.4.1-ce.0
     
     Более подробно читайте на [GitLab Docker images](http://doc.gitlab.com/omnibus/docker/).
@@ -34,6 +34,13 @@
             sudo docker exec -it gitlab bash
             nano /etc/gitlab/gitlab.rb
             gitlab_rails['gitlab_shell_ssh_port'] = 2523
+            
+3. Заходим на Gitlab из браузера:
+
+        URL: gitlab.example.com:2581
+        Login: root
+        Password: 5iveL!fe
+    По умолчанию, по HTTPS Gitlab не настроен работать.
 
 Ссылки:
 
@@ -107,6 +114,7 @@
 
 - [Configuration of your builds with .gitlab-ci.yml](http://doc.gitlab.com/ce/ci/yaml/README.html)
 
+
 ## Создание, запуск, настройка (подключение к Gitlab) и обновление пускателей (раннеров, Runners) для CI
 
 1. Запустим контейнер с раннером внутри для Gitlab CI (докер-раннер, см. [Run gitlab-runner in a container](https://gitlab.com/gitlab-org/gitlab-ci-multi-runner/blob/master/docs/install/docker.md)). Для того, чтобы этот раннер мог использовать докер-образы, упомянутые в `.gitlab-ci.yml` и нужные для сборки проекта, необходимо пробросить ему сокет докера на хост-системе (опция `-v /var/run/docker.sock:/var/run/docker.sock`):
@@ -139,3 +147,4 @@
 Ссылки:
 
 - [Run gitlab-runner in a container](https://gitlab.com/gitlab-org/gitlab-ci-multi-runner/blob/master/docs/install/docker.md)
+- [GitLab Runner at Docker Hub](https://hub.docker.com/r/gitlab/gitlab-runner/)
