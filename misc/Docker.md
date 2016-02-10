@@ -104,6 +104,13 @@
     или
 
         sudo docker ps | less -S
+        
+1. Остановить/удалить все контейнеры:
+
+        sudo docker stop $(sudo docker ps -q) 
+        sudo docker rm $(sudo docker ps -q)
+        
+    Ключ `–q` или `–quiet` заставляет команду `ps` возвращать только идентификаторы контейнеров
 
 Ссылки:
 
@@ -113,3 +120,55 @@
 - [Using Supervisor with Docker - запускаем несколько процессов внутри контейнера](https://docs.docker.com/engine/articles/using_supervisord/)
 - [Overview of Docker Compose - Orchestration](https://docs.docker.com/compose/)
 - [Как я уменьшил Docker образ на 98.8% при помощи fanotify - интересное в комментах, про образы](http://habrahabr.ru/post/259021/)
+
+
+## Проксирование почты из контейнера на хост-систему
+
+В контейнере, как правило, не установлен MTA. Поэтому для отправки писем нужно подсоединяться по протоколу SMTP на какой-либо MTA, как правило, на MTA хостовой системы. Для этого этот MTA на хостовой системе нужно настроить на прием соединений с подсети Docker. Например для Postfix - параметр `mynetworks`:
+
+    sudo nano /etc/postfix/main.cf
+
+    mynetworks = 127.0.0.0/8 172.17.0.0/16 10.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
+
+Отлаживать почтовый сервер можно, просматривая его логи:
+
+    sudo tail -f /var/log/mail.log
+    
+В приложении внутри контейнера, нужно настроить отсылку писем через SMTP-протокол. Пример для Gitlab:
+
+    gitlab_rails['gitlab_email_from'] = 'gitlab@gitlab.example.com'
+    gitlab_rails['smtp_enable'] = true
+    gitlab_rails['smtp_address'] = "example.com"
+    gitlab_rails['smtp_port'] = 25
+    gitlab_ci['gitlab_ci_email_from'] = 'gitlab-ci@gitlab.example.com'
+    
+И запустить переконфигурацию Gitlab:
+
+    gitlab-ctl reconfigure
+
+
+## Поднимаем свой локальный Docker Hub
+
+1. Запустим его простой командой:
+
+        docker run -d -p 5000:5000 --restart always --name registry registry:2.3.0
+    
+2. Нужно на всех хост-системах, на которых запущен докер, прописать этот репозиторий как незащищенный, чтобы можно было делать pull/push своих образов
+
+        nano /etc/default/docker
+    
+        DOCKER_OPTS="--insecure-registry example.com:5000 --insecure-registry example.org:5000"
+    
+    В данном примере, мы позволяем использовать два небезопасных реестра образов: example.com и example.org. Эти домены должны успешно резолвится по DNS, в противном случае надо использовать IP-адреса.
+    
+3. Перазапустить сервис докера:
+ 
+        service docker restart
+
+    Также, можно заморочиться с сертификатами (см. [Insecure Registry](https://docs.docker.com/registry/insecure/))
+
+4. 
+         
+- [Docker Registry](https://docs.docker.com/registry/)
+- [Insecure Registry](https://docs.docker.com/registry/insecure/)
+- [Official Repository: registry](https://hub.docker.com/_/registry/)

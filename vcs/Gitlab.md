@@ -150,10 +150,17 @@
      
 После этого, раннер сможет подхватывать задания и выполнять их. Вы должны увидеть статусы сборок в разделе **Builds** репозитория. Сборки происходят на каждый коммит. Тажке можно видеть текущие раннеры в админке, в соответствующем разделе админки [Runners](http://gitlab.example.com/admin/runners).
 
+Также, нужно включить билды для данного проекта (http://gitlab.example.com/your_name/your_project/edit), вкладка **Features**, чекбокс **Builds**.
+
 Ссылки:
 
+- [Quick Start (Gitlab CI)](http://doc.gitlab.com/ce/ci/quick_start/README.html)
+- [Runners](http://doc.gitlab.com/ce/ci/runners/README.html)
+- [Configuration of your builds with .gitlab-ci.yml](http://doc.gitlab.com/ce/ci/yaml/README.html)
 - [Run gitlab-runner in a container](https://gitlab.com/gitlab-org/gitlab-ci-multi-runner/blob/master/docs/install/docker.md)
 - [GitLab Runner at Docker Hub](https://hub.docker.com/r/gitlab/gitlab-runner/)
+- [Docker integration](http://doc.gitlab.com/ce/ci/docker/README.html)
+- [Using Docker Images](http://doc.gitlab.com/ce/ci/docker/using_docker_images.html)
 
 
 ## Gitlab - перенос данных с omnibus-установки в docker-установку и обновление до последней версии
@@ -233,4 +240,11 @@
 
 Ссылки:
 
-- https://gitlab.com/gitlab-org/gitlab-ce/blob/master/doc/raketasks/backup_restore.md
+- [Backup restore](https://gitlab.com/gitlab-org/gitlab-ce/blob/master/doc/raketasks/backup_restore.md)
+
+## 
+
+
+## Интересные ссылки
+
+- [GitLab Architecture Overview](http://doc.gitlab.com/ee/development/architecture.html)
