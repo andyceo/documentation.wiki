@@ -31,6 +31,8 @@
 - [Converting rewrite rules](http://nginx.org/en/docs/http/converting_rewrite_rules.html)
 - [Let's Encrypt и Nginx](https://blog.rudeotter.com/lets-encrypt-ssl-certificate-nginx-ubuntu/)
 - [Install, configure and automatically renew Let's Encrypt SSL certificate (English)](https://vincent.composieux.fr/article/install-configure-and-automatically-renew-let-s-encrypt-ssl-certificate)
+- [How to configure HSTS on Nginx](https://www.scalescale.com/tips/nginx/hsts-nginx/)
+- [SPDYCheck.org](https://spdycheck.org/)
 
 ## Возможные ошибки
 

@@ -88,3 +88,11 @@
 ### Получение бесплатного сертификата с помощью letsencrypt.org
 
 @todo: дописать, интересная ссылка: https://community.letsencrypt.org/c/docs/
+
+
+## Полезные ссылки
+
+- [Генератор конфигурации SSL для WEB-servers](https://mozilla.github.io/server-side-tls/ssl-config-generator/)
+- [SPDYCheck.org](https://spdycheck.org/)
+- [SSL Server Test](https://www.ssllabs.com/ssltest/)
+- [Что веб-разработчикам следует знать о SSL](https://habrahabr.ru/company/1cloud/blog/275335/)
