@@ -257,6 +257,11 @@
 
 3. Нажмите кнопку Test у вебхука. В консоли сервера отобразится посланный хук.
 
+Ссылки:
+
+- http://muff.kiev.ua/content/nc-realizatsiya-podklyuchenii-i-ozhidanii-vkhodyashchikh-soedinenii-cherez-tcp-i-udp
+- http://webhamster.ru/mytetrashare/index/mtb0/1407475810qv5t4pvyrf
+
 ## Интересные ссылки
 
 - [GitLab Architecture Overview](http://doc.gitlab.com/ee/development/architecture.html)
