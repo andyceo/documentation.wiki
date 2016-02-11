@@ -111,6 +111,12 @@
         sudo docker rm $(sudo docker ps -q)
         
     Ключ `–q` или `–quiet` заставляет команду `ps` возвращать только идентификаторы контейнеров
+    
+    Команда `stop` по умолчанию посылает сигнал **SIGTERM** корневому процессу контейнера (PID=1), и если процесс не завершается по таймауту (10 секунд по умолчанию), посылается сигнал **SIGKILL**. Можно контролировать таймаут:
+    
+        docker stop ----time=30 foo
+        
+    Если вы хотите правильно останавливать контейнеры (разные приложения требуют разных сигналов для корректной остановки), можно почитать [Gracefully Stopping Docker Containers](https://www.ctl.io/developers/blog/post/gracefully-stopping-docker-containers/)
 
 Ссылки:
 
@@ -120,6 +126,8 @@
 - [Using Supervisor with Docker - запускаем несколько процессов внутри контейнера](https://docs.docker.com/engine/articles/using_supervisord/)
 - [Overview of Docker Compose - Orchestration](https://docs.docker.com/compose/)
 - [Как я уменьшил Docker образ на 98.8% при помощи fanotify - интересное в комментах, про образы](http://habrahabr.ru/post/259021/)
+- [Gracefully Stopping Docker Containers](https://www.ctl.io/developers/blog/post/gracefully-stopping-docker-containers/)
+- [3 ways to build docker images with ansible](https://opensolitude.com/2015/05/26/building-docker-images-with-ansible.html)
 
 
 ## Проксирование почты из контейнера на хост-систему
@@ -167,7 +175,10 @@
 
     Также, можно заморочиться с сертификатами (см. [Insecure Registry](https://docs.docker.com/registry/insecure/))
 
-4. 
+
+### Работаем с локальным Docker Hub
+
+1. Допустим, у вас есть локально построенный образ `foo:1.0`.
          
 - [Docker Registry](https://docs.docker.com/registry/)
 - [Insecure Registry](https://docs.docker.com/registry/insecure/)
