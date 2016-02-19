@@ -328,3 +328,11 @@ Package: ppp-mod-pppoe
         * * * * * /root/sshtunnel.sh
         
     или, можно воспользоваться пакетом [`sshtunnel`](https://wiki.openwrt.org/doc/uci/sshtunnel). Однако, этот пакет требует установки полноценного ssh-сервера, и не может довольствоваться предустановленным `dropbear`. Иными словами, он может не влезть на роутер.
+
+
+## Диагностируем проблемы с сетью
+
+- [Finding the Physical port of an Ethernet device - OPENWRT](http://stackoverflow.com/questions/19670980/finding-the-physical-port-of-an-ethernet-device-openwrt)
+- [Switch Documentation](http://wiki.openwrt.org/doc/uci/network/switch)
+- [Software I Install Right After Flashing A Bleading Edge OpenWrt trunk Version](http://blog.philippklaus.de/2013/06/software-i-install-right-after-flashing-a-bleading-edge-openwrt-trunk-version/) - из этой инструкции, в основном требуется ethtool для диагностирования проблем с физическим портом: `ethtool -S eth0`.
+- [Команды операционной системы OpenWRT](http://srr.cherkessk.ru/owrt/help-owrt.html) Здесь может потребоваться установка дополнительного софта.
