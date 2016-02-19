@@ -56,6 +56,7 @@
 * [Шпаргалка по клавиатурным сокращениям (англ.)](http://www.jetbrains.com/phpstorm/documentation/PhpStorm_ReferenceCard.pdf)
 * [PhpStorm — повышаем производительность (клавиатурные сокращения). Часть 1](http://habrahabr.ru/post/212077/)
 * [PhpStorm — повышаем производительность (плагины и темы оформления). Часть 2](http://habrahabr.ru/post/212153/)
+* [Делаем Git Bash в качестве терминала в PhpStorm в Windows](http://bobsguides.com/blog.html/2014/10/23/git-bash-inside-phpstorm/)
 
 ## Лечение глюков и тонкая настройка ##
 
