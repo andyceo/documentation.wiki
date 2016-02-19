@@ -16,7 +16,7 @@
 1. Установка:
 
         sudo docker run -d -h gitlab.example.com --name gitlab --restart always \
-          -p 2944:443 -p 2581:80 --p 2523:22 \
+          -p 2944:443 -p 2581:80 -p 2523:22 \
           -v /data/gitlab/config:/etc/gitlab \
           -v /data/gitlab/logs:/var/log/gitlab \
           -v /data/gitlab/data:/var/opt/gitlab \
@@ -154,6 +154,8 @@
 
 Также, нужно включить билды для данного проекта (http://gitlab.example.com/your_name/your_project/edit), вкладка **Features**, чекбокс **Builds**.
 
+Если вы хотите строить докер-образы из раннера, см. раздел **Упаковываем тестируемое приложение в Docker-контейнер с помощью Gitlab CI**.
+
 Ссылки:
 
 - [Quick Start (Gitlab CI)](http://doc.gitlab.com/ce/ci/quick_start/README.html)
@@ -261,6 +263,19 @@
 
 - http://muff.kiev.ua/content/nc-realizatsiya-podklyuchenii-i-ozhidanii-vkhodyashchikh-soedinenii-cherez-tcp-i-udp
 - http://webhamster.ru/mytetrashare/index/mtb0/1407475810qv5t4pvyrf
+
+## Упаковываем тестируемое приложение в Docker-контейнер с помощью Gitlab CI
+
+Основная страница официальной документации про это: [Using Docker Build](http://doc.gitlab.com/ce/ci/docker/using_docker_build.html)
+
+Два основных пути:
+
+1. Запускать Runner на машине с докером, c `executor=shell`, прописывать пользователя раннера в группу `docker` (что даст ему полные права root).
+2. Использовать `executor=docker-in-docker`, когда в контейнере присутствует демон докера, связанный с хост-машиной.
+
+Мы будем рассматривать второй путь.
+
+1. Запустим Runner внутри контейнера:
 
 ## Интересные ссылки
 

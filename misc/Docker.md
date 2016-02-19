@@ -117,6 +117,10 @@
         docker stop ----time=30 foo
         
     Если вы хотите правильно останавливать контейнеры (разные приложения требуют разных сигналов для корректной остановки), можно почитать [Gracefully Stopping Docker Containers](https://www.ctl.io/developers/blog/post/gracefully-stopping-docker-containers/)
+    
+1. Посмотреть логи демона Docker в Ubuntu:
+
+        sudo tail -f /var/log/upstart/docker.log
 
 Ссылки:
 
@@ -179,6 +183,9 @@
 ### Работаем с локальным Docker Hub
 
 1. Допустим, у вас есть локально построенный образ `foo:1.0`.
+
+        sudo docker tag foo:1.0 example.com:5000/foo:1.0
+        sudo docker push example.com:5000/foo:1.0
          
 - [Docker Registry](https://docs.docker.com/registry/)
 - [Insecure Registry](https://docs.docker.com/registry/insecure/)
