@@ -264,6 +264,7 @@
 - http://muff.kiev.ua/content/nc-realizatsiya-podklyuchenii-i-ozhidanii-vkhodyashchikh-soedinenii-cherez-tcp-i-udp
 - http://webhamster.ru/mytetrashare/index/mtb0/1407475810qv5t4pvyrf
 
+
 ## Упаковываем тестируемое приложение в Docker-контейнер с помощью Gitlab CI
 
 Основная страница официальной документации про это: [Using Docker Build](http://doc.gitlab.com/ce/ci/docker/using_docker_build.html)
@@ -276,6 +277,7 @@
 Мы будем рассматривать второй путь.
 
 1. Запустим Runner внутри контейнера:
+
 
 ## Интересные ссылки
 

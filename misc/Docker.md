@@ -62,6 +62,8 @@
 1. Посмотреть внешние томы (volumes) контейнера с именем `example`
 
         sudo docker inspect --format "{{ .Mounts }}" example
+        
+    Все volumes для которых не указан путь расположения на хосте (левая часть `/host/path/to/data:/container/to/data`) хранятся в директории `/var/lib/docker/volumes/<хэш volume>/_data/`. Таким образом, можно просто исследовав все директории в `/var/lib/docker/volumes/` и найти необходимый.
 
 1. Найти неиспользуемые (зависшие, dangled, orphaned) volumes:
 
@@ -114,7 +116,7 @@
     
     Команда `stop` по умолчанию посылает сигнал **SIGTERM** корневому процессу контейнера (PID=1), и если процесс не завершается по таймауту (10 секунд по умолчанию), посылается сигнал **SIGKILL**. Можно контролировать таймаут:
     
-        docker stop ----time=30 foo
+        sudo docker stop --time=30 foo
         
     Если вы хотите правильно останавливать контейнеры (разные приложения требуют разных сигналов для корректной остановки), можно почитать [Gracefully Stopping Docker Containers](https://www.ctl.io/developers/blog/post/gracefully-stopping-docker-containers/)
     
@@ -159,11 +161,40 @@
     gitlab-ctl reconfigure
 
 
+## Работаем с Docker Hub
+
+- выкачиваем образ:
+
+        sudo docker pull ubuntu:14.04
+        
+    Выкачивать можно, будучи анонимом.
+        
+- регистрируемся/заходим на Docker Hub:
+
+        sudo docker login
+        
+    Это нужно для того, чтобы получить имя пользователя, из-под которого затем будем создавать образы и закачивать их в хаб. Допустим, мы зарегистрировались как `andyceo`.
+        
+- создаем свой образ:
+
+        sudo docker build andyceo/example:1.0
+        
+- закачиваем образ в хаб:
+         
+        sudo docker push andyceo/example:1.0
+
+Ссылки:
+
+- [Build your own images](https://docs.docker.com/engine/userguide/containers/dockerimages/)
+- [Store images on Docker Hub](https://docs.docker.com/engine/userguide/containers/dockerrepos/)
+- [Sharing images on Docker Hub](http://odewahn.github.io/docker-jumpstart/dockerhub.html)
+
+
 ## Поднимаем свой локальный Docker Hub
 
 1. Запустим его простой командой:
 
-        docker run -d -p 5000:5000 --restart always --name registry registry:2.3.0
+        sudo docker run -d -p 5000:5000 --restart always --name registry registry:2.3.0
     
 2. Нужно на всех хост-системах, на которых запущен докер, прописать этот репозиторий как незащищенный, чтобы можно было делать pull/push своих образов
 
