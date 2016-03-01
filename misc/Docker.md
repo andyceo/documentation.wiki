@@ -194,7 +194,9 @@
 
 1. Запустим его простой командой:
 
-        sudo docker run -d -p 5000:5000 --restart always --name registry registry:2.3.0
+        sudo docker run -d -p 5000:5000 -e REGISTRY_STORAGE_DELETE_ENABLED=true --restart always --name registry registry:2.3.0
+        
+    Опция `REGISTRY_STORAGE_DELETE_ENABLED=true` нужна для того, чтобы можно было удалять размещенные в репозитории образы. Если эта переменная не передана, то удалять образы будет нельзя. О том, как удалять образы, получить из список и т.п., см. в разделе **Работаем с локальным Docker Hub**.
     
 2. Нужно на всех хост-системах, на которых запущен докер, прописать этот репозиторий как незащищенный, чтобы можно было делать pull/push своих образов
 
@@ -209,15 +211,72 @@
         service docker restart
 
     Также, можно заморочиться с сертификатами (см. [Insecure Registry](https://docs.docker.com/registry/insecure/))
+    
+4. Если вы хотите, чтобы в вашем приватном хабе работал поиск, нужно настроить Search Backend на нем. Подробнее см. на [Search-engine options](https://github.com/docker/docker-registry#search-engine-options)
+
+Ссылки:
+
+- [Docker Registry](https://docs.docker.com/registry/)
+- [Insecure Registry](https://docs.docker.com/registry/insecure/)
+- [Official Repository: registry](https://hub.docker.com/_/registry/)
+- [Search-engine options](https://github.com/docker/docker-registry#search-engine-options)
 
 
 ### Работаем с локальным Docker Hub
 
-1. Допустим, у вас есть локально построенный образ `foo:1.0`.
+Допустим, у вас есть локально построенный образ `foo:1.0`.
+
+1. Сначала тегируем этот образ так, чтобы он указывал на приватный репозиторий:
 
         sudo docker tag foo:1.0 example.com:5000/foo:1.0
+        
+2. Теперь мы можем запушить этот образ в приватный репозиторий:
+
         sudo docker push example.com:5000/foo:1.0
-         
-- [Docker Registry](https://docs.docker.com/registry/)
-- [Insecure Registry](https://docs.docker.com/registry/insecure/)
-- [Official Repository: registry](https://hub.docker.com/_/registry/)
+        
+4. Попробуем найти этот образ, напрямую обращаясь к API приватного репозитория:
+        
+        # выведет список образов
+        curl -X GET http://example.com:5000/v2/_catalog
+        > {"repositories":["redis","ubuntu"]}
+        
+        # выведет список тегов для образа ubuntu
+        curl -X GET http://example.com:5000/v2/ubuntu/tags/list
+        > {"name":"ubuntu","tags":["14.04"]}
+        
+3. Попробуем найти этот образ с помощью команды `docker search` (для этого вы прежде должны были настроить Search backend в реестре, см. [Search-engine options](https://github.com/docker/docker-registry#search-engine-options)):
+
+        docker search example.com:5000/library
+
+4. Теперь на каком-либо другом сервисе, можно выкачать данный образ из приватного репозитория:
+
+        sudo docker pull example.com:5000/foo:1.0
+
+5. Удалить образ из репозитория по умолчанию нельзя, эта функция все еще в разработке (верно для registry v2.3.0). Но есть workaround, см. его в разделе **Удаление образа из репозитория (workaround)**.
+
+        
+#### Удаление образа из репозитория (workaround)
+
+Сначала, удостоверьтесь, что в контейнере реестра лежит следующая переменная: `REGISTRY_STORAGE_DELETE_ENABLED=true`. Далее:
+
+1. Взять манифест образа из реестра `get v2/<repoName>/manifests/<tagName>`:
+
+        curl -i -X GET http://example.com:5000/v2/ubuntu/manifests/1.0
+    
+    `Docker-Content-Digest` находится в одноименном HTTP заголовке: `response.Header["Docker-Content-Digest"]`.
+    
+    `layerDigests` находится в ответе: `response.body["fsLayers"]["blobSum"]`
+
+2. Удалим слои FS (`layerDigests`) `delete v2/<repoName>/blobs/<layerDigests>`:
+ 
+        curl -X DELETE http://example.com:5000/v2/ubuntu/blobs/sha256:a3ed95caeb02ffe68cdd9fd84406680ae93d633cb16422d00e8a7c22955b46d4
+
+    И так для каждого слоя.
+     
+3. Удалим образ (`Docker-Content-Digest`) `delete v2/<repoName>/manifests/<Docker-Content-Digest>`:
+
+        curl -X DELETE http://example.com:5000/v2/ubuntu/manifests/sha256:212cc33ddd6d0dff93f2d1c38a26b605fb80e3c77a79c4813fb207aa4d1a7045
+
+4. Проверим что образ удален, попытавшись загрузить его (`pull`). Ответ от сервера будет таким: `invalid character '<' looking for beginning of value`
+
+Источник: [Delete images (repository + data) from registry](https://github.com/docker/docker-registry/issues/988#issuecomment-175373741)

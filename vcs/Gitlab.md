@@ -272,11 +272,32 @@
 Два основных пути:
 
 1. Запускать Runner на машине с докером, c `executor=shell`, прописывать пользователя раннера в группу `docker` (что даст ему полные права root).
-2. Использовать `executor=docker-in-docker`, когда в контейнере присутствует демон докера, связанный с хост-машиной.
+2. Использовать `executor=docker`, но когда в контейнере присутствует демон докера (`docker-in-docker`, `dind`), связанный с хост-машиной.
 
 Мы будем рассматривать второй путь.
 
-1. Запустим Runner внутри контейнера:
+1. Запустим Runner в docker-контейнере:
+
+        sudo docker run -d --name gitlab-runner \
+        	--restart always \
+        	-v /var/run/docker.sock:/var/run/docker.sock \
+        	-v /data/gitlab-runner/config:/etc/gitlab-runner \
+        	gitlab/gitlab-runner:latest
+        	
+    Обратите внимание, что контейнер, в котором исполняется раннер, запущен в непривилегированном режиме, без флага `--privileged`.
+
+2. Затем, нужно зарегистрировать (или перерегистрировать) раннер в вашей копии Gitlab:
+
+        sudo docker exec -it gitlab-runner 'gitlab-runner register  --docker-image "gitlab/dind:latest" --docker-privileged'
+        
+    Здесь при регистрации раннера указано, что он будет запускать образы докера в привилегированном режиме (опция `--docker-privileged`)
+
+3. 
+
+
+Ссылки:
+
+- []()
 
 
 ## Интересные ссылки

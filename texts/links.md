@@ -66,3 +66,4 @@
 - [Подарки айтишнику на 23 февраля](https://geektimes.ru/company/medgadgets/blog/271298/)
 - [Axure 7 для начинающих за 100 минут](https://habrahabr.ru/post/277395/), см. комменты: [прототипирование на Twitter Bootstrap](http://pingendo.com/)
 - [Материал по работе с Apache Lucene и созданию простейшего нечёткого поиска](https://habrahabr.ru/post/277509/)
+- [Web файловый менеджер Sprut.IO в OpenSource](https://habrahabr.ru/company/beget/blog/277449/), а также [Sprut.io](https://sprut.io/)
