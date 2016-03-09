@@ -241,11 +241,22 @@
 
         sudo docker exec gitlab update-permissions
         sudo docker restart gitlab
+        
+9. Удалим старую Omnibus-установку (необязательно):
 
+        # Stop gitlab and remove its supervision process
+        sudo gitlab-ctl uninstall
+        
+        # Debian/Ubuntu
+        sudo dpkg -r gitlab
+        
+        # Redhat/Centos
+        sudo rpm -e gitlab
+        
 Ссылки:
 
 - [Backup restore](https://gitlab.com/gitlab-org/gitlab-ce/blob/master/doc/raketasks/backup_restore.md)
-
+- [Uninstalling omnibus-gitlab](https://gitlab.com/gitlab-org/omnibus-gitlab/blob/6-9-stable/README.md#uninstalling-omnibus-gitlab)
 
 ## Настраиваем WebHooks
 
@@ -274,9 +285,9 @@
 1. Запускать Runner на машине с докером, c `executor=shell`, прописывать пользователя раннера в группу `docker` (что даст ему полные права root).
 2. Использовать `executor=docker`, но когда в контейнере присутствует демон докера (`docker-in-docker`, `dind`), связанный с хост-машиной.
 
-Мы будем рассматривать второй путь.
+Мы будем рассматривать второй путь. Здесь нам понадобиться минимум два раннера (т.к. мы будем использовать два разных сервера): первый, который будет собирать приложение в контейнер и пушить его в приватный репозиторий, (а перед этим, если нужно, запустит тесты и сборку), а второй - будет запускать собранный контейнер (`docker run`). При этом, эти раннеры могут быть разнесены на разные сервера (первый - в котором запушен раннер-сборщик - мощный, а второй - в котором запушен раннер-пускатель контейнеров - менее мощный, т.к. он исполняет просто продакшен-контейнер). В случае, если вы используете один сервер для всего, можно обойтись одним раннером.
 
-1. Запустим Runner в docker-контейнере:
+1. Запустим первый Runner (для сборки проекта) в docker-контейнере:
 
         sudo docker run -d --name gitlab-runner \
         	--restart always \
@@ -284,15 +295,49 @@
         	-v /data/gitlab-runner/config:/etc/gitlab-runner \
         	gitlab/gitlab-runner:latest
         	
-    Обратите внимание, что контейнер, в котором исполняется раннер, запущен в непривилегированном режиме, без флага `--privileged`.
+    Обратите внимание, что контейнер, в котором исполняется раннер, запущен в непривилегированном режиме, без флага `--privileged`. Это не нужно, т.к. в этот контейнер напрямую пробрасывается сокет из хост-системы.
 
 2. Затем, нужно зарегистрировать (или перерегистрировать) раннер в вашей копии Gitlab:
 
-        sudo docker exec -it gitlab-runner 'gitlab-runner register  --docker-image "gitlab/dind:latest" --docker-privileged'
+        sudo docker exec -it gitlab-runner 'gitlab-runner register --docker-image "gitlab/dind:latest" --docker-privileged'
         
-    Здесь при регистрации раннера указано, что он будет запускать образы докера в привилегированном режиме (опция `--docker-privileged`)
+    Здесь при регистрации раннера указано, что он будет запускать образы докера в привилегированном режиме (опция `--docker-privileged`). Этот раннер теперь может использовать `docker` для сборки образов, для их пуша в приватный репозиторий. Если не будет установлена опция `--docker-privileged`, то вы получите следующее сообщение, когда раннер доберется до первой команды `docker`: `Cannot connect to the Docker daemon. Is the docker daemon running on this host`. В качестве образа, используемого по умолчанию (`--docker-image "gitlab/dind:latest"`).
 
-3. 
+3. Настраиваем второй раннер, не в контейнере. Docker на этой машине уже должен быть установлен:
+
+        # Add Gitlab runner Debian/Ubuntu repository:
+        curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-ci-multi-runner/script.deb.sh | sudo bash
+        
+        # Install Gitlab runner:
+        sudo apt-get install gitlab-ci-multi-runner
+        
+        # Add gitlab-runner user to docker group:
+        sudo usermod -aG docker gitlab-runner
+        
+        # Verify that gitlab-runner has access to Docker:
+        sudo -u gitlab-runner -H docker info
+        
+        # Register the runner:
+        sudo gitlab-ci-multi-runner register
+        
+        
+    Ссылки: [Install using official GitLab repositories](https://gitlab.com/gitlab-org/gitlab-ci-multi-runner/blob/master/docs/install/linux-repository.md), [Use shell executor](http://doc.gitlab.com/ce/ci/docker/using_docker_build.html#use-shell-executor)
+        
+4. Зарегистрируем раннер:
+
+        sudo docker exec -it gitlab-runner bash
+        gitlab-runner register --docker-privileged
+        
+    Не забудьте указать тег, чтобы отфильтровать запуск этого раннера.
+
+3. Настроим соответствующим образом файл `.gitlab-ci.yml`:
+    
+    image: builder:1.0
+    
+    before_script:
+      - uname -a
+      - php -v
+
 
 
 Ссылки:

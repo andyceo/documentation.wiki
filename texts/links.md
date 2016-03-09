@@ -67,3 +67,5 @@
 - [Axure 7 для начинающих за 100 минут](https://habrahabr.ru/post/277395/), см. комменты: [прототипирование на Twitter Bootstrap](http://pingendo.com/)
 - [Материал по работе с Apache Lucene и созданию простейшего нечёткого поиска](https://habrahabr.ru/post/277509/)
 - [Web файловый менеджер Sprut.IO в OpenSource](https://habrahabr.ru/company/beget/blog/277449/), а также [Sprut.io](https://sprut.io/)
+- [Pomp — метафреймворк для парсинга сайтов](https://habrahabr.ru/post/278445/)
+- [Новостройки по Яндексу](https://realty.yandex.ru/newbuilding/map?rgid=741964&priceMax=6000000&utm_source=yandex_teaser&utm_medium=cpm&utm_medium=experiment&utm_campaign=newbuilding_mskmo&utm_content=blackhouse_kvartiri_v_kotorih&yclid=1118436553542601823&leftLongitude=37.33706567251662&topLatitude=55.81858686847343&rightLongitude=37.91384789907912&bottomLatitude=55.66150792489864)
