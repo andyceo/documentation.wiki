@@ -121,6 +121,7 @@
 Ссылки:
 
 - [Configuration of your builds with .gitlab-ci.yml](http://doc.gitlab.com/ce/ci/yaml/README.html)
+- [Переменные, доступные раннеру в .gitlab-ci.yml](http://doc.gitlab.com/ce/ci/variables/README.html)
 
 
 ## Создание, запуск, настройка (подключение к Gitlab) и обновление пускателей (раннеров, Runners) для CI
