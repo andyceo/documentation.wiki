@@ -194,7 +194,7 @@
 
 1. Запустим его простой командой:
 
-        sudo docker run -d -p 5000:5000 -e REGISTRY_STORAGE_DELETE_ENABLED=true --restart always --name registry registry:2.3.0
+        sudo docker run -d -p 5000:5000 -e REGISTRY_STORAGE_DELETE_ENABLED=true --restart always --name registry registry:2.3.1
         
     Опция `REGISTRY_STORAGE_DELETE_ENABLED=true` нужна для того, чтобы можно было удалять размещенные в репозитории образы. Если эта переменная не передана, то удалять образы будет нельзя. О том, как удалять образы, получить из список и т.п., см. в разделе **Работаем с локальным Docker Hub**.
     
@@ -220,6 +220,7 @@
 - [Insecure Registry](https://docs.docker.com/registry/insecure/)
 - [Official Repository: registry](https://hub.docker.com/_/registry/)
 - [Search-engine options](https://github.com/docker/docker-registry#search-engine-options)
+- [Deploying a registry server](https://docs.docker.com/registry/deploying/)
 
 
 ### Работаем с локальным Docker Hub
@@ -271,7 +272,7 @@
  
         curl -X DELETE http://example.com:5000/v2/ubuntu/blobs/sha256:a3ed95caeb02ffe68cdd9fd84406680ae93d633cb16422d00e8a7c22955b46d4
 
-    И так для каждого слоя.
+    И так для каждого слоя, начиная с самого верхнего (последнего).
      
 3. Удалим образ (`Docker-Content-Digest`) `delete v2/<repoName>/manifests/<Docker-Content-Digest>`:
 
@@ -280,3 +281,49 @@
 4. Проверим что образ удален, попытавшись загрузить его (`pull`). Ответ от сервера будет таким: `invalid character '<' looking for beginning of value`
 
 Источник: [Delete images (repository + data) from registry](https://github.com/docker/docker-registry/issues/988#issuecomment-175373741)
+
+Для работы с реестром с помощью этого API, можете попробовать этот скрипт: [docker-registry-manager.sh](https://github.com/andyceo/bash_scripts/blob/master/docker/docker-registry-manager.sh)
+
+
+#### Очистка всего реестра
+
+Для того, чтобы целиком очистить реестр, нужно сделать следующее:
+
+1. Зайти в контейнер реестра:
+
+        sudo docker exec -ti registry bash
+
+2. Зайти в контейнере в папку реестра:
+
+        cd /var/lib/registry/docker/registry/v2/
+        
+3. Удаляем папки `repositories` и `blobs`:
+
+        rm -rf repositories
+        rm -rf blobs
+
+4. Выходим из контейнера
+
+5. Перезапустим контейнер реестра, чтобы сбросился кеш образов:
+
+        sudo docker restart registry
+        
+Реестр будет обнулен целиком, не будет содержать в себе ни одного образа. После этого, можно будет в реестр закачать нужные образы снова (с нуля). См. скрипт [push2docker_registry.sh](https://github.com/andyceo/bash_scripts/blob/master/push2docker_registry.sh).
+
+
+## Выполняем команды Docker удаленно через сеть (Docker Remote API)
+
+1. Сначала, пробросим сокет по http:
+
+        socat unix-connect:/var/run/docker.sock TCP4-LISTEN:5555
+        
+2. Затем с другого компьютера, выполним запрос по http:
+
+        curl -X GET http://10.1.20.115:5555/containers/json
+        
+Ссылки:
+
+- [Docker Remote API](https://docs.docker.com/engine/reference/api/docker_remote_api/)
+- [Using socat or netcat to debug unix sockets like telnet for tcp](http://www.ralf-lang.de/2011/11/22/using-socat-to-debug-unix-sockets-like-telnet-for-tcp/)
+- [Playing with the sockets: socat and netcat](http://www.geeklab.info/2011/12/playing-with-the-sockets-socat-and-netcat/)
+- [netcat to run remote script](http://www.linuxquestions.org/questions/linux-software-2/netcat-to-run-remote-script-4175498097/)

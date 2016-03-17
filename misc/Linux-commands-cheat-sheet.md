@@ -131,7 +131,24 @@ w, users, last, vipw, who, finger
 ### Сравнение файлов
 
 * **cmp файл1 файл2** - эта команда остановится, когда найдет первое различие, и выведет его. Если ничего не найдет, просто остановится, дойдя до конца файлов.
-* **diff файл1 файл2** - эта команда выведет все различия в файлах. Можно сравнивать папки.
+* **diff файл1 файл2** - эта команда выведет все различия в файлах. Можно сравнивать папки. `diff -u file1 file2 | tig` покажет различия в формате `git diff`. Также, см. `colordiff`:
+
+        sudo apt-get install colordiff
+        cp /etc/colordiffrc ~/.colordiffrc
+        nano ~/.colordiffrc
+        
+        # be more git-like:
+        plain=off
+        newtext=darkgreen
+        oldtext=darkred
+        diffstuff=darkcyan
+        
+        # compare two files
+        colordiff -u file1 file2
+        
+        # recursively compare paths
+        colordiff -ruN path1 path2
+        
 * **md5sum файл1** - напечатает сумму md5 указанного файла
 * **md5sum файл2** - напечатает сумму md5 указанного файла, и можно суммы сравнить, вместо сравнения самих файлов.
 
@@ -153,25 +170,44 @@ w, users, last, vipw, who, finger
 * [типы файлов](http://help.ubuntu.ru/manual/%D1%82%D0%B8%D0%BF%D1%8B_%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2)
 
 
+## Запуск скрипта в режиме демона
+
+Нужно отключить `stdin`, `stdout`, и `stderr`, и заставить игнорировать сигнал `SIGHUP`:
+
+    nohup ./myscript 0<&- &>/dev/null &
+    
+Или, логируя весь вывод:
+
+    nohup ./myscript 0<&- &> my.admin.log.file &
+    
+Ссылки:
+
+- [Best way to make a shell script daemon?](http://stackoverflow.com/questions/3430330/best-way-to-make-a-shell-script-daemon)
+- [Run bash script as daemon](http://stackoverflow.com/questions/19233529/run-bash-script-as-daemon)
+
 ## Работа с пакетами
 
-==== Как обновить пакет Ubuntu-Debian? (т.е. программу) ===
-<code bash>sudo aptitude upgrage <имя пакета></code>
+- Как обновить пакет Ubuntu-Debian? (т.е. программу): 
 
-==== Как зафиксировать пакет Ubuntu-Debian от обновления? ===
-<code bash>sudo aptitude hold <имя пакета></code>
+        sudo aptitude upgrage <имя пакета>
 
-Заметим, что ''aptitude'' использует отличный от ''apt-get'' и ''dselect'' метод регистрации зафиксированных пакетов. Определить, какие пакеты зафиксированы через ''aptitude'', можно с помощью 
+- Как зафиксировать пакет Ubuntu-Debian от обновления?
 
-<code bash>aptitude search "~ahold"</code>
+        sudo aptitude hold <имя пакета>
 
-Если вы хотите проверить, какие пакеты зафиксированы через apt-get, используйте
+Заметим, что `aptitude` использует отличный от `apt-get` и `dselect` метод регистрации зафиксированных пакетов. Определить, какие пакеты зафиксированы через `aptitude`, можно с помощью:  
 
-<code bash>dpkg --get-selections | grep hold</code>
+    aptitude search "~ahold"
+
+Если вы хотите проверить, какие пакеты зафиксированы через `apt-get`, используйте
+
+    dpkg --get-selections | grep hold
 
 Источник: http://www.debian.org/releases/stable/mips/release-notes/ch-upgrading.ru.html#package-status
-===== Копирование с одного сервера на другой ====
-Ключевые слова: fuse, sshfs, есть монтирование в mc
+
+## Копирование с одного сервера на другой
+
+Ключевые слова: `fuse`, `sshfs`, есть монтирование в mc, `scp`
 
 
 ===== Перенос системы с другого сервера ====

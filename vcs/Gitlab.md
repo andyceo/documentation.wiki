@@ -253,6 +253,15 @@
         # Redhat/Centos
         sudo rpm -e gitlab
         
+Также, можно попробовать другой способ: если Gitlab был установлен через deb-пакет (см. [Install a GitLab CE Omnibus package on](https://about.gitlab.com/downloads/#ubuntu1404)), то можно просто удалить этот пакет:
+
+    sudo aptitude purge gitlab-ce
+
+И не забыть потом удалить данные из рабочих папок Gitlab:
+
+    sudo rm -rf /var/opt/gitlab/
+    sudo rm -rf /opt/gitlab
+
 Ссылки:
 
 - [Backup restore](https://gitlab.com/gitlab-org/gitlab-ce/blob/master/doc/raketasks/backup_restore.md)
@@ -299,7 +308,8 @@
 
 2. Затем, нужно зарегистрировать (или перерегистрировать) раннер в вашей копии Gitlab:
 
-        sudo docker exec -it gitlab-runner 'gitlab-runner register --docker-image "gitlab/dind:latest" --docker-privileged'
+        sudo docker exec -it gitlab-runner bash
+        gitlab-runner register --docker-image "gitlab/dind:latest" --docker-privileged
         
     Здесь при регистрации раннера указано, что он будет запускать образы докера в привилегированном режиме (опция `--docker-privileged`). Этот раннер теперь может использовать `docker` для сборки образов, для их пуша в приватный репозиторий. Если не будет установлена опция `--docker-privileged`, то вы получите следующее сообщение, когда раннер доберется до первой команды `docker`: `Cannot connect to the Docker daemon. Is the docker daemon running on this host`. В качестве образа, используемого по умолчанию (`--docker-image "gitlab/dind:latest"`).
 
@@ -330,20 +340,11 @@
         
     Не забудьте указать тег, чтобы отфильтровать запуск этого раннера.
 
-3. Настроим соответствующим образом файл `.gitlab-ci.yml`:
-    
-    image: builder:1.0
-    
-    before_script:
-      - uname -a
-      - php -v
+3. Настроим соответствующим образом файл `.gitlab-ci.yml`
 
+@TODO: дописать инструкцию.
 
-
-Ссылки:
-
-- []()
-
+@TODO: дописать инструкцию с использованием скрипта разворачивания контейнера с докер-приложением.
 
 ## Интересные ссылки
 
