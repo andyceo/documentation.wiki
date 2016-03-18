@@ -327,3 +327,15 @@
 - [Using socat or netcat to debug unix sockets like telnet for tcp](http://www.ralf-lang.de/2011/11/22/using-socat-to-debug-unix-sockets-like-telnet-for-tcp/)
 - [Playing with the sockets: socat and netcat](http://www.geeklab.info/2011/12/playing-with-the-sockets-socat-and-netcat/)
 - [netcat to run remote script](http://www.linuxquestions.org/questions/linux-software-2/netcat-to-run-remote-script-4175498097/)
+
+
+## Веб-интерфейс для Docker
+
+Быстрый старт:
+
+    docker run -d -p 9000:9000 --privileged -v /var/run/docker.sock:/var/run/docker.sock --name dockerui dockerui/dockerui
+    
+Также, можно настроить прокси веб-сервер, чтобы проксировать запросы с какого-либо поддомена данного сервера на этот контейнер.
+
+- [dockerui/dockerui](https://hub.docker.com/r/dockerui/dockerui/)
+- [crosbymichael/dockerui](https://github.com/crosbymichael/dockerui)
