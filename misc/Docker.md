@@ -339,3 +339,9 @@
 
 - [dockerui/dockerui](https://hub.docker.com/r/dockerui/dockerui/)
 - [crosbymichael/dockerui](https://github.com/crosbymichael/dockerui)
+
+
+## Используем файловую систему BTRFS вместе с Docker
+
+- [HOWTO Docker with BTRFS on ubuntu](https://gist.github.com/hayderimran7/6b587827e699ac365e58)
+- [Docker and Btrfs in practice](https://docs.docker.com/engine/userguide/storagedriver/btrfs-driver/)
