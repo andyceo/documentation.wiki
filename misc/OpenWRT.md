@@ -330,9 +330,21 @@ Package: ppp-mod-pppoe
     или, можно воспользоваться пакетом [`sshtunnel`](https://wiki.openwrt.org/doc/uci/sshtunnel). Однако, этот пакет требует установки полноценного ssh-сервера, и не может довольствоваться предустановленным `dropbear`. Иными словами, он может не влезть на роутер.
 
 
-## Диагностируем проблемы с сетью
+## Диагностируем проблемы с сетью (проводной, Ethernet)
+
+В результате скачивания файликов с разных направлений (с/от сервера), выяснилось, что проблема существует только в одном направлении, а именно при скачивании чего-либо с роутера на сервер, в локальной сети.
 
 - [Finding the Physical port of an Ethernet device - OPENWRT](http://stackoverflow.com/questions/19670980/finding-the-physical-port-of-an-ethernet-device-openwrt)
 - [Switch Documentation](http://wiki.openwrt.org/doc/uci/network/switch)
 - [Software I Install Right After Flashing A Bleading Edge OpenWrt trunk Version](http://blog.philippklaus.de/2013/06/software-i-install-right-after-flashing-a-bleading-edge-openwrt-trunk-version/) - из этой инструкции, в основном требуется ethtool для диагностирования проблем с физическим портом: `ethtool -S eth0`.
 - [Команды операционной системы OpenWRT](http://srr.cherkessk.ru/owrt/help-owrt.html) Здесь может потребоваться установка дополнительного софта.
+- [Slow network transferring in one direction](http://serverfault.com/questions/20951/slow-network-transferring-in-one-direction)
+- [Extremely slow network transfers in one direction](http://askubuntu.com/questions/328678/extremely-slow-network-transfers-in-one-direction)
+- [VERY slow file copy over network with 14.04](http://ubuntuforums.org/showthread.php?t=2222484)
+- [Why is this network connection so slow?](http://unix.stackexchange.com/questions/612/why-is-this-network-connection-so-slow)
+
+### Ошибки rx_crc_errors
+
+- [Server 13.10 - Gigabit Ethernet low bandwidth in one direction and RX CRC Errors](http://ubuntuforums.org/showthread.php?t=2274465)
+- [What does a high number of rx_crc_errors indicate?](http://serverfault.com/questions/225302/what-does-a-high-number-of-rx-crc-errors-indicate)
+- [Счетчики ошибок при получении кадров (RX)](http://xcme.blogspot.ru/2014/12/blog-post_27.html)
