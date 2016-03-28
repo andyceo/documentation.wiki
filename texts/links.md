@@ -1,6 +1,3 @@
-Интересные ссылки
-
-
 ## Knowledge graph от Google (Freebase, Wikimedia, MQL, etc)
 
 - [Google Knowledge Graph Search API заменит Freebase](http://geektimes.ru/post/268382/)
@@ -13,6 +10,41 @@
 - [Лёгкая настройка Asterisk + Fail2Ban](http://habrahabr.ru/post/274731/)
 - [Asterisk: ngrep, sipgrep, sngrep, protocol diagram](http://habrahabr.ru/post/274919/)
 - [Телефония для домена](https://habrahabr.ru/post/276977)
+
+
+## OpenData
+
+- [Французский портал Open Data (350 тыс. баз данных)](https://geektimes.ru/post/134056/)
+- [Федеральная налоговая служба берёт на себя функции ЗАГСов. Создаётся единый реестр населения России](https://geektimes.ru/post/270960)
+
+
+## Обучение
+
+- [Лекции от Mail.ru](https://habrahabr.ru/company/mailru/blog/280079/)
+- [Школа автоматизации процессов разработки](https://academy.yandex.ru/events/autoschool/spb-2014/) - скачать и конспектировать. И еще: [Continuous Delivery в Яндексе. Как разогнать свой цикл разработки, используя только Open Source решения](https://habrahabr.ru/company/yandex/blog/237017/), [Курс от Яндекса о том, что должен знать каждый разработчик, который хочет делать большие системы. Модное слово DevOps и другое](http://habrahabr.ru/company/yandex/blog/245869/)
+
+
+## Drupal
+
+- [Выполнение обновления из сайта на Drupal 6 ,7 до Drupal 8](https://orion76.gitbooks.io/drupal-8-russian-docs/content/index.html) и вообще посмотреть книжки на gitbooks.io, присмотреться к сервису. Посмотреть список книг на русском в gitbooks
+- [Building a Drupal site with Git](https://www.drupal.org/node/803746)
+
+
+## Парсинг, proxy
+
+- [Pomp — метафреймворк для парсинга сайтов](https://habrahabr.ru/post/278445/)
+- [SOCKS через SSH — не только для ICQ](https://habrahabr.ru/post/49801/)
+
+
+## Прототипирование
+
+- [Axure 7 для начинающих за 100 минут](https://habrahabr.ru/post/277395/), см. комменты: [прототипирование на Twitter Bootstrap](http://pingendo.com/)
+- [прототипирование ionic](http://ionic.io/products/creator)
+
+
+## Финансы
+
+- [Визуализация всех денег и рынков мира](https://geektimes.ru/company/payonline/blog/269962/)
 
 
 ## Разное
@@ -29,18 +61,13 @@
 - [Исследование русских доменов](http://habrahabr.ru/post/274681/)  Дамп: https://partner.r01.ru/zones/ru_domains.gz
 - [Обработка HTTP-ошибок](http://i.stack.imgur.com/whhD1.png)
 - [Docker, SkyDNS и SkyDock — быстро и удобно](http://habrahabr.ru/post/246933/) (Здесь в комментах описан удобный случай настройки через dnsmask для одного хоста)
-- [350+ полезных ресурсов, книг и инструментов для работы с Docker](http://habrahabr.ru/company/1cloud/blog/275015/) 
+- [350+ полезных ресурсов, книг и инструментов для работы с Docker](http://habrahabr.ru/company/1cloud/blog/275015/)
 - [Быстрое создание phar файлов используя Box](http://habrahabr.ru/post/274745/)
 - [микрожелезки, типа малинки](https://geektimes.ru/post/269444/)
 - [Обход блокировок РКН дома](https://habrahabr.ru/post/276647/)
-
-- [Выполнение обновления из сайта на Drupal 6 ,7 до Drupal 8](https://orion76.gitbooks.io/drupal-8-russian-docs/content/index.html) и вообще посмотреть книжки на gitbooks.io, присмотреться к сервису. Посмотреть список книг на русском в gitbooks
-- [Яндекс.XML, аналитика выдачи и через API](http://habrahabr.ru/post/275197/)
 - [Картинка со слоями стека для full-stack разработчика](https://hsto.org/files/0fd/6b6/4d4/0fd6b64d4c3c46eaa3a2cb725a92939f.png)
 - [PHAP – Write in PHP, run natively on billions of devices](http://phap.landingpage.io/)
 - [фреймворк для построения мобильных приложений](http://ionicframework.com/)
-- [прототипирование ionic](http://ionic.io/products/creator)
-- [Визуализация всех денег и рынков мира](https://geektimes.ru/company/payonline/blog/269962/)
 - [How-to: Объектно-ориентированная система бэктестинга на Python](https://habrahabr.ru/company/itinvest/blog/276151/)
 - [ssh: Вытаскиваем для себя чужой порт из-за NAT](https://habrahabr.ru/post/249515/)
 - [Оффлайн база rutracker с описаниями раздач и возможость поиска по категориям](https://geektimes.ru/post/269828/)
@@ -50,23 +77,22 @@
 - [Машинное обучение, предсказание будущего и анализ причин успеха в электронной коммерции](https://habrahabr.ru/company/bitrix/blog/268971/)
 - [Полезные виджеты и способы вывести количество операций в Python](https://habrahabr.ru/post/276725/)
 - [Обход РКН, DPI](https://habrahabr.ru/post/276915)
-- [SOCKS через SSH — не только для ICQ](https://habrahabr.ru/post/49801/)
 - [Исполнит ли React Native мечту программиста: единый код для web, android и ios?](https://habrahabr.ru/company/Voximplant/blog/277169) - посмотреть еще Appcelerator
-- [Школа автоматизации процессов разработки](https://academy.yandex.ru/events/autoschool/spb-2014/) - скачать и конспектировать. И еще: [Continuous Delivery в Яндексе. Как разогнать свой цикл разработки, используя только Open Source решения](https://habrahabr.ru/company/yandex/blog/237017/), [Курс от Яндекса о том, что должен знать каждый разработчик, который хочет делать большие системы. Модное слово DevOps и другое](http://habrahabr.ru/company/yandex/blog/245869/)
 - [IP-камера из телефона](https://play.google.com/store/apps/details?id=com.pas.webcam)
 - [Введение в D3](https://habrahabr.ru/company/datalaboratory/blog/217905/) также просто погуглить на тему js-графы 
 - [Утилита подбора паролей и правила для нее](https://www.opennet.ru/opennews/art.shtml?num=43865)
 - [Окружение для мобильников - работа на телефоне как на компе](http://maruos.com)
 - [Portgen — обходим фильтрацию портов](https://geektimes.ru/post/271016)
-- [Французский портал Open Data (350 тыс. баз данных)](https://geektimes.ru/post/134056/)
-- [Федеральная налоговая служба берёт на себя функции ЗАГСов. Создаётся единый реестр населения России](https://geektimes.ru/post/270960)
 - [How to check Internet Speed via Terminal?](http://askubuntu.com/questions/104755/how-to-check-internet-speed-via-terminal)
 - [speedometer - measure and display the rate of data across a network connection](http://manpages.ubuntu.com/manpages/trusty/man1/speedometer.1.html)
 - [Поисковик чтобы найти internet-connected devices](https://www.shodan.io/)
 - [Подарки айтишнику на 23 февраля](https://geektimes.ru/company/medgadgets/blog/271298/)
-- [Axure 7 для начинающих за 100 минут](https://habrahabr.ru/post/277395/), см. комменты: [прототипирование на Twitter Bootstrap](http://pingendo.com/)
 - [Материал по работе с Apache Lucene и созданию простейшего нечёткого поиска](https://habrahabr.ru/post/277509/)
 - [Web файловый менеджер Sprut.IO в OpenSource](https://habrahabr.ru/company/beget/blog/277449/), а также [Sprut.io](https://sprut.io/)
-- [Pomp — метафреймворк для парсинга сайтов](https://habrahabr.ru/post/278445/)
-- [Новостройки по Яндексу](https://realty.yandex.ru/newbuilding/map?rgid=741964&priceMax=6000000&utm_source=yandex_teaser&utm_medium=cpm&utm_medium=experiment&utm_campaign=newbuilding_mskmo&utm_content=blackhouse_kvartiri_v_kotorih&yclid=1118436553542601823&leftLongitude=37.33706567251662&topLatitude=55.81858686847343&rightLongitude=37.91384789907912&bottomLatitude=55.66150792489864)
 - [Badoo перешли на PHP7 и сэкономили $1M](https://habrahabr.ru/company/badoo/blog/279047/)
+- [Яндекс.XML, аналитика выдачи и через API](http://habrahabr.ru/post/275197/)
+
+
+## Недвижимость
+
+- [Новостройки по Яндексу](https://realty.yandex.ru/newbuilding/map?rgid=741964&priceMax=6000000&utm_source=yandex_teaser&utm_medium=cpm&utm_medium=experiment&utm_campaign=newbuilding_mskmo&utm_content=blackhouse_kvartiri_v_kotorih&yclid=1118436553542601823&leftLongitude=37.33706567251662&topLatitude=55.81858686847343&rightLongitude=37.91384789907912&bottomLatitude=55.66150792489864)
