@@ -12,3 +12,12 @@ at the beginning.
 
 
 Раньше файл wpa_supplicant.conf назывался wpa.conf
+
+## Asus ZenFone Laser 
+
+ASUS_Z00ED
+
+ZE500KL
+
+- [Asus ZenFone 2 Laser ZE550KL - Прошивка CyanogenMod](http://4pda.ru/forum/index.php?showtopic=733580)
+- [Information: Asus Zenfone 2 Laser (720p) ("Z00L")](https://wiki.cyanogenmod.org/w/Z00L_Info) - информация о Asus Zenfone на сайте Cyanogenmod.org
