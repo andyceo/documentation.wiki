@@ -1,0 +1,3 @@
+- [Официальный сайт проекта](https://prometheus.io/)
+- [Мониторинг сервисов с Prometheus](https://habrahabr.ru/company/selectel/blog/275803/)
+- [Prometheus: Comparison to alternatives](http://prometheus.io/docs/introduction/comparison/)
