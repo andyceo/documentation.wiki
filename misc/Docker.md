@@ -335,7 +335,24 @@
 
     docker run -d -p 9000:9000 --privileged -v /var/run/docker.sock:/var/run/docker.sock --name dockerui dockerui/dockerui:0.10.0-beta
     
-Также, можно настроить прокси веб-сервер, чтобы проксировать запросы с какого-либо поддомена данного сервера на этот контейнер.
+Также, можно настроить прокси веб-сервер, чтобы проксировать запросы с какого-либо поддомена данного сервера на этот контейнер. Т.к. в этом UI нет авторизации вообще, то в целях безопасности нужно настроить nginx на этот хост с HTTP Basic Auth, а также в файерволе запретить входящие соединения на порт 9000 со всех ip-адресов, кроме 127.0.0.1. Вот пример конфигурации для роли andyceo.nginx:
+
+    'dockerui':
+      enabled: yes
+      listen:
+        - '*:443'
+      root: /var/www
+      name: dockerui.example.com
+      auth:
+        root: 123qwe
+      nginx:
+        locations:
+          main:
+            pattern: '/'
+            includes:
+              - main
+            location: |
+              proxy_pass http://127.0.0.1:9000;
 
 - [dockerui/dockerui](https://hub.docker.com/r/dockerui/dockerui/)
 - [crosbymichael/dockerui](https://github.com/crosbymichael/dockerui)
