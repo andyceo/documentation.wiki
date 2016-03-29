@@ -91,6 +91,7 @@
 - [Web файловый менеджер Sprut.IO в OpenSource](https://habrahabr.ru/company/beget/blog/277449/), а также [Sprut.io](https://sprut.io/)
 - [Badoo перешли на PHP7 и сэкономили $1M](https://habrahabr.ru/company/badoo/blog/279047/)
 - [Яндекс.XML, аналитика выдачи и через API](http://habrahabr.ru/post/275197/)
+- [Video: Why Google Stores Billions of Lines of Code in a Single Repository](https://www.youtube.com/watch?v=W71BTkUbdqE)
 
 
 ## Недвижимость
