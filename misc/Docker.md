@@ -123,6 +123,14 @@
 1. Посмотреть логи демона Docker в Ubuntu:
 
         sudo tail -f /var/log/upstart/docker.log
+        
+1. Скопировать файл из контейнера на хост-систему:
+
+        sudo docker cp <containerId>:/file/path/within/container /host/path/target
+        
+1. Скопировать файл из хост-системы в контейнер:
+
+        sudo docker cp /host/path/target <containerId>:/file/path/within/container
 
 Ссылки:
 
