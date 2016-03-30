@@ -1,0 +1,50 @@
+## Установка Grafana через Docker-контейнер
+
+    sudo docker run \
+      -d \
+      -p 3000:3000 \
+      --name=grafana \
+      --restart always \
+      -e "GF_SERVER_ROOT_URL=http://grafana.example.com" \
+      -e "GF_SECURITY_ADMIN_PASSWORD=123qwe" \
+      -v /data/grafana/data:/var/lib/grafana \
+      -v /data/grafana/log:/var/log/grafana \
+      -v /data/grafana/conf:/etc/grafana \
+      grafana/grafana:2.6.0
+      
+Полное удаление, со всеми данными:
+
+    sudo docker rm -f grafana && sudo rm -rf /data/grafana
+      
+## Перенос данных из одной установки Grafana в другую
+
+Чтобы перенести одну графану в другую, достаточно просто скопировать папку `/var/lib/grafana` в соответствующую папку другой графаны.
+
+1. Сначала зайдем внутрь контейнера:
+
+        sudo docker exec -ti grafana bash
+     
+2. Остановим демон графаны:
+
+        service grafana-server stop
+    
+3. Сделаем бекап папки `/var/lib/grafana`:
+
+        tar czf grafana.tgz /var/lib/grafana
+        
+4. Запустим демон графаны снова:
+
+        service grafana-server start
+        
+5. Выйдем из контейнера
+        
+6. Скопируем архив из контейнера в хост-систему для последующей работы с ним:
+
+        sudo docker cp <containerId>:/file/path/within/container /host/path/target
+
+Ссылки:
+
+- [Grafana](http://grafana.org/)
+- [Grafana Docker image Github repository](https://github.com/grafana/grafana-docker)
+- [The official Grafana docker image](https://hub.docker.com/r/grafana/grafana/)
+- [Grafana Configuration](http://docs.grafana.org/installation/configuration/)
