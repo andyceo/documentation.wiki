@@ -16,6 +16,7 @@
 
 - [Французский портал Open Data (350 тыс. баз данных)](https://geektimes.ru/post/134056/)
 - [Федеральная налоговая служба берёт на себя функции ЗАГСов. Создаётся единый реестр населения России](https://geektimes.ru/post/270960)
+- [Блокировка образовательных учреждений](https://github.com/imShara/block.kf.mgts.ru)
 
 
 ## Обучение
@@ -92,6 +93,7 @@
 - [Badoo перешли на PHP7 и сэкономили $1M](https://habrahabr.ru/company/badoo/blog/279047/)
 - [Яндекс.XML, аналитика выдачи и через API](http://habrahabr.ru/post/275197/)
 - [Video: Why Google Stores Billions of Lines of Code in a Single Repository](https://www.youtube.com/watch?v=W71BTkUbdqE)
+- [Миллион файлов и один ноутбук ( GNU Parallel, xargs с параметрами --max-procs и --max-args)](https://habrahabr.ru/company/ua-hosting/blog/280384/)
 
 
 ## Недвижимость
