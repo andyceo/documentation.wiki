@@ -44,6 +44,8 @@
     * [phpMyAdmin](wiki/phpMyAdmin)
     * [Sphinx](wiki/Sphinx)
     * [Redis](Redis)
+    * [InfluxDB](InfluxDB)
+    * [OrientDB](OrientDB)
 * Системы контроля версий (VCS)
     * [Git](Git)
     * [Gitosis](Gitosis)
@@ -73,6 +75,8 @@
     * webmin
     * [ZABBIX](ZABBIX)
     * [cacti](cacti)
+    * [Grafana](Grafana)
+    * [Prometheus](Prometheus)
 * IDEs и редакторы
     * [PhpStorm](PhpStorm)
     * [Eclipse](Eclipse)
