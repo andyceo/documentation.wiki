@@ -75,14 +75,18 @@
 
     подробнее про управление данными в контейнере: https://docs.docker.com/engine/userguide/dockervolumes/
 
-1. Остановить и удалить контейнер:
+1. Остановить контейнер:
 
-        sudo docker rm -f dokuwiki
+        sudo docker stop dokuwiki
 
 1. Удалить остановленный контейнер:
 
         sudo docker rm dokuwiki
 
+1. Остановить и удалить контейнер:
+
+        sudo docker rm -f dokuwiki
+        
 1. Посмотреть все остановленные контейнеры
 
         sudo docker ps -f status=exited
@@ -109,7 +113,7 @@
         
 1. Остановить/удалить все контейнеры:
 
-        sudo docker stop $(sudo docker ps -q) 
+        sudo docker stop $(sudo docker ps -q)
         sudo docker rm $(sudo docker ps -q)
         
     Ключ `–q` или `–quiet` заставляет команду `ps` возвращать только идентификаторы контейнеров
@@ -131,6 +135,11 @@
 1. Скопировать файл из хост-системы в контейнер:
 
         sudo docker cp /host/path/target <containerId>:/file/path/within/container
+        
+1. Создать из сушествующего контейнера другой контейнер, в котором запустить нужную команду (полезно, когда ваш контейнер постоянно останавливается, и не возможности выполнить `docker attach`):
+
+        sudo docker commit CONTAINER_ID temporary_image
+        sudo docker run -it temporary_image /bin/bash
 
 Ссылки:
 
