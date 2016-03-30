@@ -75,14 +75,18 @@
 
     подробнее про управление данными в контейнере: https://docs.docker.com/engine/userguide/dockervolumes/
 
-1. Остановить и удалить контейнер:
+1. Остановить контейнер:
 
-        sudo docker rm -f dokuwiki
+        sudo docker stop dokuwiki
 
 1. Удалить остановленный контейнер:
 
         sudo docker rm dokuwiki
 
+1. Остановить и удалить контейнер:
+
+        sudo docker rm -f dokuwiki
+        
 1. Посмотреть все остановленные контейнеры
 
         sudo docker ps -f status=exited
@@ -109,7 +113,7 @@
         
 1. Остановить/удалить все контейнеры:
 
-        sudo docker stop $(sudo docker ps -q) 
+        sudo docker stop $(sudo docker ps -q)
         sudo docker rm $(sudo docker ps -q)
         
     Ключ `–q` или `–quiet` заставляет команду `ps` возвращать только идентификаторы контейнеров
@@ -123,6 +127,19 @@
 1. Посмотреть логи демона Docker в Ubuntu:
 
         sudo tail -f /var/log/upstart/docker.log
+        
+1. Скопировать файл из контейнера на хост-систему:
+
+        sudo docker cp <containerId>:/file/path/within/container /host/path/target
+        
+1. Скопировать файл из хост-системы в контейнер:
+
+        sudo docker cp /host/path/target <containerId>:/file/path/within/container
+        
+1. Создать из сушествующего контейнера другой контейнер, в котором запустить нужную команду (полезно, когда ваш контейнер постоянно останавливается, и не возможности выполнить `docker attach`):
+
+        sudo docker commit CONTAINER_ID temporary_image
+        sudo docker run -it temporary_image /bin/bash
 
 Ссылки:
 
@@ -333,9 +350,26 @@
 
 Быстрый старт:
 
-    docker run -d -p 9000:9000 --privileged -v /var/run/docker.sock:/var/run/docker.sock --name dockerui dockerui/dockerui
+    docker run -d -p 9000:9000 --privileged -v /var/run/docker.sock:/var/run/docker.sock --name dockerui dockerui/dockerui:0.10.0-beta
     
-Также, можно настроить прокси веб-сервер, чтобы проксировать запросы с какого-либо поддомена данного сервера на этот контейнер.
+Также, можно настроить прокси веб-сервер, чтобы проксировать запросы с какого-либо поддомена данного сервера на этот контейнер. Т.к. в этом UI нет авторизации вообще, то в целях безопасности нужно настроить nginx на этот хост с HTTP Basic Auth, а также в файерволе запретить входящие соединения на порт 9000 со всех ip-адресов, кроме 127.0.0.1. Вот пример конфигурации для роли andyceo.nginx:
+
+    'dockerui':
+      enabled: yes
+      listen:
+        - '*:443'
+      root: /var/www
+      name: dockerui.example.com
+      auth:
+        root: 123qwe
+      nginx:
+        locations:
+          main:
+            pattern: '/'
+            includes:
+              - main
+            location: |
+              proxy_pass http://127.0.0.1:9000;
 
 - [dockerui/dockerui](https://hub.docker.com/r/dockerui/dockerui/)
 - [crosbymichael/dockerui](https://github.com/crosbymichael/dockerui)

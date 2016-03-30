@@ -21,3 +21,19 @@ ZE500KL
 
 - [Asus ZenFone 2 Laser ZE550KL - Прошивка CyanogenMod](http://4pda.ru/forum/index.php?showtopic=733580)
 - [Information: Asus Zenfone 2 Laser (720p) ("Z00L")](https://wiki.cyanogenmod.org/w/Z00L_Info) - информация о Asus Zenfone на сайте Cyanogenmod.org
+- [Asus support for ZE500KL](http://www.asus.com/us/supportonly/ASUS%20ZenFone%202%20Laser%20(ZE500KL)/HelpDesk_Download/)
+- [Root for ZE500KL and ZE500KG: XDA Forum](http://forum.xda-developers.com/zenfone-2-laser/general/wip-finding-to-root-ze500kl-t3223797)
+
+
+## Прошивка
+
+1. Заходим на [страницу сборок](http://download.cyanogenmod.org/?type=nightly&device=Z00L) и выкачиваем версию от 22.03.2016. Должно быть скачано два файла:
+    - Recovery: `cm-13.0-20160322-NIGHTLY-Z00L-recovery.img`
+    - Сама прошивка: `cm-13.0-20160322-NIGHTLY-Z00L.zip`
+    
+2. Качаем [кастомное рекавери TWRP для Z00L](https://dl.twrp.me/Z00L/). Должен быть скачан файл:
+    - `twrp-3.0.0-1-Z00L.img`
+
+3. Качаем [официальный разблокировщик]()
+
+4. 
