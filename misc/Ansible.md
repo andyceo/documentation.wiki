@@ -61,18 +61,22 @@ hash_behaviour = merge
         # vault_ansible_password: 123qwe
         #
 
-- Добавим файл `.vault_pass.txt` в файл `ansible.cfg`, чтобы не нужно было каждый раз при запуске плейбука вводить мастер-пароль для Vault:
-
-        echo 'vault_password_file = .vault_pass.txt' >> ansible.cfg
-
 - Шифруем файл с секретными паролями:
 
-        ansible-vault encrypt host_vars/deploy/vault
+        ansible-vault encrypt host_vars/hostname/vault
         
 - Коммитим все изменения в ваш ansible-репозиторий:
 
         git add .
         git commit -m "Encrypt sensitive hostname vars with Vault"
+
+- Просмотр файла:
+
+        ansible-vault view foo.yml
+
+- Редактирование файла:
+
+        ansible-vault edit foo.yml
 
 Ссылки:
 
