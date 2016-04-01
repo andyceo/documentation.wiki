@@ -87,7 +87,29 @@
 
 ### Получение бесплатного сертификата с помощью letsencrypt.org
 
-@todo: дописать, интересная ссылка: https://community.letsencrypt.org/c/docs/
+1. Извлекаем репозиторий:
+
+    sudo git clone https://github.com/letsencrypt/letsencrypt /opt/letsencrypt
+
+2. Устанавливаем все необходимые пакеты:
+
+    letsencrypt-auto —os-packages-only
+
+3. Запустим клиент как веб-сервер на порту 29001:
+
+    ./letsencrypt-auto \
+        certonly \
+        —no-self-upgrade \
+        —email andyceo@yandex.ru \
+        —agree-tos \
+        —text \
+        —non-interactive \
+        —dry-run \
+        -d phpmyadmin.dellishadow.hosts.ruware.com
+
+Ссылки:
+
+- [Let`s Encrypt Documentation](https://community.letsencrypt.org/c/docs/)
 
 
 ## Полезные ссылки
