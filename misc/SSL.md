@@ -89,27 +89,63 @@
 
 1. Извлекаем репозиторий:
 
-    sudo git clone https://github.com/letsencrypt/letsencrypt /opt/letsencrypt
+        sudo git clone https://github.com/letsencrypt/letsencrypt /opt/letsencrypt
 
 2. Устанавливаем все необходимые пакеты:
 
-    letsencrypt-auto —os-packages-only
+        letsencrypt-auto —os-packages-only
+    
+3. Добавить в конфиг виртуальных хостов, для которых получаем сертификат, проксирование от виртуального хоста к letsencrypt:
+   
+       location ~ ^/(.well-known/acme-challenge/.*)$ {
+           proxy_pass http://127.0.0.1:29001/$1;
+           proxy_set_header X-Real-IP $remote_addr;
+           proxy_set_header Host $http_host;
+           proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+       }
 
-3. Запустим клиент как веб-сервер на порту 29001:
+4. Запустим клиент как `standalone` веб-сервер:
 
-    ./letsencrypt-auto \
-        certonly \
-        —no-self-upgrade \
-        —email andyceo@yandex.ru \
-        —agree-tos \
-        —text \
-        —non-interactive \
-        —dry-run \
-        -d phpmyadmin.dellishadow.hosts.ruware.com
+        ./letsencrypt-auto \
+            --dry-run \
+            --no-self-upgrade \
+            --email admin@example.com \
+            --agree-tos \
+            --text \
+            --non-interactive \
+            --keep-until-expiring \
+            --expand \
+            --standalone \
+            --standalone-supported-challenges http-01 \
+            --http-01-port 29001 \
+            certonly \
+                -d example.com \
+                -d www.example.com
+
+    Данная команда сэмулирует реальное получение серфтификата (опция `--dry-run`) - все необходимые для получения сертификата шаги будут пройдены, но сертификат не будет скачан. Чтобы скачать его, нужно убрать опцию `--dry-run`.
+     
+5. Полученные сертификаты по умолчанию будут скачаны в папку `/etc/letsencrypt/live/example.com`. Пропишите соответствующие сертификаты в настройки виртуальных хостов (в данном примере используется веб-сервер nginx):
+
+        ssl on;
+        ssl_certificate     /etc/letsencrypt/live/example.com/fullchain.pem;
+        ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
+        
+    Не забудьте перезагрузить веб-сервер. Подробнее см. [Where are my certificates?](https://letsencrypt.readthedocs.org/en/latest/using.html#where-are-my-certificates)
+    
+6. Пропишите команду обновления сертификатов в cron:
+
+        # todo
+
+**NB!** Имейте ввиду, что для того, чтобы использовать разные SSL-сертификаты на разные домены, которые хостятся на одном физическом сервере с одним IP, необходимо корректно настроить виртуальный хост по умолчанию (`/etc/nginx/sites-available/default`) - т.е. также получить для него корректный подписанный сертификат. Это нужно для того, что прежде чем передать виртуальный хост, сначала устанавливается SSL-соединение, и Nginx берет для него настройки из дефолтного виртуального хоста.
+
+При желании все опции можно задать в конфигурационном файле: `letsencrypt-auto --config cli.ini`
 
 Ссылки:
 
 - [Let`s Encrypt Documentation](https://community.letsencrypt.org/c/docs/)
+- [Full Documentation](https://letsencrypt.readthedocs.org/en/latest/intro.html)
+- [nginx + Let’s Encrypt](https://www.kami-no.ru/?p=94)
+- [Yet another инструкция по получению ssl-сертификата Let's Encrypt](https://habrahabr.ru/post/279695/)
 
 
 ## Полезные ссылки
@@ -118,3 +154,5 @@
 - [SPDYCheck.org](https://spdycheck.org/)
 - [SSL Server Test](https://www.ssllabs.com/ssltest/)
 - [Что веб-разработчикам следует знать о SSL](https://habrahabr.ru/company/1cloud/blog/275335/)
+- [How To Set Up Multiple SSL Certificates on One IP with Nginx on Ubuntu 12.04](https://www.digitalocean.com/community/tutorials/how-to-set-up-multiple-ssl-certificates-on-one-ip-with-nginx-on-ubuntu-12-04)
+- [Настройка HTTPS-серверов](http://nginx.org/ru/docs/http/configuring_https_servers.html)
