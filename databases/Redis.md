@@ -9,7 +9,7 @@
       -p 6379:6379 \
       -v /data/redis-master/conf/redis.conf:/usr/local/etc/redis/redis.conf \
       -v /data/redis-master/data:/data \
-      -v /data/redis-slave/logs:/var/log/redis \
+      -v /data/redis-master/logs:/var/log/redis \
       redis:3.0.7 redis-server /usr/local/etc/redis/redis.conf --appendonly yes
       
 До запуска этой команды, файл конфигурации `/data/redis-master/conf/redis-master.conf` уже должен существовать и иметь права `777`, также как и директория `/data/redis-master/data`:
