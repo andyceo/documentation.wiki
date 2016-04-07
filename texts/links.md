@@ -6,7 +6,7 @@
 
 ## Asterisk, IP-телефония
 
-- [Asterisk: каждый звонок как прыгающий мячик](http://habrahabr.ru/post/274155/) 
+- [Asterisk: каждый звонок как прыгающий мячик](http://habrahabr.ru/post/274155/)
 - [Лёгкая настройка Asterisk + Fail2Ban](http://habrahabr.ru/post/274731/)
 - [Asterisk: ngrep, sipgrep, sngrep, protocol diagram](http://habrahabr.ru/post/274919/)
 - [Телефония для домена](https://habrahabr.ru/post/276977)
@@ -17,6 +17,8 @@
 - [Французский портал Open Data (350 тыс. баз данных)](https://geektimes.ru/post/134056/)
 - [Федеральная налоговая служба берёт на себя функции ЗАГСов. Создаётся единый реестр населения России](https://geektimes.ru/post/270960)
 - [Блокировка образовательных учреждений](https://github.com/imShara/block.kf.mgts.ru)
+- datausa.io - открытые данные из США
+
 
 
 ## Обучение
@@ -90,7 +92,7 @@
 - [Обход РКН, DPI](https://habrahabr.ru/post/276915)
 - [Исполнит ли React Native мечту программиста: единый код для web, android и ios?](https://habrahabr.ru/company/Voximplant/blog/277169) - посмотреть еще Appcelerator
 - [IP-камера из телефона](https://play.google.com/store/apps/details?id=com.pas.webcam)
-- [Введение в D3](https://habrahabr.ru/company/datalaboratory/blog/217905/) также просто погуглить на тему js-графы 
+- [Введение в D3](https://habrahabr.ru/company/datalaboratory/blog/217905/) также просто погуглить на тему js-графы
 - [Утилита подбора паролей и правила для нее](https://www.opennet.ru/opennews/art.shtml?num=43865)
 - [Окружение для мобильников - работа на телефоне как на компе](http://maruos.com)
 - [Portgen — обходим фильтрацию портов](https://geektimes.ru/post/271016)
@@ -107,6 +109,7 @@
 - [Iconfinder](https://www.iconfinder.com/)
 - [Сам себе Dropbox на OS X - скриншоты, хранилище, синхронизация](https://geektimes.ru/post/273944)
 - [Новая большая книга CSS](https://habrahabr.ru/company/piter/blog/280828/) книга о верстке
+- [Прогнозирование посещаемости объявлений по содержанию](https://habrahabr.ru/post/280500/)
 
 
 ## Недвижимость
