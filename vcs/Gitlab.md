@@ -1,10 +1,10 @@
 На этой странице рассказывается, как поднять Gitlab и настроить внутри него Continuous Integration, используя докер-контейнеры.
 
-На этой странице будет использоваться версия `8.4.1-ce.0`, если вам нужна другая, поменяйте везде в тексте на нужную.
+На этой странице будет использоваться версия `8.6.4-ce.0`, если вам нужна другая, поменяйте везде в тексте на нужную.
 
 При работе с Docker hub, всегда рекомендуется использовать конкретные версии (а не `latest` или вообще без указания версий), для более эффективного использования кеша файловой системы.
 
-Для обеспечения непересекающегося проброса портов из контейнера на хост-систему, будет использован префикс портов `2501`. Это значит, например, что порт `80` в контейнере будет проброшен на `2581` на хост-системе. 
+Для обеспечения непересекающегося проброса портов из контейнера на хост-систему, будет использован префикс портов `2501`. Это значит, например, что порт `80` в контейнере будет проброшен на `2581` на хост-системе.
 
 
 ## Установка Gitlab из докер-образа
@@ -21,7 +21,16 @@
           -v /data/gitlab/logs:/var/log/gitlab \
           -v /data/gitlab/data:/var/opt/gitlab \
           -e "GITLAB_SHELL_SSH_PORT=2523" \
-          gitlab/gitlab-ce:8.4.1-ce.0
+          gitlab/gitlab-ce:8.6.4-ce.0
+
+    В данном примере, мы пробрасываем стандартные порты в контейнере на некие нестандартные на хост-системе. Если запросы на порты `80` и `443` можно перенаправить с хоста в контейнер через проксирование в `nginx` на хосте (тем более, что на хосте могут работать и другие контейнеры, в которые надо пробрасывать HTTP-запросы с определенных доменов или поддоменов), то порт `22` нужно пробросить как есть, а `SSH` на хосте настроить на использование другого порта:
+    
+         sudo docker run -d -h gitlab.example.com --name gitlab --restart always \
+           -p 2944:443 -p 2581:80 -p 22:22 \
+           -v /data/gitlab/config:/etc/gitlab \
+           -v /data/gitlab/logs:/var/log/gitlab \
+           -v /data/gitlab/data:/var/opt/gitlab \
+           gitlab/gitlab-ce:8.6.4-ce.0
     
     Более подробно читайте на [GitLab Docker images](http://doc.gitlab.com/omnibus/docker/).
     
@@ -69,7 +78,7 @@
     
 3. Скачаем docker-образ с новым контейнером:
 
-        sudo docker pull gitlab/gitlab-ce:8.4.1-ce.0
+        sudo docker pull gitlab/gitlab-ce:8.6.4-ce.0
     
 4. Создадим и запустим контейнер с теми же опциями, с которыми мы запускали старый контейнер (см. команду `sudo docker run` в пункте **Установка Gitlab из докер-образа**.
 
@@ -77,9 +86,24 @@
 
         sudo docker exec gitlab update-permissions
         sudo docker restart gitlab
+        
+6. Могут понадобиться следующие команды (но не всегда, было при переезде с 8.4.x на 8.6.x):
+
+        sudo gitlab-rake db:migrate RAILS_ENV=production --trace
+        sudo gitlab-ctl reconfigure
+        sudo gitlab-ctl restart
+
+    См. [Getting 500 error after upgrading from 8.5](https://gitlab.com/gitlab-org/gitlab-ce/issues/14530)
+
+7. Также, может понадобиться перестартовать раннеры на тех хостах, где они выполняются:
+
+        sudo docker restart gitlab-runner-01
+        sudo docker restart gitlab-runner-02
+        ...
+        sudo docker restart gitlab-runner-0n
 
 
-## Добавление уже существующих репозиториев в Gitlab 
+## Добавление уже существующих репозиториев в Gitlab
 
 Добавим в свежеустановленный Gitlab уже существующий репозиторий, и настроим репозиторий на одновременное использование нескольких удаленных репозиториев (одни из которых будет направлен в Gitlab).
 
@@ -352,3 +376,5 @@
 ## Интересные ссылки
 
 - [GitLab Architecture Overview](http://doc.gitlab.com/ee/development/architecture.html)
+- [Gogs - Go Git Service](https://gogs.io/) - конкурент Gitlab
+- [Official Docker Gogs image](https://hub.docker.com/r/gogs/gogs/)
