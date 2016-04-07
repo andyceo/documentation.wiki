@@ -35,7 +35,7 @@
 
         sudo docker build -t andyceo/your_container_name .
 
-1. Если создание образа закончилось неудачно, файловую систему в контейнере можно посмотреть, запустив контейнер на основе последнего удачного образа (docker создает промежуточный образ каждый раз, когда выполняет инструкции в Dockerfile):
+1. Если создание образа закончилось неудачно, файловую систему в контейнере можно посмотреть, запустив контейнер на основе последнего удачного образа (docker создает промежуточный образ каждый раз, когда выполняет инструкции в Dockerfile), см. раздел **Манипуляции с файловой системой образа и контейнера**:
 
         sudo docker run --rm -it <id_of_the_last_success_container> bash -il
 
@@ -127,7 +127,14 @@
 1. Посмотреть логи демона Docker в Ubuntu:
 
         sudo tail -f /var/log/upstart/docker.log
-        
+
+
+## Манипуляции с файловой системой образа и контейнера
+
+1. Если создание образа закончилось неудачно, файловую систему в контейнере можно посмотреть, запустив контейнер на основе последнего удачного образа (docker создает промежуточный образ каждый раз, когда выполняет инструкции в Dockerfile):
+
+        sudo docker run --rm -it <id_of_the_last_success_container> bash -il
+
 1. Скопировать файл из контейнера на хост-систему:
 
         sudo docker cp <containerId>:/file/path/within/container /host/path/target
@@ -140,6 +147,11 @@
 
         sudo docker commit CONTAINER_ID temporary_image
         sudo docker run -it temporary_image /bin/bash
+
+1. Для дополнительных манипуляций с файловой системой контейнера, которые нужно выполнить ДО его запуска, последовательность действий обычно такая:
+
+    1. Создаем контейнер: `sudo docker create -ti image_name:tag --name container_name /bin/bash`
+    2. Выполним нужные действия над файловой системой контейнера: `sudo docker start container_name /bin/bash`
 
 Ссылки:
 
@@ -350,7 +362,7 @@
 
 Быстрый старт:
 
-    docker run -d -p 9000:9000 --privileged -v /var/run/docker.sock:/var/run/docker.sock --name dockerui dockerui/dockerui:0.10.0-beta
+    docker run -d -p 9000:9000 --privileged -v /var/run/docker.sock:/var/run/docker.sock --name dockerui kevan/dockerui:0.10.1
     
 Также, можно настроить прокси веб-сервер, чтобы проксировать запросы с какого-либо поддомена данного сервера на этот контейнер. Т.к. в этом UI нет авторизации вообще, то в целях безопасности нужно настроить nginx на этот хост с HTTP Basic Auth, а также в файерволе запретить входящие соединения на порт 9000 со всех ip-адресов, кроме 127.0.0.1. Вот пример конфигурации для роли andyceo.nginx:
 
@@ -371,8 +383,9 @@
             location: |
               proxy_pass http://127.0.0.1:9000;
 
-- [dockerui/dockerui](https://hub.docker.com/r/dockerui/dockerui/)
+- [dockerui/dockerui](https://hub.docker.com/r/dockerui/dockerui/) - этот образ был удален, а сам проект [переименован]()! Вместо него в issue github рекомендуют использовать образ одного из разработчиков dockerui [kevan/dockerui](https://hub.docker.com/r/kevan/dockerui/)
 - [crosbymichael/dockerui](https://github.com/crosbymichael/dockerui)
+- [Dockerui with Nginx HTTP Auth](https://github.com/crosbymichael/not-dockers-ui/wiki/Dockerui-with-Nginx-HTTP-Auth)
 
 
 ## Используем файловую систему BTRFS вместе с Docker
