@@ -25,6 +25,11 @@
 - [Школа автоматизации процессов разработки](https://academy.yandex.ru/events/autoschool/spb-2014/) - скачать и конспектировать. И еще: [Continuous Delivery в Яндексе. Как разогнать свой цикл разработки, используя только Open Source решения](https://habrahabr.ru/company/yandex/blog/237017/), [Курс от Яндекса о том, что должен знать каждый разработчик, который хочет делать большие системы. Модное слово DevOps и другое](http://habrahabr.ru/company/yandex/blog/245869/)
 
 
+# AI, нейросети, генетические алгоритмы
+
+- [Обзор методов эволюции нейронных сетей](https://geektimes.ru/post/84015/)
+
+
 ## Drupal
 
 - [Выполнение обновления из сайта на Drupal 6 ,7 до Drupal 8](https://orion76.gitbooks.io/drupal-8-russian-docs/content/index.html) и вообще посмотреть книжки на gitbooks.io, присмотреться к сервису. Посмотреть список книг на русском в gitbooks
@@ -41,6 +46,11 @@
 
 - [Axure 7 для начинающих за 100 минут](https://habrahabr.ru/post/277395/), см. комменты: [прототипирование на Twitter Bootstrap](http://pingendo.com/)
 - [прототипирование ionic](http://ionic.io/products/creator)
+
+
+## Микроконтроллеры, Arduino
+
+- [Все уроки по ардуино](https://geektimes.ru/post/273858/)
 
 
 ## Финансы
@@ -94,6 +104,9 @@
 - [Яндекс.XML, аналитика выдачи и через API](http://habrahabr.ru/post/275197/)
 - [Video: Why Google Stores Billions of Lines of Code in a Single Repository](https://www.youtube.com/watch?v=W71BTkUbdqE)
 - [Миллион файлов и один ноутбук ( GNU Parallel, xargs с параметрами --max-procs и --max-args)](https://habrahabr.ru/company/ua-hosting/blog/280384/)
+- [Iconfinder](https://www.iconfinder.com/)
+- [Сам себе Dropbox на OS X - скриншоты, хранилище, синхронизация](https://geektimes.ru/post/273944)
+- [Новая большая книга CSS](https://habrahabr.ru/company/piter/blog/280828/) книга о верстке
 
 
 ## Недвижимость
