@@ -83,3 +83,10 @@ hash_behaviour = merge
 - [Vault](http://docs.ansible.com/ansible/playbooks_vault.html)
 - [Variables and Vaults](http://docs.ansible.com/ansible/playbooks_best_practices.html#best-practices-for-variables-and-vaults)
 - [Working with ansible-vault](https://gist.github.com/tristanfisher/e5a306144a637dc739e7)
+
+
+## Разное
+
+- Отпинговать все известные хосты:
+
+        ansible all -i hosts -m ping
