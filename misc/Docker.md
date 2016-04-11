@@ -177,7 +177,7 @@
 
     sudo tail -f /var/log/mail.log
     
-В приложении внутри контейнера, нужно настроить отсылку писем через SMTP-протокол. Пример для Gitlab:
+В приложении внутри контейнера, нужно настроить отсылку писем через SMTP-протокол. Пример для Gitlab, файл :
 
     gitlab_rails['gitlab_email_from'] = 'gitlab@gitlab.example.com'
     gitlab_rails['smtp_enable'] = true
