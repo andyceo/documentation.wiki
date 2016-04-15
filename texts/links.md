@@ -110,6 +110,9 @@
 - [Сам себе Dropbox на OS X - скриншоты, хранилище, синхронизация](https://geektimes.ru/post/273944)
 - [Новая большая книга CSS](https://habrahabr.ru/company/piter/blog/280828/) книга о верстке
 - [Прогнозирование посещаемости объявлений по содержанию](https://habrahabr.ru/post/280500/)
+- [v3.14.1592-beta2: все, что вы хотели знать о семантическом версионировании](https://habrahabr.ru/company/Voximplant/blog/281593/)
+- [Более чем 80 средств мониторинга системы Linux](https://habrahabr.ru/company/ua-hosting/blog/281519/)
+- [Введение в Riemann: мониторинг и анализ событий](https://habrahabr.ru/company/selectel/blog/281651/)
 
 
 ## Недвижимость

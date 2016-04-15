@@ -12,6 +12,17 @@
 
 Полный список параметров с описанием на русском языке можно посмотреть тут: [rsync (1) - Opennet](https://www.opennet.ru/cgi-bin/opennet/man.cgi?topic=rsync&category=1#lbAN)
 
+
+## Destination vs Source
+
+Или как правильно задавать source & destination в rsync.
+
+|      source      |      dest     |                              description                               |             command                  | 
+|------------------|---------------|------------------------------------------------------------------------|--------------------------------------|
+| /path/to/source  | /path/to/dest | Содержимое внутри source положить (синхронизировать) внутрь папки dest | rsync /path/to/source/ /path/to/dest |
+|     @todo        |     @todo     |                            @todo                                       |                 @todo                |
+
+
 ## LOCAL => REMOTE
 
 Запускаем на локальной машине:
