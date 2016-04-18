@@ -17,10 +17,10 @@
 
 Или как правильно задавать source & destination в rsync.
 
-|      source      |      dest     |                              description                               |             command                  | 
-|------------------|---------------|------------------------------------------------------------------------|--------------------------------------|
-| /path/to/source  | /path/to/dest | Содержимое внутри source положить (синхронизировать) внутрь папки dest | rsync /path/to/source/ /path/to/dest |
-|     @todo        |     @todo     |                            @todo                                       |                 @todo                |
+|      source      |      dest     |                              description                               |               command                  | 
+|------------------|---------------|------------------------------------------------------------------------|----------------------------------------|
+| /path/to/source  | /path/to/dest | Содержимое внутри source положить (синхронизировать) внутрь папки dest | `rsync /path/to/source/ /path/to/dest` |
+|     @todo        |     @todo     |                            @todo                                       |                  @todo                 |
 
 
 ## LOCAL => REMOTE
