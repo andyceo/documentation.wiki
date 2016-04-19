@@ -106,6 +106,9 @@
 * VoIP
     * [Asterisk](Asterisk)
     * [Sip-клиенты (софтфоны)](Sip-clients)
+* Баг-трекеры
+    * [Mantis](Mantis)
+    * [Redmine](Redmine)
 * Разное
     * [SSL](SSL)
     * [Dropbox](wiki/Dropbox)
@@ -117,7 +120,6 @@
     * [Midnight Commander](wiki/mc)
     * [DokuWiki](wiki/DokuWiki)
     * [memcached](memcached)
-    * [Mantis](wiki/Mantis)
     * [ModernCV](wiki/ModernCV)
     * [Полезные программы и пакеты](Useful programs and packages)
     * [Полезные команды](Linux commands cheat sheet)
