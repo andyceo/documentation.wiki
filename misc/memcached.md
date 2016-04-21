@@ -1,3 +1,19 @@
+## Установка
+
+Установка руками:
+
+    sudo aptitude install memcached
+
+Также можно установить через Ansible-роль [andyceo.memcached](https://galaxy.ansible.com/andyceo/memcached/).
+
+Можно установить в виде докер-контейнера из образа [Official Repository memcached](https://hub.docker.com/_/memcached/), с помощью Ansible-роли [andyceo.docker](https://galaxy.ansible.com/andyceo/docker/): [Ansible Docker config](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example_containers.yml).
+
+
+## phpMemcachedAdmin: админка и статистика для memcached
+
+Можно установить в виде докер-контейнера из образа [jacksoncage/phpmemcachedadmin](https://hub.docker.com/r/jacksoncage/phpmemcachedadmin/), с помощью Ansible-роли [andyceo.docker](https://galaxy.ansible.com/andyceo/docker/): [Ansible Docker config](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example_containers.yml), [Proxy Nginx virtual host configuration](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example.vhosts.yml).
+
+
 ## Полезные ссылки
 
 - http://lzone.de/cheat-sheet/memcached
