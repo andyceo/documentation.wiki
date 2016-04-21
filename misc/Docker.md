@@ -364,7 +364,7 @@
 
     docker run -d -p 9000:9000 --privileged -v /var/run/docker.sock:/var/run/docker.sock --name dockerui kevan/dockerui:0.10.1
     
-Также, можно настроить прокси веб-сервер, чтобы проксировать запросы с какого-либо поддомена данного сервера на этот контейнер. Т.к. в этом UI нет авторизации вообще, то в целях безопасности нужно настроить nginx на этот хост с HTTP Basic Auth, а также в файерволе запретить входящие соединения на порт 9000 со всех ip-адресов, кроме 127.0.0.1. Вот пример конфигурации для роли andyceo.nginx:
+Также, можно настроить прокси веб-сервер, чтобы проксировать запросы с какого-либо поддомена данного сервера на этот контейнер. Т.к. в этом UI нет авторизации вообще, то в целях безопасности нужно настроить nginx на этот хост с **HTTP Basic Auth**, а также в файерволе запретить входящие соединения на порт `9000` со всех ip-адресов, кроме `127.0.0.1`. Вот пример конфигурации для роли [andyceo.nginx](https://galaxy.ansible.com/andyceo/nginx/):
 
     'dockerui':
       enabled: yes
@@ -382,9 +382,13 @@
               - main
             location: |
               proxy_pass http://127.0.0.1:9000;
+              proxy_http_version 1.1;
+              proxy_set_header Connection "";
+              
+Можно установить в виде докер-контейнера из образа [kevan/dockerui](https://hub.docker.com/r/kevan/dockerui/), с помощью Ansible-роли [andyceo.docker](https://galaxy.ansible.com/andyceo/docker/): [Ansible Docker config](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example_containers.yml), [Proxy Nginx virtual host configuration](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example.vhosts.yml).
 
-- [dockerui/dockerui](https://hub.docker.com/r/dockerui/dockerui/) - этот образ был удален, а сам проект [переименован]()! Вместо него в issue github рекомендуют использовать образ одного из разработчиков dockerui [kevan/dockerui](https://hub.docker.com/r/kevan/dockerui/)
-- [crosbymichael/dockerui](https://github.com/crosbymichael/dockerui)
+- [dockerui/dockerui](https://hub.docker.com/r/dockerui/dockerui/) - этот образ был удален, а сам проект [переименован](https://github.com/kevana/not-dockers-ui/issues/200#issuecomment-205634236)! Вместо него в issue github рекомендуют использовать образ одного из разработчиков dockerui [kevan/dockerui](https://hub.docker.com/r/kevan/dockerui/)
+- [Github crosbymichael/dockerui](https://github.com/crosbymichael/dockerui)
 - [Dockerui with Nginx HTTP Auth](https://github.com/crosbymichael/not-dockers-ui/wiki/Dockerui-with-Nginx-HTTP-Auth)
 
 
