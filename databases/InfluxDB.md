@@ -40,6 +40,9 @@
 
     sudo docker exec -ti influxdb-container-name /usr/bin/influx -host=127.0.0.1 -port=8086 -username=root -password="123qwe" -execute="ALTER RETENTION POLICY "default" ON "grafana" DURATION 72h REPLICATION 1 DEFAULT; CREATE USER grafana WITH PASSWORD '123qwe'; GRANT READ ON grafana TO grafana; SET PASSWORD FOR root = '123qwe'"
 
+Также, можно установить с помощью Ansible-роли [andyceo.docker](https://galaxy.ansible.com/andyceo/docker/): [Ansible Docker config](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example_containers.yml), [Proxy Nginx virtual host configuration](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example.vhosts.yml).
+
+
 ## Интерфейсы на портах
 
 - **4444**: UDP-события для именованной БД. Нужно задать переменную `UDP_DB` и открыть порт `4444`:
@@ -55,6 +58,7 @@
 - **8088**: Кластеры
 - **8089**: Кластеры
 
+
 ## Клиент командной строки InfluxDB
 
     sudp docker exec -ti influxdb-container-name /opt/influxdb/influx
@@ -62,7 +66,8 @@
     Connected to http://localhost:8086 version 0.9.2.1
     InfluxDB shell 0.9.2.1
     >
-    
+
+
 ## Пример Ansible-команд для запуска InfluxDB
 
     - name: Run container with InfluxDB

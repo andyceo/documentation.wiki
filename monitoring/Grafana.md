@@ -15,7 +15,10 @@
 Полное удаление, со всеми данными:
 
     sudo docker rm -f grafana && sudo rm -rf /data/grafana
-      
+
+Также, можно установить с помощью Ansible-роли [andyceo.docker](https://galaxy.ansible.com/andyceo/docker/): [Ansible Docker config](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example_containers.yml), [Proxy Nginx virtual host configuration](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example.vhosts.yml).
+
+
 ## Перенос данных из одной установки Grafana в другую
 
 Чтобы перенести одну графану в другую, достаточно просто скопировать папку `/var/lib/grafana` в соответствующую папку другой графаны.
