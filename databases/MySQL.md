@@ -1,9 +1,12 @@
-**Протестировано под Ubuntu 8.04 и Ubuntu 10.04.**
-
-
 ## Установка mysql
 
     sudo aptitude install mysql-server mysql-client
+   
+    
+## Установка из Docker-образа
+
+Можно установить из официального образа [mysql](https://hub.docker.com/_/mysql/), и с помощью Ansible-роли [andyceo.docker](https://galaxy.ansible.com/andyceo/docker/): [Ansible Docker config](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example_containers.yml).
+
 
 ## Настройка mysql
 
@@ -19,9 +22,11 @@
 
 Содержимое файла `/etc/mysql/my.cnf` см. [тут](databases/config/mysql/my.cnf).
 
+
 ### MyISAM
 
 Раздел в разработке.
+
 
 ### InnoDB
 
@@ -41,7 +46,9 @@
 
 * http://maxq.ru/lib/53/
 
+
 ## Дампы
+
 
 ### Основные команды
 
@@ -82,6 +89,7 @@
 - http://sngrl.ru/ssh-commands-list
 - https://toster.ru/q/14127
 - [Создание урезанной базы данных в файл из MySQL](http://kesh.kz/blog/%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5-%D1%83%D1%80%D0%B5%D0%B7%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9-%D0%BA%D0%BE%D0%BF%D0%B8%D0%B8-%D0%B1%D0%B0%D0%B7%D1%8B-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85/)
+
 
 ### Работа с большими дампами
 
@@ -162,7 +170,9 @@ PS: Также можно использовать `split` (http://philipp.cuntz
 
 - http://bolknote.ru/2010/11/18/~2819#10
 
+
 ## Работа с пользователями и привилегиями
+
 
 ### Создать нового MySQL-пользователя
 
@@ -177,6 +187,7 @@ PS: Также можно использовать `split` (http://philipp.cuntz
 и заменить в предыдущей команде 'localhost' на '%':
 
     GRANT ALL PRIVILEGES ON database.* TO 'user'@'%' IDENTIFIED BY 'password';
+
 
 ### Смена пароля для root (и других пользователей)
 
@@ -206,6 +217,7 @@ PS: Также можно использовать `split` (http://philipp.cuntz
 * http://www.thegeekstuff.com/2009/07/change-reset-mysql-root-password-on-unix-linux/
 * http://www.opennet.ru/tips/info/606.shtml
 
+
 ## Работа с процессами
 
 Показать список текущих соединений и выполняемых запросов:
@@ -223,6 +235,7 @@ PS: Также можно использовать `split` (http://philipp.cuntz
     KILL QUERY **Id**
 
 где `Id` - это id соединения из `SHOW PROCESSLIST`
+
 
 ## Перенос MySQL с одного сервера на другой
 
@@ -268,6 +281,7 @@ PS: Также можно использовать `split` (http://philipp.cuntz
 
     Источник: http://www.opennet.ru/tips/info/1549.shtml
 
+
 ## Обновление с помошью dotdeb.org
 
 Что получилось?
@@ -305,11 +319,13 @@ PS: Также можно использовать `split` (http://philipp.cuntz
 * [dpkg: error processing mysql-server (--configure)](http://ubuntuforums.org/showthread.php?t=873171)
 * [Mysql fails to install after "aptitude purge mysql-server --purge-unused"](http://www.linux-archive.org/debian-user/108744-mysql-fails-install-after-aptitude-purge-mysql-server-purge-unused.html)
 
+
 ## Полезные статьи
 
 - [Принципы работы СУБД. MVCC](http://habrahabr.ru/post/208400/)
 - [Использование EXPLAIN. Улучшение запросов](http://habrahabr.ru/post/211022/)
 - maatkit - утилита анализа логов mysql от percona
+
 
 ### Хранение иерархичных и графовых структур в MySQL:
 

@@ -1,4 +1,7 @@
-## Как установить phpMyAdmin со всеми возможностями вручную
+## Установка
+
+
+### Как установить phpMyAdmin со всеми возможностями вручную
 
   - Создать файл .htaccess (прописать там запрещения для файлов .svn и т.п.)
   - Создать конфиг из примера
@@ -7,14 +10,21 @@
   - Выполнить скрипт создания таблиц в ./scripts/create_tables.sql
   - Задать необходимые переменные в config.inc.php для работы с доп. возможностями
 
-## Самая быстрая установка: через пакеты
+
+### Установка через ppa
 
 Ставим phpmyadmin через пакеты: https://launchpad.net/~nijel/+archive/phpmyadmin
 
     sudo apt-add-repository ppa:nijel/phpmyadmin
     sudo aptitude install phpmyadmin
 
-### Доступ с `localhost/phpmyadmin`
+
+### Установка из официального Docker-образа
+
+Можно установить из официального образа [mysql](https://hub.docker.com/r/phpmyadmin/phpmyadmin/), и с помощью Ansible-роли [andyceo.docker](https://galaxy.ansible.com/andyceo/docker/): [Ansible Docker config](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example_containers.yml).
+
+
+## Доступ с `localhost/phpmyadmin`
 
 Если у нас стоит nginx перед apache, то нужно добавить в конфигурацию основного виртуального хоста Nginx (тот, который отвечает за localhost, обычно он лежит в `/etc/nginx/sites-available/default`) информацию о директории phpmyadmin:
 
@@ -39,13 +49,15 @@
 - http://itbuben.org/blog/Unix-way/1740.html
 - http://howitmake.ru/blog/ubuntu/93.html
 
-### Доступ через отдельный вирутальный хост (например, `pma.lc`)
+
+## Доступ через отдельный вирутальный хост (например, `pma.lc`)
 
 Если вы выбрали при установке конфигурировать Apache, то у вас будет симлинк `/etc/apache2/conf.d/phpmyadmin.conf`, который ссылается на `/etc/phpmyadmin/apache.conf`. Если он есть, то можете нижеследующий конфиг прописать в конце этого файлика, если же его нет, то создайте конфиг в отдельном файле, например, `pma.lc`, в папке `/etc/apache2/sites-available`.
 
 Кофигурация отдельного виртуального хоста для phpMyAdmin в Apache: [phpmyadmin-apache.conf](databases/config/phpmyadmin/apache.conf)
 
 Кофигурация отдельного виртуального хоста для phpMyAdmin в Nginx: [phpmyadmin-nginx.conf](databases/config/phpmyadmin/nginx.conf)
+
 
 ## Пример конфигурационного файла config.inc.php (Версия 3.3.4)
 

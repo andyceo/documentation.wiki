@@ -1,10 +1,12 @@
 ## Установка Redmine через Docker
 
+
 ### Запуск с SQLite3:
 
     docker run -d --name some-redmine redmine
     
 Этот вариант не может использоваться в конфигурации с многими пользователями.
+
 
 ### Запуск с контейнером с MySQL
 
@@ -51,3 +53,8 @@
 Ссылки:
 
 - [Redmine Official Docker Repository](https://hub.docker.com/_/redmine/)
+
+
+### Установка и запуск с контейнером с MySQL из официального Docker-образа
+
+Можно установить из официального образа [mysql](https://hub.docker.com/_/redmine/), и с помощью Ansible-роли [andyceo.docker](https://galaxy.ansible.com/andyceo/docker/): [Ansible Docker config](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example_containers.yml).
