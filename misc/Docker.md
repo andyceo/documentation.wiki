@@ -243,6 +243,8 @@
     
 4. Если вы хотите, чтобы в вашем приватном хабе работал поиск, нужно настроить Search Backend на нем. Подробнее см. на [Search-engine options](https://github.com/docker/docker-registry#search-engine-options)
 
+Также, можно установить с помощью Ansible-роли [andyceo.docker](https://galaxy.ansible.com/andyceo/docker/): [Ansible Docker config](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example_containers.yml).
+
 Ссылки:
 
 - [Docker Registry](https://docs.docker.com/registry/)

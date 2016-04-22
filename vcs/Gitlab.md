@@ -60,6 +60,9 @@
 - [gitlab/gitlab-ce](https://hub.docker.com/r/gitlab/gitlab-ce/)
 
 
+Также, можно установить с помощью Ansible-роли [andyceo.docker](https://galaxy.ansible.com/andyceo/docker/): [Ansible Docker config](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example_containers.yml).
+
+
 ## Обновление Gitlab через Docker
 
 Выпуск новой версии, устранение косяков в Dockerfile, который собирает Gitlab - возможные причниы обновиться.
@@ -196,7 +199,7 @@
 
 - Старая версия, omnibus-установка:  `8.2.2` (соответствующий тег докер-образа - `8.2.2-ce.0`)
 
-- Новая версия, docker-установка:  `8.4.3` (соответствующий тег докер-образа - `8.4.3-ce.0`)
+- Новая версия, docker-установка:  `8.4.3` (соответствующий тег докер-образа - `8.6.7-ce.0`)
 
 1. Делаем бекап omnibus-установки:
 
@@ -258,7 +261,7 @@
           -v /data/gitlab/logs:/var/log/gitlab \
           -v /data/gitlab/data:/var/opt/gitlab \
           -e "GITLAB_SHELL_SSH_PORT=2523" \
-          gitlab/gitlab-ce:8.4.3-ce.0
+          gitlab/gitlab-ce:8.6.7-ce.0
           
     При первом запуске, Gitlab сам запустит все необходимые процедуры обновления.
     
@@ -327,7 +330,7 @@
         	--restart always \
         	-v /var/run/docker.sock:/var/run/docker.sock \
         	-v /data/gitlab-runner/config:/etc/gitlab-runner \
-        	gitlab/gitlab-runner:latest
+        	gitlab/gitlab-runner:ubuntu-v1.1.3
         	
     Обратите внимание, что контейнер, в котором исполняется раннер, запущен в непривилегированном режиме, без флага `--privileged`. Это не нужно, т.к. в этот контейнер напрямую пробрасывается сокет из хост-системы.
 
