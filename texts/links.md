@@ -30,6 +30,8 @@
 # AI, нейросети, генетические алгоритмы
 
 - [Обзор методов эволюции нейронных сетей](https://geektimes.ru/post/84015/)
+- [Макет и первые наброски книги "Машинное обучение для хакеров", которая использует эту библиотеку. ](http://autumnai.com/leaf/book/leaf.html)
+- [Коллекция Telegram ботов для гиков](https://geektimes.ru/post/274823/)
 
 
 ## Drupal
@@ -113,6 +115,8 @@
 - [v3.14.1592-beta2: все, что вы хотели знать о семантическом версионировании](https://habrahabr.ru/company/Voximplant/blog/281593/)
 - [Более чем 80 средств мониторинга системы Linux](https://habrahabr.ru/company/ua-hosting/blog/281519/)
 - [Введение в Riemann: мониторинг и анализ событий](https://habrahabr.ru/company/selectel/blog/281651/)
+- [Исследуем «Ревизор» Роскомнадзора](https://habrahabr.ru/post/282087/)
+- [PHP-Дайджест № 84 – интересные новости, материалы и инструменты (10 – 24 апреля 2016)](https://habrahabr.ru/company/zfort/blog/282331/)
 
 
 ## Недвижимость

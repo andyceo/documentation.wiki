@@ -159,6 +159,8 @@
           -v /var/run/docker.sock:/var/run/docker.sock \
           -v /data/gitlab-runner/config:/etc/gitlab-runner \
           gitlab/gitlab-runner:latest
+          
+    Еше можно установить раннер с помощью Ansible-роли [andyceo.docker](https://galaxy.ansible.com/andyceo/docker/): [Ansible Docker config](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example_containers.yml).
 
 2. Обновление раннера можно сделать так: сначала удалим его образ целиком (но оставим подключенные папки данных, volumes):
     
