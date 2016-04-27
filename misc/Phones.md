@@ -13,6 +13,7 @@ at the beginning.
 
 Раньше файл wpa_supplicant.conf назывался wpa.conf
 
+
 ## Asus ZenFone Laser 
 
 ASUS_Z00ED
@@ -25,7 +26,7 @@ ZE500KL
 - [Root for ZE500KL and ZE500KG: XDA Forum](http://forum.xda-developers.com/zenfone-2-laser/general/wip-finding-to-root-ze500kl-t3223797)
 
 
-## Прошивка
+### Прошивка
 
 1. Заходим на [страницу сборок](http://download.cyanogenmod.org/?type=nightly&device=Z00L) и выкачиваем версию от 22.03.2016. Должно быть скачано два файла:
     - Recovery: `cm-13.0-20160322-NIGHTLY-Z00L-recovery.img`
@@ -37,3 +38,28 @@ ZE500KL
 3. Логинимся на сайт 4pda, и качаем [официальный разблокировщик загрузчика](http://4pda.ru/forum/index.php?act=attach&id=7286778&dlsess=461b08fd7032ee3a1e2b851f3684b993)
 
 4. 
+
+
+## Samsung Galaxy S3 (GT-I9300)
+
+1. Установить Heimdall - пакет для взаимодействия с универсальным загрузчиком Samsung
+
+2. Скачать recovery. В данном случае, будем использовать [TWRP 3.0.2](https://dl.twrp.me/i9300/twrp-3.0.2-0-i9300.img.html)
+
+3. Выключить телефон и подсоединить USB-кабель в компьютер, но не в телефон.
+
+4. Загрузить телефон в режим "загрузки". Удерживать Home, Громкость вниз, и Вкл. Принять отказ от ответственности. Затем, вставить USB-кабель в телефон.
+
+5. 
+
+Ссылки:
+
+- [How to Install CyanogenMod on the Samsung Galaxy S III (International) ("i9300")](https://wiki.cyanogenmod.org/w/Install_CM_for_i9300)
+
+- http://4pda.ru/forum/index.php?showtopic=710549
+- http://4pda.ru/forum/index.php?showtopic=710549&st=3520#entry46898640
+- https://download.cyanogenmod.org/?type=nightly&device=i9300
+- https://download.cyanogenmod.org/?device=i9300
+- https://wiki.cyanogenmod.org/w/Google_Apps#Daownloads
+- https://wiki.cyanogenmod.org/w/Install_CM_for_i9300
+- https://wiki.cyanogenmod.org/w/I9300_Info
