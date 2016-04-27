@@ -40,26 +40,91 @@ ZE500KL
 4. 
 
 
-## Samsung Galaxy S3 (GT-I9300)
+## Samsung Galaxy S3 (GT-I9300) и Cyanogenmod 13 (Android 6)
 
-1. Установить Heimdall - пакет для взаимодействия с универсальным загрузчиком Samsung
+В этом разделе описывается, как установить Cyanogenmod на телефон Samsung Galaxy S3 (GT-I9300) в операционной системе Ubuntu 14.04.
 
-2. Скачать recovery. В данном случае, будем использовать [TWRP 3.0.2](https://dl.twrp.me/i9300/twrp-3.0.2-0-i9300.img.html)
+
+### Установка recovery
+
+1. Установить Heimdall - пакет для взаимодействия с универсальным загрузчиком Samsung. Либо с [официального сайта](http://glassechidna.com.au/heimdall/#downloads), либо из пакетов:
+
+        sudo aptitude install heimdall-flash
+
+2. Скачать recovery. В данном случае, будем использовать [TWRP on Samsung Galaxy S3 (GT-I9300)](https://twrp.me/devices/samsunggalaxys3internationalexynos.html)
 
 3. Выключить телефон и подсоединить USB-кабель в компьютер, но не в телефон.
 
-4. Загрузить телефон в режим "загрузки". Удерживать Home, Громкость вниз, и Вкл. Принять отказ от ответственности. Затем, вставить USB-кабель в телефон.
+4. Загрузить телефон в режим "загрузки". Удерживать **Home, Громкость вниз, и Вкл** (**Home, Volume Down & Power**). Принять отказ от ответственности. Затем, вставить USB-кабель в телефон.
 
-5. 
+5. На компьютере, запустить следующую команду, находясь в папке со скачанным recovery:
+
+        sudo heimdall flash --RECOVERY recovery.img --no-reboot
+        
+6. После того, как загрузка recovery завершена, выньте кабель из телефона и сразу же перезагрузитесь в recovery, зажимая **Home, Громкость вверх, и Вкл** (**Home, Volume Up & Power**).
+
+7. После загрузки в TWRP, разрешаем модифицировать системный раздел, и выбираем в настройках русский язык.
+
+
+Ссылки, используемые в инструкции:
+
+- [Heimdall Suite](http://glassechidna.com.au/heimdall/#downloads)
+- [TWRP on Samsung Galaxy S3 (GT-I9300)](https://twrp.me/devices/samsunggalaxys3internationalexynos.html)
+
+
+### Установка cyanogenmod из recovery TWRP
+
+1. Создадим резервную копию раздела EFS и рабочей версии прошивки:
+
+    Восстановление -> Выбрать все разделы, кроме кеша.
+    
+    Отдельно создать бэкап EFS-раздела (выбрать только его)
+    
+2. Очистить все разделы:
+
+    Очистка -> Выбрать все, кроме USB OTG
+
+3. Установить на компьютере Android Debug Bridge, adb:
+
+        sudo aptitude install android-tools-adb
+
+4. Скачать нужную версию прошивки со [страницы закачек](http://download.cyanogenmod.org/?device=i9300), например:
+
+        wget http://download.cyanogenmod.org/get/jenkins/159617/cm-13.0-20160427-NIGHTLY-i9300.zip
+        
+5. Скачать nano-вариант приложений Google Apps, выбираем ARM-32bit, для Android 6, вариант nano:
+
+        wget https://github-cloud.s3.amazonaws.com/releases/35777460/139d058a-0c35-11e6-829c-762be204c6e0.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAISTNZFOVBIJMK3TQ%2F20160427%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20160427T103217Z&X-Amz-Expires=300&X-Amz-Signature=4a144882a2ec0c363f0fecf468c355ae29a044db8e6a46a1bcff9d0557ba320b&X-Amz-SignedHeaders=host&actor_id=0&response-content-disposition=attachment%3B%20filename%3Dopen_gapps-arm-6.0-nano-20160427.zip&response-content-type=application%2Foctet-stream
+
+6. Загрузить скачанную прошивку во внутреннюю память устройства:
+
+        adb push cm-13.0-20160427-NIGHTLY-i9300.zip /sdcard/
+        
+7. Загрузить скачанные Google Apps в телефон:
+
+        adb push open_gapps-arm-6.0-nano-20160427.zip /sdcard/
+        
+6. Выбрать раздел "Установка" в TWRP, найти файл /sdcard/cm-13.0-20160427-NIGHTLY-i9300.zip и прошить cyanogenmod
+
+7. Затем прошить Google Apps
+
+8. Перезагрузиться: выбрать Перезагрузка -> Система. На этом все!
 
 Ссылки:
 
 - [How to Install CyanogenMod on the Samsung Galaxy S III (International) ("i9300")](https://wiki.cyanogenmod.org/w/Install_CM_for_i9300)
-
 - http://4pda.ru/forum/index.php?showtopic=710549
 - http://4pda.ru/forum/index.php?showtopic=710549&st=3520#entry46898640
 - https://download.cyanogenmod.org/?type=nightly&device=i9300
 - https://download.cyanogenmod.org/?device=i9300
 - https://wiki.cyanogenmod.org/w/Google_Apps#Daownloads
-- https://wiki.cyanogenmod.org/w/Install_CM_for_i9300
 - https://wiki.cyanogenmod.org/w/I9300_Info
+
+
+### Включим рута на Cyanogenmod 13 (Android 6)
+
+- Settings » About phone » Tap seven times on Build number.
+- Go back to Settings main menu and now you can see Developer options
+- Now open Developer options
+- Look for Root access setting, and set it Apps and ADB or Apps only orADB only, as per your need.
+

@@ -180,6 +180,22 @@ git filter-branch –tree-filter 'rm cgi-bin/MyConfig.pm' HEAD Удалить ф
 
 submodule Позволяет добавлять посторонние репозитории в отдельную папку проекта. Подробности git help submodule Недостатки: 1. Команда git archive игнорирует субмодули 2. в рабочей копии после git checkout надо выполнять git submodule update –init
 
+Добавим подмодуль:
+
+git submodule add -b master git@github.com:andyceo/ansible-role-letsencrypt.git roles/andyceo.letsencrypt
+
+Затем:
+
+git submodule init
+
+Скачаем подмодуль:
+
+git submodule update
+
+Обновим все подмодули:
+
+git submodule foreach "(git checkout master; git pull; cd ..; git add '$path'; git commit -m 'Submodule Sync')"
+
 subtree История коммитов из внешнего проекта перенаправляется в подпапку с использованием стандартного механизма работы с внешними ветками. git remote add -f creocms /path/to/creocms git merge -s ours –no-commit creocms/master git read-tree –prefix=creocms/ -u creocms/master git commit -m «Merge creocms» Изменения из creocms вытягиваются командой: git pull -s subtree creocms master В каждой рабочей копии надо выполнять git remote add -f creocmms /path/to/creocms И в каждой новой ветке: git fetch creocms
 
 Источник: http://wiki.hasanov.ru/web-dev/git-help
