@@ -158,7 +158,7 @@
         sudo docker run -d --name gitlab-runner --restart always \
           -v /var/run/docker.sock:/var/run/docker.sock \
           -v /data/gitlab-runner/config:/etc/gitlab-runner \
-          gitlab/gitlab-runner:latest
+          gitlab/gitlab-runner:ubuntu-v1.1.3
           
     Еше можно установить раннер с помощью Ansible-роли [andyceo.docker](https://galaxy.ansible.com/andyceo/docker/): [Ansible Docker config](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example_containers.yml).
 
@@ -179,6 +179,8 @@
     Также, если в ваших файлах `.gitlab-ci.yml` используется какой-либо docker-образ для сборки, то надо указать executor'ом `docker`.
         
     Также, когда указываете образ по умолчанию, указывайте его вместе с тегом (версией), особенно если это ваш вручную собранный образ и у вас нет репозитория образов. Если не указать тег (версию), то executor будет пытаться найти `latest`, не найдет, пойдет на официальный Docker Hub, не найдет и там - и завершится с ошибкой.
+    
+    Еще момент. Ранее, при регистрации, в секции конфига раннера, относящейся к докеру, было прописано `priveleged = true`. Для раннера версии `ubuntu-v1.1.3`, после регистрации там оказывалось `priveleged = false`. Нужно руками поправить на ``priveleged = true` и рестартануть контейнер раннера: `sudo docker restart gitlab-runner`. Можно составить команду для регистрации раннера, в которой можно будет указать этот параметр.
      
 После этого, раннер сможет подхватывать задания и выполнять их. Вы должны увидеть статусы сборок в разделе **Builds** репозитория. Сборки происходят на каждый коммит. Тажке можно видеть текущие раннеры в админке, в соответствующем разделе админки [Runners](http://gitlab.example.com/admin/runners).
 
