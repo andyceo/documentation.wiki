@@ -117,6 +117,7 @@
 - [Введение в Riemann: мониторинг и анализ событий](https://habrahabr.ru/company/selectel/blog/281651/)
 - [Исследуем «Ревизор» Роскомнадзора](https://habrahabr.ru/post/282087/)
 - [PHP-Дайджест № 84 – интересные новости, материалы и инструменты (10 – 24 апреля 2016)](https://habrahabr.ru/company/zfort/blog/282331/)
+- [Пользовательский рейтинг устройств](http://www.userbenchmark.com/)
 
 
 ## Недвижимость
