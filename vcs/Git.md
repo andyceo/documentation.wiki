@@ -333,6 +333,14 @@ subtree История коммитов из внешнего проекта п�
 
 ## Разное
 
+Сервисы наподобие [Github](https://github.com/), [Bitbucket](https://bitbucket.org/):
+
+- Gitlab
+- [GitPrep](http://gitprep.yukikimoto.com/), [Opennet](http://www.opennet.ru/opennews/art.shtml?num=44431)
+- [Cogs](https://gogs.io/)
+- [GitBucket](https://gitbucket.github.io/gitbucket-news/)
+- gitolite
+
 ### Дополнительная информация на русском
 
   * [Git Wizardry](http://habrahabr.ru/blogs/Git/60347/) - !!!

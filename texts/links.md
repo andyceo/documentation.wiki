@@ -118,6 +118,7 @@
 - [Исследуем «Ревизор» Роскомнадзора](https://habrahabr.ru/post/282087/)
 - [PHP-Дайджест № 84 – интересные новости, материалы и инструменты (10 – 24 апреля 2016)](https://habrahabr.ru/company/zfort/blog/282331/)
 - [Пользовательский рейтинг устройств](http://www.userbenchmark.com/)
+- [Deprecated Linux networking commands and their replacements](https://dougvitale.wordpress.com/2011/12/21/deprecated-linux-networking-commands-and-their-replacements/)
 
 
 ## Недвижимость
