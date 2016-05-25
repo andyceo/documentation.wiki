@@ -119,8 +119,17 @@
 - [PHP-Дайджест № 84 – интересные новости, материалы и инструменты (10 – 24 апреля 2016)](https://habrahabr.ru/company/zfort/blog/282331/)
 - [Пользовательский рейтинг устройств](http://www.userbenchmark.com/)
 - [Deprecated Linux networking commands and their replacements](https://dougvitale.wordpress.com/2011/12/21/deprecated-linux-networking-commands-and-their-replacements/)
+- [Youtube Multi Downloader Online](http://youtubemultidownloader.com/index.html)
 
 
 ## Недвижимость
 
 - [Новостройки по Яндексу](https://realty.yandex.ru/newbuilding/map?rgid=741964&priceMax=6000000&utm_source=yandex_teaser&utm_medium=cpm&utm_medium=experiment&utm_campaign=newbuilding_mskmo&utm_content=blackhouse_kvartiri_v_kotorih&yclid=1118436553542601823&leftLongitude=37.33706567251662&topLatitude=55.81858686847343&rightLongitude=37.91384789907912&bottomLatitude=55.66150792489864)
+
+
+## Etherium
+
+- [Настройка ноды, кошелька и майнинга Эфириума (Ethereum) под Ubuntu x64 14.04.2](https://forum.bits.media/index.php?/blog/150/entry-356-nastroika-nody-koshelka-i-maininga-efiriuma-ethereum/)
+- [Майнинг Ethereum (Эфириум) видеокартой.](http://xalabuda.ru/article/mayning-ethereum-efirium-videokartoy)
+- [Как майнить Ethereum](http://itc.ua/blogs/kak-maynit-ethereum/)
+- [Пошаговая инструкция по майнингу Ethereum для чайников! (с картинками)](https://proxy.crushus.com/forum.bits.media/index.php?/topic/21222-poshagovaia-instruktciia-po-mainingu-ethereum-dlia-chainiko/page-1)
