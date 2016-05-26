@@ -120,6 +120,7 @@
 - [Пользовательский рейтинг устройств](http://www.userbenchmark.com/)
 - [Deprecated Linux networking commands and their replacements](https://dougvitale.wordpress.com/2011/12/21/deprecated-linux-networking-commands-and-their-replacements/)
 - [Youtube Multi Downloader Online](http://youtubemultidownloader.com/index.html)
+- [TrailDB - do more with your event data with less overhead](http://traildb.io/), [Opennet](http://www.opennet.ru/opennews/art.shtml?num=44487)
 
 
 ## Недвижимость
@@ -133,3 +134,7 @@
 - [Майнинг Ethereum (Эфириум) видеокартой.](http://xalabuda.ru/article/mayning-ethereum-efirium-videokartoy)
 - [Как майнить Ethereum](http://itc.ua/blogs/kak-maynit-ethereum/)
 - [Пошаговая инструкция по майнингу Ethereum для чайников! (с картинками)](https://proxy.crushus.com/forum.bits.media/index.php?/topic/21222-poshagovaia-instruktciia-po-mainingu-ethereum-dlia-chainiko/page-1)
+- http://ethereum.stackexchange.com/questions/111/how-to-mine-ether-on-gnu-linux
+- https://github.com/ethereum/go-ethereum/wiki/mining
+- https://2ch.hk/cc/res/125482.html
+- http://coin-lab.com/ethereum-glava-4-majning/
