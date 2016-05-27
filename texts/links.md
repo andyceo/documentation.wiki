@@ -138,3 +138,34 @@
 - https://github.com/ethereum/go-ethereum/wiki/mining
 - https://2ch.hk/cc/res/125482.html
 - http://coin-lab.com/ethereum-glava-4-majning/
+
+
+### Быстрая синхронизация с блокчейном
+
+If you are starting from the beginning, use: geth --fast --cache=1024 --jitvm
+
+If you already have some of the blockchain, use: geth --cache=1024 --jitvm
+
+Depending on your RAM, you can also try with higher values, like --cache=2048
+
+Ссылки:
+
+- https://github.com/ethereum/homestead-guide/blob/master/source/network/connecting-to-the-network.rst#using-geth
+- http://ethereum.stackexchange.com/questions/2853/ethereum-mining-after-fast-sync !!!
+- http://ethereum.stackexchange.com/questions/1161/what-is-geths-fast-sync-and-why-is-it-faster !!!
+
+
+### Запуск майнинга
+
+Эту команду можно использовать под ssh:
+
+    nohup geth --etherbase 0 --mine  2>> geth.log &
+
+Смотреть лог можно командой:
+
+    tail -f geth.log
+
+
+### Узнать баланс
+
+https://github.com/ethereum/go-ethereum/wiki/Managing-your-accounts
