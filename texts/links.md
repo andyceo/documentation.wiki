@@ -168,7 +168,13 @@
 
 Эту команду можно использовать под ssh:
 
-    nohup geth --etherbase 0 --mine  2>> geth.log &
+    nohup geth --etherbase 0 --mine 2>> geth.log &
+
+Также можно указать существующий аккаунт, на который будут начисляться эфиры:
+
+    nohup geth --etherbase "0xd987b8520bf72af9521d96e7b20089daf5d994d6" --mine 2>> geth.log &
+
+(see http://ethdocs.org/en/latest/mining.html)
 
 Смотреть лог можно командой:
 
