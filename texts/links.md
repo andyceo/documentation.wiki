@@ -142,11 +142,20 @@
 
 ### Быстрая синхронизация с блокчейном
 
-If you are starting from the beginning, use: geth --fast --cache=1024 --jitvm
+Если начинаете с самого начала, то:
 
-If you already have some of the blockchain, use: geth --cache=1024 --jitvm
+    geth --fast --cache=1024 --jitvm
 
-Depending on your RAM, you can also try with higher values, like --cache=2048
+Если у вас уже есть немного блокчейна:
+
+    geth --cache=1024 --jitvm
+
+Если у вас есть немного блокчейна, и вы хотите с самого начала быструю синхронизацию, то:
+
+    geth removedb
+    geth --fast --cache=1024 --jitvm
+    
+Размер кеша зависит от количества вашего RAM, если много, то пробуйте более большие значения, например --cache=2048.
 
 Ссылки:
 
