@@ -179,6 +179,10 @@
 Смотреть лог можно командой:
 
     tail -f geth.log
+    
+Майнинг на GPU:
+
+https://github.com/ethereum/homestead-guide/blob/master/source/mining.rst
 
 
 ### Узнать баланс
