@@ -90,3 +90,5 @@ hash_behaviour = merge
 - Отпинговать все известные хосты:
 
         ansible all -i hosts -m ping
+
+- [Ansible: Conditional role dependencies (September 10, 2015)](http://edunham.net/2015/09/10/ansible_conditional_role_dependencies.html)
