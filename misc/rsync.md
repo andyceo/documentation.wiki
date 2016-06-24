@@ -50,3 +50,4 @@
 - http://linux-notes.org/rezervnoe-kopirovanie-s-rsync-v-linux/
 - https://www.opennet.ru/cgi-bin/opennet/man.cgi?topic=rsync
 - https://help.ubuntu.com/community/rsync
+- [Настройка rsync-демона в debian/ubuntu. Debian/ubuntu rsync daemon.](https://debian.pro/1043)
