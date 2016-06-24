@@ -1,3 +1,5 @@
+На этой странице описываются различные подходы к бекапам.
+
 ## Dar Backup
 
   - Скрипт: https://github.com/andyceo/bash_scripts/blob/master/darbackup.sh
@@ -20,12 +22,6 @@
 * http://habrahabr.ru/blogs/sysadm/86526/ (bacula)
 * http://habrahabr.ru/blogs/sysadm/135291/ (bacula)
   
-Rsync:
-
-* [rsync](rsync)
-* http://zenon.sytes.net/rotation-backup/ (rsync)
-* http://habrahabr.ru/blogs/linux/51419/ (rsync)
-
 Скрипты для примера:
 
     ```bash
@@ -193,6 +189,21 @@ Rsync:
     fi
     ```
 
+## Rsync:
+
+* [rsync](rsync)
+* http://zenon.sytes.net/rotation-backup/ (rsync)
+* http://habrahabr.ru/blogs/linux/51419/ (rsync)
+* [Backup в Linux: настраиваем rsync-сервер](http://webhamster.ru/mytetrashare/index/mtb0/13480576060am0vu3db2)
+* [Backup в Linux: rsync-клиент](http://webhamster.ru/mytetrashare/index/mtb0/1348058039n5dabaye08)
+* [Backup в Linux: пишем скрипт (rsync)](http://webhamster.ru/mytetrashare/index/mtb0/1348058393fu0mdztxiu)
+
+
+## rsnapshot
+
+- [Rsnapshot — инкрементальное резервное копирование](http://webhamster.ru/mytetrashare/index/mtb0/1461805372w7pz6zkfjf) и все другие страницы про rsnapshot
+
+
 ## Backup Manager
 
 Установка:
@@ -205,6 +216,7 @@ Rsync:
  
 * [Краткая инструкция](http://wiki.enchtex.info/tools/archiving/backup-manager)
 * Хороший мануал по backup-manager практически на все случаи жизни: [Home office backup (abadr)](http://wiki.backup-manager.org/index.php/Usage_examples)
+
 
 ## Другие решения
 
