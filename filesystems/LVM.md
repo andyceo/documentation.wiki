@@ -102,6 +102,10 @@
     
           sudo umount /dev/hddlvg/lvdata
           sudo fsck -f /dev/hddlvg/lvdata
+
+    Создать файловую систему `ext4` без резервных блоков (по умолчанию используется 5% блоков для устранения фрагментации и резерва места для root) можно командой:
+
+          sudo mkfs.ext4 -m 0 /dev/hddlvg/lvdata
     
   * **lvextend** - почти то же самое, что `lvresize`.
     
