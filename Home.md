@@ -128,6 +128,7 @@
     * [WindowsXP](WindowsXP)
     * [Windows7](Windows7)
     * [Бекапы](Backups)
+    * [LDAP](LDAP)
     * [Misc](Misc)
     * [Trading](Trading)
     * [Cryptocurrencies](Cryptocurrencies)
