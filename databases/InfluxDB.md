@@ -66,7 +66,26 @@
     Connected to http://localhost:8086 version 0.9.2.1
     InfluxDB shell 0.9.2.1
     >
+    
+Или:
 
+    sudo docker run --rm --net docknet -it influxdb:1.0.0-beta2 influx -host influxdb
+    
+    
+### Краткие полезные команды CLI
+
+#### Управление базами данных
+
+- Показать базы данных: `SHOW DATABASES`
+- Использовать базу данных `mydb` в будущих запросах: `USE mydb`
+- Создать базу данных `mydb`: `CREATE DATABASE mydb`
+
+#### Управление пользователями
+
+- Показать всех пользователей и их привилегии: `SHOW USERS`
+- Создать пользователя-админа: `CREATE USER <username> WITH PASSWORD 'secret_password' WITH ALL PRIVILEGES`
+- Создать обычного пользователя: `CREATE USER <username> WITH PASSWORD '<password>'`
+- Удалить пользователя: `DROP USER <username>`
 
 ## Пример Ansible-команд для запуска InfluxDB
 
