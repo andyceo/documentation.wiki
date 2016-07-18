@@ -47,6 +47,10 @@
 
         sudo docker ps -a
 
+1. Показать все остановленные контейнеры:
+
+        sudo docker ps -a -f status=exited
+
 1. Показать образы:
 
         sudo docker images
@@ -127,6 +131,8 @@
 1. Посмотреть логи демона Docker в Ubuntu:
 
         sudo tail -f /var/log/upstart/docker.log
+
+Хорошая шпаргалка по командам Docker: https://github.com/wsargent/docker-cheat-sheet
 
 
 ## Манипуляции с файловой системой образа и контейнера
