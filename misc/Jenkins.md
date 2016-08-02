@@ -21,3 +21,44 @@
 ## Включение авторизации по LDAP
 
 @todo
+
+## Настройка SSH-slaves
+
+Нужно поднять контейнер, который может собирать проект.
+
+Затем, добавить новую ноду (jenkins-slave) в [список нод Jenkins](http://jenkins.example.com/computer/) (нода, на котором выполняется сам Дженкинс, называется master): см. https://wiki.jenkins-ci.org/display/JENKINS/Distributed+builds SSH-ключ можно не копировать, если используешь логин-пароль.
+
+
+## Дергаем задачу (она же билд, таск) удаленно
+
+Чтобы дернуть удаленно, понадобиться сделать POST-запрос с помощью CURL с токеном конкретного пользователя, т.е. задача будет выполняться из-под этого пользователя.
+
+1. Note your user API Token (from /user/USER/configure).
+2. Get your crumb:
+
+    Предварительно объявим переменные:
+        
+        $USER=root
+        $APITOKEN=abcdefg
+        SERVER=jenkins.example.com
+        
+    Запросим crumb так:
+
+        CRUMB=$(curl --user $USER:$APITOKEN http://$SERVER/crumbIssuer/api/xml?xpath=concat\(//crumbRequestField,%22:%22,//crumb\))
+
+    Или так:
+    
+        curl -s 'http://$USER:$APITOKEN@$SERVER/crumbIssuer/api/xml?xpath=concat(//crumbRequestField,":",//crumb)'
+
+    этот crumb - будет статичным, его можно передавать, чтобы дергать другие задачи
+    
+        curl -v --data "token=citilink.ru&GIT_TAG=v3.21.0" -H crumb:441fd843209bb0e6902ddb678171bc3e --user $USER:$APITOKEN http://$SERVER/job/myjob/buildWithParameters
+        
+    или:
+    
+        curl -X POST -H crumb:441fd843209bb0e6902ddb678171bc3e --user $USER:$APITOKEN http://$SERVER/job/myjob/buildWithParameters?token=citilink.ru&GIT_TAG=v3.21.0
+
+См.
+
+- https://wiki.jenkins-ci.org/display/JENKINS/Remote+access+API
+- https://wiki.jenkins-ci.org/display/JENKINS/Parameterized+Build
