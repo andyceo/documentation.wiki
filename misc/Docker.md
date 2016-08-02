@@ -323,6 +323,10 @@
 
 Для работы с реестром с помощью этого API, можете попробовать этот скрипт: [docker-registry-manager.sh](https://github.com/andyceo/bash_scripts/blob/master/docker/docker-registry-manager.sh)
 
+Для того, чтобы физически удалить ненужные образы, нужно периодически на хост-машине запускать сборщик мусора (это не делается автоматически):
+
+        sudo docker exec registry /bin/registry garbage-collect /etc/docker/registry/config.yml
+
 
 #### Очистка всего реестра
 
