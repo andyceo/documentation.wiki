@@ -134,6 +134,14 @@
 
 Хорошая шпаргалка по командам Docker: https://github.com/wsargent/docker-cheat-sheet
 
+1. Посмотреть список процессов в контейнере:
+
+        sudo docker top CONTAINER_NAME
+
+    Также, можно выяснить, в каком из контейнеров выполняется процесс с id = 21030:
+
+        for i in `sudo docker ps -q`; do echo $i && sudo docker top $i | grep 21030 -C 10 ; done
+
 
 ## Манипуляции с файловой системой образа и контейнера
 
