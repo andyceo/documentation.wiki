@@ -251,3 +251,7 @@ CustomBlock.php
     - notExists(SelectInterface $select) - Sets a condition that the specified subquery returns no values.
     - andConditionGroup()
     - orConditionGroup()
+
+## Тесты
+
+- https://www.drupal.org/node/2116263
