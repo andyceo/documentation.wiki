@@ -62,3 +62,10 @@
 
 - https://wiki.jenkins-ci.org/display/JENKINS/Remote+access+API
 - https://wiki.jenkins-ci.org/display/JENKINS/Parameterized+Build
+
+
+## Нвстраиваем задачу чтобы она дергалась только по тегу
+
+- Репозиторий: Git
+- Refspec: +refs/tags/*:refs/remotes/origin/tags/*
+- Branches to build: origin/tags/*
