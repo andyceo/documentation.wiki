@@ -109,6 +109,10 @@
 * Баг-трекеры
     * [Mantis](Mantis)
     * [Redmine](Redmine)
+* [Cryptocurrencies](Cryptocurrencies)
+    * [Etherium](Etherium)
+    * [Waves](Waves)
+
 * Разное
     * [SSL](SSL)
     * [Dropbox](wiki/Dropbox)
@@ -131,6 +135,5 @@
     * [LDAP](LDAP)
     * [Misc](Misc)
     * [Trading](Trading)
-    * [Cryptocurrencies](Cryptocurrencies)
     * [DLNA](DLNA)
     * [rsync](rsync)
