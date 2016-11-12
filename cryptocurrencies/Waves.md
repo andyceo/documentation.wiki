@@ -13,3 +13,12 @@
 5. Реализовать на своем сайте прием активов и тот товар/услугу, которую получит пользователь, перечислив нам актив.
 
 6. 
+
+
+## Различные ресурсы
+
+- [Waves](https://wavesplatform.com/): основной сайт платформы **Waves**.
+- [Github](https://github.com/wavesplatform): гитхаб разработчиков **Waves**.
+- [Docker hub](https://hub.docker.com/r/wavesplatform): Образ `waves-testnet` - это образ с нодой сети **Waves**, а образ `docker-build-waves-testnet` - это образ-сборщик ноды.
+- [Testnet Nodes](http://testnet.wavesexplorer.com/nodes): список тестовых нод сети **Waves**. Можно выбрать любую ноду, вбить ее IP в браузер и получить доступ к API. Пример ссылки на тестовую ноду: `http://52.28.66.217:6869`
+- [emcSSL](https://www.drupal.org/node/2529284/): модуль для авторизация на Drupal через сеть **Emercoin**.
