@@ -6,13 +6,54 @@
 
 2. Далее, нужно попросить кого-нибудь перечислить на ваш новый кошелек немного денег, waves. Они нужны для того, чтобы начать экспериментирование с системой, т.к. выпуск активов (asset), их перечисление на другие кошельки требуют комиссии (обычно 10^-4).
 
-3. Далее, нужно выпустить ассеты (issue).
+3. Далее, нужно выпустить ассеты (issue). Создадим правильный json:
 
-4. Перечислить (или продать) их третьим лицам
+        {
+          "name": "My Asset Name",
+          "quantity": 1000000000000000,
+          "description": "My Asset Description",
+          "sender": "my_address",
+          "decimals": 8,
+          "reissuable": false,
+          "fee": 1000000000
+        }
+        
+    Комиссия `fee` задается в wavelets, `quantity` - количество wavelets, а `decimals` - это количество знаков после запятой. Выпускается командой:
+     
+        curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' -d '{ \ 
+           "name": "Holonut", \ 
+           "quantity": 1000000000000000, \ 
+           "description": "Holonut network", \ 
+           "sender": "3N5LA4aaw4hrSGq5w1xMXsryXxB7s7WHFwp", \ 
+           "decimals": 8, \ 
+           "reissuable": false, \ 
+           "fee": 1000000000 \ 
+         } \ 
+         ' 'http://localhost:6869/assets/issue'
+         
+    Проверим, что актив был создан, проверив баланс создавающего кошелька:
+    
+        curl -X GET --header 'Accept: application/json' 'http://localhost:6869/assets/balance/3N5LA4aaw4hrSGq5w1xMXsryXxB7s7WHFwp'
+        
+    Просто проверить баланс (Waves) любого кошелька можно так:
+    
+        curl -X GET --header 'Accept: application/json' 'http://localhost:6869/addresses/balance/3NAf58V1VT7zF2PudxjMQjJbXgBM8idqAWi'
+
+4. Перечислить (или продать) их третьим лицам:
+
+        curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' -d '{ \ 
+           "recipient": "3NAf58V1VT7zF2PudxjMQjJbXgBM8idqAWi", \ 
+           "assetIdOpt": "8kpmPAy1pjyy16iaNMENvKYyFzfFvaFGBLTBC5nAvvba", \ 
+           "feeAsset": "", \ 
+           "feeAmount": 1, \ 
+           "amount": 10, \ 
+           "attachment": "hello", \ 
+           "sender": "3N5LA4aaw4hrSGq5w1xMXsryXxB7s7WHFwp" \ 
+         }' 'http://localhost:6869/assets/transfer'
 
 5. Реализовать на своем сайте прием активов и тот товар/услугу, которую получит пользователь, перечислив нам актив.
 
-6. 
+6. df
 
 
 ## Различные ресурсы
