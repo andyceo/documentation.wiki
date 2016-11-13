@@ -41,19 +41,11 @@
 
 4. Перечислить (или продать) их третьим лицам:
 
-        curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' -d '{ \ 
-           "recipient": "3NAf58V1VT7zF2PudxjMQjJbXgBM8idqAWi", \ 
-           "assetIdOpt": "8kpmPAy1pjyy16iaNMENvKYyFzfFvaFGBLTBC5nAvvba", \ 
-           "feeAsset": "", \ 
-           "feeAmount": 1, \ 
-           "amount": 10, \ 
-           "attachment": "hello", \ 
-           "sender": "3N5LA4aaw4hrSGq5w1xMXsryXxB7s7WHFwp" \ 
-         }' 'http://localhost:6869/assets/transfer'
+        curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' -d '{"recipient": "3NAf58V1VT7zF2PudxjMQjJbXgBM8idqAWi","assetIdOpt": "8kpmPAy1pjyy16iaNMENvKYyFzfFvaFGBLTBC5nAvvba","feeAsset": null,"feeAmount": 10000000,"amount": 100000000,"attachment": "3N5LA4aaw4hrSGq5w1xMXsryXxB7s7WHFwp","sender": "3N5LA4aaw4hrSGq5w1xMXsryXxB7s7WHFwp"}' 'http://localhost:6869/assets/transfer'
 
 5. Реализовать на своем сайте прием активов и тот товар/услугу, которую получит пользователь, перечислив нам актив.
 
-6. df
+6. Profit!
 
 
 ## Различные ресурсы
