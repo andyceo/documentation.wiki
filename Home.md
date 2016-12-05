@@ -71,6 +71,7 @@
     * [iptables](iptables)
     * [tcpdump](tcpdump)
     * [Fail2ban](Fail2ban)
+    * [Tor](Tor)
 * Мониторинг
     * [Monit](Monit)
     * webmin
