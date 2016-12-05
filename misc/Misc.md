@@ -7,6 +7,8 @@
         
         sudo aptitude install imagemagick
         convert -quality 100 input_file.pdf output_file.png
+        
+    А также можно рассмотреть `wkhtmltopdf` и [`athenapdf`](http://www.athenapdf.com/)
 
 ## host and hostname
 
