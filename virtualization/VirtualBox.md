@@ -7,8 +7,8 @@
 ## Оптимизация Windows XP для выполнения в среде виртуальной машины:
 
 - http://mirspo.narod.ru/OptimizingXP.html
-  
-  
+
+
 ## Автозапуск виртуальной машины в Windows
 
 Добавить .bat-файл в эту папку: 
@@ -37,3 +37,13 @@
 Или другой диапазон (его использует Docker, т.к. в Windows Docker отсутствует, то можем смело использовать)s:
 
     "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" modifyvm MYVM --natnet1 "172.23.24/24"
+
+
+## Полезные команды
+
+- `VBoxManage showvminfo` - показать информацию о виртуальной машине
+- `VBoxManage guestproperty get "minikube" "/VirtualBox/GuestInfo/Net/0/V4/IP"` - показать IP. `VBoxManage guestproperty get "minikube" "/VirtualBox/GuestInfo/Net/0/V4/IP" | awk '{ print $2 }'` - вывести только IP. Взять Bridged IP address:
+ 
+        VBoxManage guestproperty enumerate {`VBoxManage list runningvms | grep minikube | awk -F"{" '{print $2}'` | grep IP | awk -F"," '{print $2}' | awk '{print $2}'
+
+- `` to be continued

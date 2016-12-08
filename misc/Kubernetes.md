@@ -31,6 +31,18 @@
 ### Установка кластера
     
     minikube start
+    
+Если нужно запустить это из-под Windows, то сначала нужно задать соответствующие переменные окружения:
+
+    minikube start --docker-env HTTP_PROXY=http://$YOURPROXY:PORT --docker-env HTTPS_PROXY=https://$YOURPROXY:PORT
+    
+Если вы перед этим прокинуди SOCKS-прокси через ssh, то делаем так:
+
+    minikube start --docker-env HTTP_PROXY=http://127.0.0.1:4444 --docker-env HTTPS_PROXY=https://127.0.0.1:4444
+    
+Или можно подменить URL c ISO-образом:
+
+    minikube start --iso-url http://example.com/minikube-0.7.iso
    
 Эта команда поставит VirtualBox, скачает образ minikube и запустит виртуальную машину с ней. Убедимся в этом:
    
