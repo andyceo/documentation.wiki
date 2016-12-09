@@ -16,7 +16,13 @@
 
     minikube version
 
-    
+Или нужно установить так:
+
+    curl -Lo minikube https://storage.googleapis.com/minikube/releases/v0.13.1/minikube-linux-amd64 && chmod +x minikube && sudo mv minikube /usr/local/bin/
+
+Подробные инструкции по установке можно найти тут: https://github.com/kubernetes/minikube/releases
+
+
 ### Установка kubectl
     
 Поставим утилиту kubectl:

@@ -1,3 +1,7 @@
+## Установка VirtualBox на сервер в headless режиме
+
+    sudo aptitude install virtualbox --without-recommends
+
 ## Управление виртуальными машинами VirtualBox из консоли
 
 - http://igorka.com.ua/2010-05-27/zapuskaem-virtualbox-iz-komandnoj-stroki/
@@ -41,9 +45,12 @@
 
 ## Полезные команды
 
+- `VBoxManage list vms` - показывает список всех виртуальных машин
+- `VBoxManage list runningvms` - показывает список всех работающих виртуальных машин
 - `VBoxManage showvminfo` - показать информацию о виртуальной машине
+- `VBoxManage startvm "WindowsXP" --type headless` - запустить виртуальную машину в headless-режиме.
+- `VBoxManage controlvm "WindowsXP" poweroff` - выключить виртуальную машину
+- `VBoxManage unregistervm minikube -delete` - удалить виртуальную машину со всеми потрохами (сначала надо выключить)
 - `VBoxManage guestproperty get "minikube" "/VirtualBox/GuestInfo/Net/0/V4/IP"` - показать IP. `VBoxManage guestproperty get "minikube" "/VirtualBox/GuestInfo/Net/0/V4/IP" | awk '{ print $2 }'` - вывести только IP. Взять Bridged IP address:
  
         VBoxManage guestproperty enumerate {`VBoxManage list runningvms | grep minikube | awk -F"{" '{print $2}'` | grep IP | awk -F"," '{print $2}' | awk '{print $2}'
-
-- `` to be continued
