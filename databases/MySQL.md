@@ -56,6 +56,10 @@
 
     mysqldump -u root -p mydatabase > mydatabase.sql
     
+Сделать консистентный дамп, если у вас в базе используется движок InnoDB и база большая, и одновременно запаковать дамп ([больше информации](http://dev.mysql.com/doc/refman/5.7/en/mysqldump.html#option_mysqldump_single-transaction)):
+
+    mysqldump --single-transaction --quick -u root -p mydatabase | gzip > mydatabase.sql.gz
+    
 Сделать дамп только структуры таблиц, без данных:
 
     mysqldump --no-data -u root -p mydatabase > mydatabase.sql
