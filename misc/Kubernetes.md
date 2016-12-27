@@ -5,6 +5,8 @@
 
 ### Установка minikube
 
+Выбираем последний релиз: https://github.com/kubernetes/minikube/releases
+
     wget https://github.com/kubernetes/minikube/releases/download/v0.13.0/minikube_0.13-0.deb
     sudo dpkg -i minikube_0.13-0.deb
 
@@ -23,18 +25,46 @@
 Подробные инструкции по установке можно найти тут: https://github.com/kubernetes/minikube/releases
 
 
+#### Установка minikube на Windows
+
+Скачать файл `minikube-linux-amd64`, переименовать в `minikube.exe` и положить в папку `C:\Windows`
+
+
 ### Установка kubectl
     
 Поставим утилиту kubectl:
 
     curl -Lo kubectl https://storage.googleapis.com/kubernetes-release/release/v1.4.5/bin/linux/amd64/kubectl && chmod +x kubectl && sudo mv kubectl /usr/local/bin/
+    
+Так предлагают установить `kubectl` с [официального сайта](http://kubernetes.io/docs/user-guide/prereqs/)
+
+    curl -LO https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt)/bin/linux/amd64/kubectl
 
 Посмотрим версию minikube:
 
     kubectl version
 
+
+#### Установка kubectl на Windows
     
+- Сначала нужно узнать актуальную версию, это можно сделать так:
+
+    curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt
+
+- Потом скачаем актуальную версию файла:
+
+    http://storage.googleapis.com/kubernetes-release/release/{VERSION}/bin/windows/amd64/kubectl.exe
+
+- Файл `kubectl.exe` нужно положить в папку `C:\Windows`
+
+
 ### Установка кластера
+
+Посмотрим, какие релизы кубернетеса есть:
+
+    minikube get-k8s-versions
+    
+Начнем установку кластера:
     
     minikube start
     
@@ -207,3 +237,19 @@
     kubectl get services
     
 покажет, что сервиса больше нет.
+
+
+### Установка кластера под Windows
+
+Посмотрим доступные версии Kubernetes:
+
+    minikube get-k8s-versions
+    
+Установим, явно задав версию:
+
+    minikube.exe start --kubernetes-version="v1.5.1" --vm-driver="virtualbox" --show-libmachine-logs --alsologtostderr
+
+
+## Ссылки
+
+- [Tutorial : Getting Started with Kubernetes on your Windows Laptop with Minikube](https://rominirani.com/tutorial-getting-started-with-kubernetes-on-your-windows-laptop-with-minikube-3269b54a226#.orx7k9a6k)
