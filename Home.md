@@ -113,7 +113,8 @@
 * [Cryptocurrencies](Cryptocurrencies)
     * [Etherium](Etherium)
     * [Waves](Waves)
-
+* Кластеры
+    * [Kubernetes](Kubernetes)
 * Разное
     * [SSL](SSL)
     * [Dropbox](wiki/Dropbox)
@@ -138,4 +139,3 @@
     * [Trading](Trading)
     * [DLNA](DLNA)
     * [rsync](rsync)
-    * [Kubernetes](Kubernetes)
