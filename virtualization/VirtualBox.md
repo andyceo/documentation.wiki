@@ -54,3 +54,4 @@
 - `VBoxManage guestproperty get "minikube" "/VirtualBox/GuestInfo/Net/0/V4/IP"` - показать IP. `VBoxManage guestproperty get "minikube" "/VirtualBox/GuestInfo/Net/0/V4/IP" | awk '{ print $2 }'` - вывести только IP. Взять Bridged IP address:
  
         VBoxManage guestproperty enumerate {`VBoxManage list runningvms | grep minikube | awk -F"{" '{print $2}'` | grep IP | awk -F"," '{print $2}' | awk '{print $2}'
+- `VBoxManage modifyvm "VM name" --natdnshostresolver1 on` - позволяет гостевой системе использовать хостовую службу DNS. Все DNS-запросы гостевой системы перехватываются и резолвятся используя хостовый DNS API, вместо того, чтобы подключать гостевую ОС к внешним DNS-серверам, используя `--netdnsproxy1 on`.

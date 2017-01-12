@@ -115,6 +115,7 @@
     * [Waves](Waves)
 * Кластеры
     * [Kubernetes](Kubernetes)
+    * [KubernetesArchitecture](Kubernetes Architecture)
 * Разное
     * [SSL](SSL)
     * [Dropbox](wiki/Dropbox)
