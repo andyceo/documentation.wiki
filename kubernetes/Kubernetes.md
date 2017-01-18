@@ -29,19 +29,23 @@
 
 #### Установка minikube на Windows
 
-Скачать файл `minikube-linux-amd64.exe`, переименовать в `minikube.exe` и положить в папку `C:\Windows`. Но если установить minikube таким способом, то мы получим ошибку при попытке запустить кластер `minikube start`:
+Выбираем последний релиз: https://github.com/kubernetes/minikube/releases
+
+Скачаем Windows-инсталлер `minikube-installer.exe` запустим и установим `minikube`. Далее, следуя нижеприведенным инструкциям в разделе **становка kubectl**, установим утилиту `kubectl` в папку, куда установлен `minikube`: `C:\Program Files (x86)\Kubernetes\Minikube\kubectl.exe`.
+
+Если скачать файл `minikube-linux-amd64.exe`, переименовать в `minikube.exe` и положить в папку `C:\Windows`. Но если установить minikube таким способом, то мы получим ошибку при попытке запустить кластер `minikube start`:
 
     Error starting host: Error creating new host: Driver "virtualbox" not found. Do you have the plugin binary accessible in your PATH?.
-    
-Поэтому скачаем Windows-инсталлер `minikube-installer.exe` запустим и установим `minikube`. Далее, следуя нижеприведенным инструкциям в разделе **становка kubectl**, установим утилиту `kubectl` в папку, куда установлен `minikube`: `C:\Program Files (x86)\Kubernetes\Minikube\kubectl.exe`.
+
+Это было верно для версии minikube 0.14. Поэтому ставим minikube из инсталлера.
 
 
 ### Установка kubectl
-    
+
 Поставим утилиту kubectl:
 
     curl -Lo kubectl https://storage.googleapis.com/kubernetes-release/release/v1.4.5/bin/linux/amd64/kubectl && chmod +x kubectl && sudo mv kubectl /usr/local/bin/
-    
+
 Так предлагают установить `kubectl` с [официального сайта](http://kubernetes.io/docs/user-guide/prereqs/)
 
     curl -LO https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt)/bin/linux/amd64/kubectl
@@ -52,14 +56,12 @@
 
 
 #### Установка kubectl на Windows
-    
+
 - Сначала нужно узнать актуальную версию, это можно сделать так:
 
-    curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt
+        curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt
 
-- Потом скачаем актуальную версию файла:
-
-    http://storage.googleapis.com/kubernetes-release/release/{VERSION}/bin/windows/amd64/kubectl.exe
+- Потом скачаем актуальную версию файла: http://storage.googleapis.com/kubernetes-release/release/{VERSION}/bin/windows/amd64/kubectl.exe
 
 - Файл `kubectl.exe` нужно положить в папку `C:\Windows`
 
@@ -69,42 +71,42 @@
 Посмотрим, какие релизы кубернетеса есть:
 
     minikube get-k8s-versions
-    
+
 Начнем установку кластера:
-    
+
     minikube start
-    
+
 Если нужно запустить это из-под Windows, то сначала нужно задать соответствующие переменные окружения:
 
     minikube start --docker-env HTTP_PROXY=http://$YOURPROXY:PORT --docker-env HTTPS_PROXY=https://$YOURPROXY:PORT
-    
+
 Если вы перед этим прокинуди SOCKS-прокси через ssh, то делаем так:
 
     minikube start --docker-env HTTP_PROXY=http://127.0.0.1:4444 --docker-env HTTPS_PROXY=https://127.0.0.1:4444
-    
+
 Или можно подменить URL c ISO-образом:
 
     minikube start --iso-url http://example.com/minikube-0.7.iso
-   
+
 Эта команда поставит VirtualBox, скачает образ minikube и запустит виртуальную машину с ней. Убедимся в этом:
-   
+
     VBoxManage list vms
     VBoxManage list runningvms
-    
+
 Если кластер успешно запустился, то можно открыть в браузере панель управления (дэшбоард) Kubernetes:
 
     minikube dashboard
-   
+
 Посмотрим версию kubectl:
 
     kubectl version
-    
+
 Команда выведет версию как клиента (самой утилиты kubectl), так и сервера (видимо, утилиты kubelet, которая крутится внутри виртуальной машины)
 
 Выведет информацию о кластере:
 
     kubectl cluster-info
-    
+
 Получим:
 
     Kubernetes master is running at https://192.168.99.100:8443
@@ -466,10 +468,23 @@
 Посмотрим доступные версии Kubernetes:
 
     minikube get-k8s-versions
-    
+
 Установим, явно задав версию:
 
     minikube.exe start --kubernetes-version="v1.5.1" --vm-driver="virtualbox" --show-libmachine-logs --alsologtostderr
+
+
+### Удаление кластера в Windows
+
+Сначала остановим кластер:
+
+    minikube stop
+
+Затем удалим:
+
+    minikube delete
+
+Затем можно либо удалить утилиту `minikube` через удаление в списке программ, либо скачать инсталлер новой версии и переустановить новую версию. Если принято решение удалить, не забудьте удалить `kubectl`. Если переставить, то после новой установки minikube может понадобиться удалить 
 
 
 ## Ссылки
