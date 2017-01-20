@@ -20,11 +20,11 @@
     C:\Users\MYUSERNAME\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup
 
 Содержащий следующий вызов:
-    
+
     "C:\Program Files\Oracle\VirtualBox\VBoxHeadless.exe" -startvm "MYVM"
-    
+
 Или (следующий вызов можно использовать из командной строки, он отпустит терминал):
-    
+
     "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" startvm "MYVM" --type headless
 
 
@@ -33,11 +33,11 @@
 По умолчанию, VirtualBox задает подсеть для своих виртуальных машин за NAT как `10.0.2.0/24`. Сменим:
 
     VBoxManage modifyvm MYVM --natnet1 "192.168/16"
-    
+
 Если программа VBoxManage не находится, то нужно указать полный путь:
 
     "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" modifyvm MYVM --natnet1 "192.168/16"
-    
+
 Или другой диапазон (его использует Docker, т.к. в Windows Docker отсутствует, то можем смело использовать)s:
 
     "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" modifyvm MYVM --natnet1 "172.23.24/24"

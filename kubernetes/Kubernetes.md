@@ -42,9 +42,13 @@
 
 ### Установка kubectl
 
+Сначала нужно узнать актуальную версию, это можно сделать так:
+
+        curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt
+
 Поставим утилиту kubectl:
 
-    curl -Lo kubectl https://storage.googleapis.com/kubernetes-release/release/v1.4.5/bin/linux/amd64/kubectl && chmod +x kubectl && sudo mv kubectl /usr/local/bin/
+    curl -Lo kubectl https://storage.googleapis.com/kubernetes-release/release/{VERSION}/bin/linux/amd64/kubectl && chmod +x kubectl && sudo mv kubectl /usr/local/bin/
 
 Так предлагают установить `kubectl` с [официального сайта](http://kubernetes.io/docs/user-guide/prereqs/)
 
