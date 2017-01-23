@@ -19,9 +19,10 @@
   
 - установленный VirtualBox с Extension Pack (обязательно иначе не будет работать загрузка по сети iPXE)
 - 8 ГБ ОЗУ
+
+### Предварительные настройки сети и создание виртуальных машин 
   
-  0. Настройка виртуальной машины
-  0.1. Настройка сети
+#### Создание и настройка NAT-сети VirtualBox
   
   В VirtulaBox заходим: Файл --> Настройки --> Сеть --> "Добавить новую NAT сеть" и задаём следующие настройки:
   
@@ -36,9 +37,8 @@
   ssh boot	TCP	127.0.0.1	22	10.0.2.15	22
   https node1	TCP	127.0.0.1	443	10.0.2.21	443
   dashboard proxy boot	TCP	127.0.0.1	8001	10.0.2.15	8001
-  
-  
-  0.2. Создание ноды-загрузчика
+    
+#### Создание ноды-загрузчика
   
   Создаём новую виртуальную машину.
   
@@ -60,7 +60,7 @@
       
 Более подробно про настроку сети в Ubuntu можно почитать [здесь](http://help.ubuntu.ru/wiki/%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0_%D1%81%D0%B5%D1%82%D0%B8_%D0%B2%D1%80%D1%83%D1%87%D0%BD%D1%83%D1%8E).
   
-  0.3. Создаём 3 ноды, которые будут грузится по iPXE
+#### Создаём 3 ноды, которые будут грузится по iPXE
   
   Это действие нужно проделать для каждой из машин в диапазоне 1-3.
   
@@ -74,8 +74,9 @@
       Настройки сети --> Адаптер 1 --> Тип подключения "Сеть NAT"; Имя "Kubernetes".
       Система --> Порядок загрузки: Оставляем включенной только "Сеть"
   
-  
-  1. Настройка ноды-загрузчика (boot)
+### Разворачивание кластера Kubernetes
+
+#### Настройка ноды-загрузчика (boot)
   
   Официальная документация: https://github.com/coreos/coreos-baremetal/blob/master/Documentation/getting-started-docker.md
   
@@ -129,29 +130,26 @@
   address=/node2.example.com/10.0.2.22
   address=/node3.example.com/10.0.2.23
   address=/cluster.example.com/10.0.2.21
-  
-  
-  MAC-адреса в опциях "dhcp-host=..." нужно заменить на те что указаны в настройках виртуальных машин: node1, node2, node3.
-  
-  
-  В одном окне терминала запускаем matchbox (API-бэкенд для ignition):
-  
-  docker pull quay.io/coreos/matchbox:latest
-  docker run -p 8080:8080 --rm -v $PWD/examples:/var/lib/matchbox:Z -v $PWD/examples/groups/k8s:/var/lib/matchbox/groups:Z quay.io/coreos/matchbox:latest -address=0.0.0.0:8080 -log-level=debug
-  
-  
-  В файлах:
-  
-  examples/groups/k8s/node{N}.json
-  
-  Нужно изменить MAC-адреса на те что указаны в настройках виртуальных машин: node1, node2, node3.
-  
-  
-  В другом окне терминала запускаем dnsmasq (реализующий DHCP/DNS/TFTP):
-  
-  docker run --rm --name dnsmasq --cap-add=NET_ADMIN --net=host -v $PWD/contrib/dnsmasq/docker0.conf:/etc/dnsmasq.conf:Z quay.io/coreos/dnsmasq -d
-  
-  
+
+MAC-адреса в опциях `dhcp-host=...` нужно заменить на те что указаны в настройках виртуальных машин: `node1`, `node2`, `node3`.
+
+В одном окне терминала запускаем matchbox (API-бэкенд для ignition):
+
+    docker pull quay.io/coreos/matchbox:latest
+    docker run -p 8080:8080 -v --restart always $PWD/examples:/var/lib/matchbox:Z -v $PWD/examples/groups/k8s:/var/lib/matchbox/groups:Z quay.io/coreos/matchbox:latest -address=0.0.0.0:8080 -log-level=debug
+
+В файлах:
+
+    examples/groups/k8s/node{N}.json
+
+Нужно изменить MAC-адреса на те что указаны в настройках виртуальных машин: node1, node2, node3.
+
+
+В другом окне терминала запускаем dnsmasq (реализующий DHCP/DNS/TFTP):
+
+    docker run --name dnsmasq --restart always --cap-add=NET_ADMIN --net=host -v $PWD/contrib/dnsmasq/docker0.conf:/etc/dnsmasq.conf:Z quay.io/coreos/dnsmasq -d
+
+
   2. Запуск и тестирование
   
   Запускаем виртуальные машины: node1, node2, node3. Они должны загрузиться по сети.
