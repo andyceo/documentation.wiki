@@ -1,0 +1,31 @@
+---
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  name: drupal
+  labels:
+    app: drupal
+spec:
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: drupal
+        tier: frontend
+    spec:
+      containers:
+      - image: drupal:8.2.5-apache
+        name: drupal
+        env:
+        - name: WORDPRESS_DB_HOST
+          value: mysql
+        - name: WORDPRESS_DB_NAME
+          value: drupal
+        - name: WORDPRESS_DB_USER
+          value: drupal
+        - name: WORDPRESS_DB_PASSWORD
+          value: 123qwe
+        ports:
+        - containerPort: 80
+          name: drupal
