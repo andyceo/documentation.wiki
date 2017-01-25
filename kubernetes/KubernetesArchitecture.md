@@ -480,3 +480,11 @@ AVAILABLE (доступное) состояние показывает, скол
 Прочитаем в переменную `POD_NAME` имя Pod, в чьем имени есть `example`:
 
     export POD_NAME=$(kubectl get pods -o go-template --template '{{range .items}}{{.metadata.name}}{{"\n"}}{{end}}' | grep example)
+
+Прочитаем какой-либо существующий ресурс Kubernetes в yaml-файл:
+
+    kubectl get -o yaml > example.yaml deployments/example
+
+Создадим Deployment из файла:
+
+    kubectl create -f /tmp/example.yaml
