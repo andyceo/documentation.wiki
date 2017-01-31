@@ -40,6 +40,7 @@
     * [Proftpd](wiki/Proftpd)
 * Базы данных и поиск, индексация
     * [MySQL](wiki/MySQL)
+    * [MongoDB](MongoDB)
     * [SQLite](wiki/SQLite)
     * [phpMyAdmin](wiki/phpMyAdmin)
     * [Sphinx](wiki/Sphinx)
