@@ -215,6 +215,10 @@
 
     sudo rsnapshot-diff -H -v /rsnapshot/alpha.0 /rsnapshot/alpha.1
 
+Посмотреть разницу с помощью `rsync` (учитывает жесткие ссылки на файлы, но не показывает занятое место в случае наличия различий):
+
+    sudo rsync -aHin dir2/ dir1 2>&1 | grep -v '^\.d'
+
 ## Backup Manager
 
 Установка:
