@@ -203,6 +203,17 @@
 
 - [Rsnapshot — инкрементальное резервное копирование](http://webhamster.ru/mytetrashare/index/mtb0/1461805372w7pz6zkfjf) и все другие страницы про rsnapshot
 
+Посмотреть занятое бекапами место:
+
+    sudo rsnapshot du
+    
+Посмотреть логи создания бекапа:
+
+    sudo tail -f /var/log/rsnapshot.log
+    
+Посмотреть разницу между двумя созданными бекапами, с выводом чисел в человеколюбивом формате и списком изменившихся файлов:
+
+    sudo rsnapshot-diff -H -v /rsnapshot/alpha.0 /rsnapshot/alpha.1
 
 ## Backup Manager
 
