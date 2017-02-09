@@ -29,3 +29,32 @@
 
     cat out.csv | iconv -fcp866
     
+## Запросы и просмотр схемы
+
+### Посмотреть список всех таблиц
+
+    select * from sqlite_master where type = 'table'
+
+Также можно в консоли просто написать `.tables`, что сделает неявный запрос к `sqlite_master`.
+
+### Создать таблицу
+
+Создать таблицу с полем `id` в качестве первичного ключа и строковыми полями:
+
+CREATE TABLE contacts (
+ contact_id integer PRIMARY KEY,
+ first_name text NOT NULL,
+ last_name text NOT NULL,
+ email text NOT NULL UNIQUE,
+ phone text NOT NULL UNIQUE
+);
+
+Общая схема таких запросов:
+
+    CREATE TABLE [IF NOT EXISTS] [schema_name].table_name (
+ column_1 data_type PRIMARY KEY,
+   column_2 data_type NOT NULL,
+ column_3 data_type DEFAULT 0,
+ table_constraint
+) [WITHOUT ROWID];
+
