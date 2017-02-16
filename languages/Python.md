@@ -37,3 +37,19 @@
 * http://pypi.python.org/pypi/marketwizard (оно же http://marketwizard.algomarkets.ru/moin.wsgi/MarketWizard, http://marketwizard.algomarkets.ru/moin.wsgi/%D0%A3%D1%87%D0%B5%D0%B1%D0%BD%D0%B8%D0%BA, также: http://www.ux.ua/a1493/?nt=102, http://www.linuxformat.ru/free-projects/marketwizard.phtml)
 * http://sourceforge.net/projects/itrade/
 * http://ta-lib.org/hdr_lnk.html
+
+### Удаленный блокнот IPython Notebooks
+
+На удаленной машине:
+
+    ipython notebook --no-browser --port=8889
+
+На локальной машине:
+
+    ssh -N -f -L localhost:8888:localhost:8889 remote_user@remote_host
+
+В браузере на локальной машине:
+
+    http://localhost:8888/
+
+[Remote Access to IPython Notebooks via SSH](https://coderwall.com/p/ohk6cg/remote-access-to-ipython-notebooks-via-ssh)
