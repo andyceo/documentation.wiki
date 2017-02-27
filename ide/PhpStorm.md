@@ -59,6 +59,7 @@
 * [Делаем Git Bash в качестве терминала в PhpStorm в Windows](http://bobsguides.com/blog.html/2014/10/23/git-bash-inside-phpstorm/)
 * Сервер лицензий: http://idea.qinxi1992.cn
 * локальный сервак активации сделан под винду только: http://blog.lanyus.com/archives/174.html
+* [Configuring PHPStorm (on Drupal.org)](https://www.drupal.org/docs/develop/development-tools/configuring-phpstorm)
 
 
 ## Лечение глюков и тонкая настройка ##
