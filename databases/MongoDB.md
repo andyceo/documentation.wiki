@@ -24,6 +24,11 @@
 
   Или в одну строчку: `db.createUser({user: "myUser", pwd: "password", roles: [ "readWrite", "dbAdmin" ]})`
 
+- Обновить пароль у пользователя([db.changeUserPassword()](https://docs.mongodb.com/v3.0/reference/method/db.changeUserPassword/)):
+
+      use mydatabase
+      db.changeUserPassword("your_user_name", "new_password")
+
 - Если вдруг при работе все выглядит так, будто MongoDB зависла, проверьте блокировки: 
 
       use config
