@@ -122,11 +122,11 @@
 
   !!! Внимание! Если вашей файловой системе, которая лежит на граничащем разделе, не хватит места после удаления раздела из группы, то сначала нужно изменить (уменьшить) размер файловой системы с помощью команды `resize2fs`! Т.е. последовательность команд будет такой:
 
-        sudo resize2fs -p /dev/vg-your-virtual-group/your-logical-volume 62296032K
+        sudo resize2fs -p /dev/vg-your-virtual-group/your-logical-volume 20G
         sudo pvmove /dev/sda6
         sudo vgreduce virtual-group-name /dev/sda6
 
-  где `62296032K` - новый размер в килобайтах
+  где `20G` - новый размер в гигабайтах
 
 4. Уберем этот раздел из-под управления LVM:
 
