@@ -12,6 +12,7 @@
 * Контейнерная виртуализация
   * [Docker](Docker)
   * [Docker Hub](Docker Hub)
+  * [Docker Swarm](Docker Swarm)
 * Языки программмирования
     * [PHP](wiki/PHP)
         * Отладчики, профилировщики
