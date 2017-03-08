@@ -9,6 +9,9 @@
 * Виртуализация
     * [VirtualBox](VirtualBox)
     * [Videocard passthrough](Videocard-passthrough)
+* Контейнерная виртуализация
+  * [Docker](Docker)
+  * [Docker Hub](Docker Hub)
 * Языки программмирования
     * [PHP](wiki/PHP)
         * Отладчики, профилировщики
@@ -121,7 +124,6 @@
 * Разное
     * [SSL](SSL)
     * [Dropbox](wiki/Dropbox)
-    * [Docker](Docker)
     * [etckeeper](wiki/etckeeper)
     * [Роутеры и OpenWRT](OpenWRT)
     * [Ansible](wiki/Ansible)
