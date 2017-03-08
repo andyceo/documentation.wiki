@@ -12,21 +12,21 @@
 
 - Посмотрим список нод в кластере (выполнять только на машине-менеджере):
 
-      docker node ls
+        docker node ls
 
 - Посмотрим данные о ноде в человекочитаемом формате (выполнять только на машине-менеджере):
 
-      docker node inspect <NODE-ID> --pretty
+        docker node inspect <NODE-ID> --pretty
 
   Если нужен json-формат, уберите флаг `--pretty`.
 
 - Уберем ноду-воркер из кластера (выполняется на машине-воркере):
 
-      docker swarm leave
+        docker swarm leave
 
   После того, как нода-воркер покинула кластер, на ноде-менеджере можно выполнить команду
 
-      docker node rm worker-node
+        docker node rm worker-node
 
   для удаления ноды из списка нод кластера (`docker node ls`).
 
