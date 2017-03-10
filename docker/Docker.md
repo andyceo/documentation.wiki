@@ -140,6 +140,14 @@
 
         for i in `sudo docker ps -q`; do echo $i && sudo docker top $i | grep 21030 -C 10 ; done
 
+1. Поиграться с последним образом системы Alpine в интерактивном режиме, а потом сразу же удалить контейнер:
+
+        docker run --rm -it alpine /bin/sh
+
+    Отсоединиться от контейнера, не прекращая его работу: Ctrl-P Ctrl-Q. Для экспериментов с предустановленным Python 3:
+
+        docker run --rm -it python:3.6.0-alpine /bin/sh
+
 Хорошая шпаргалка по командам Docker: https://github.com/wsargent/docker-cheat-sheet
 
 
