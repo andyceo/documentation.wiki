@@ -255,3 +255,27 @@ CustomBlock.php
 ## Тесты
 
 - https://www.drupal.org/node/2116263
+
+## Node grants (права на ноды с помощью таблицы node_access)
+
+Концепция простая: на ноды вешаются замки, а пользователю выдаются ключи. От какого замка ключ подошел - настолько нода и приоткрывается пользователю. Важно помнить, что при сохранении ноды вы не обладаете информацией о том, какой пользователь будет смотреть ноду (нет информации о будущих пользователях). А при выдаче ключей пользователю вы не знаете, какие ноды он соберется смотреть.
+
+Поэтому при сложных случаях, следует все признаки ноды закодировать в один grant id (gid) или realm, а динамические, типа совпадение отдела пользователя с отделом материала - в другой.
+
+Используются два хука:
+
+- [hook_node_access_records](https://api.drupal.org/api/drupal/core%21modules%21node%21node.api.php/function/hook_node_access_records/8.2.x): навешивает "замки" на ноды
+- [hook_node_grants](https://api.drupal.org/api/drupal/core%21modules%21node%21node.api.php/function/hook_node_grants/8.2.x): выдает пользователям ключи
+
+Подробнее по ссылкам:
+
+- [Как работает node_grants](http://nightdevel.ru/kak-rabotaet-nodegrants)
+- [Drupal 7 Node Access: Grants, Locks, and Keys](https://www.phase2technology.com/blog/drupal-7-node-access-grants-locks-and-keys/)
+
+## Разные ссылки
+
+- [Building a Drupal site with Git](https://www.drupal.org/node/803746)
+- [Git workflow for managing Drupal 8 configuration](http://nuvole.org/blog/2014/aug/20/git-workflow-managing-drupal-8-configuration)
+- [Drupal 8 Deployments with Jenkins, GitHub & Slack](https://chromatichq.com/blog/drupal-8-deployments-jenkins-github-slack)
+- [Triggering Jenkins to make a new build in Drupal](https://www.dazzle.be/articles/article/triggering-jenkins-make-new-build-drupal-8)
+- [Drupal Console Documentation](https://hechoendrupal.gitbooks.io/drupal-console/content/en/index.html)
