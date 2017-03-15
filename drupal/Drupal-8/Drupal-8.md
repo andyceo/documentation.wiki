@@ -299,6 +299,12 @@ CustomBlock.php
     # Run composer
     cd ..
     composer install
+    
+    # Create needed folders and files and get them write permissions
+    cd sites/default
+    mkdir -p files/translations files/simpletest
+    cp default.settings.php settings.php
+    chown -R www-data: files/ settings.php
 
 Ссылки:
 
