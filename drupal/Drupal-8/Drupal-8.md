@@ -272,6 +272,38 @@ CustomBlock.php
 - [Как работает node_grants](http://nightdevel.ru/kak-rabotaet-nodegrants)
 - [Drupal 7 Node Access: Grants, Locks, and Keys](https://www.phase2technology.com/blog/drupal-7-node-access-grants-locks-and-keys/)
 
+## Сборка
+
+Предположим, что мы уже находимся в сборочной директории, например `/tmp/build`.
+
+    git clone --branch 8.2.x https://git.drupal.org/project/drupal.git
+
+    # Installing contrib modules
+    cd drupal/modules
+    mkdir contrib
+    cd contrib
+    git clone contrib_module1
+    git clone contrib_module2
+
+    # Installing your modules
+    cd ..
+    mkdir custom
+    cd custom
+    git clone your_module1
+    git clone your_module2
+
+    # Installing your installation profile
+    cd ../../profiles
+    git clone your_profile
+
+    # Run composer
+    cd ..
+    composer install
+
+Ссылки:
+
+- [https://www.drupal.org/docs/8/install](https://www.drupal.org/docs/8/install)
+
 ## Разные ссылки
 
 - [Building a Drupal site with Git](https://www.drupal.org/node/803746)
