@@ -9,7 +9,7 @@
 
 - Посмотреть текущую информацию о сервере можно с помощью метода `db.serverStatus()`. Текущие соединения и простую статистику по ним можно посмотреть используя нужное поле `connections`: `db.serverStatus().connections`
 
-- Посмотреть список баз данных: `show databases`
+- Посмотреть список баз данных: `show databases` или `show dbs`
 
 - Посмотреть список пользователей в базе данных: `db.getUsers()`. По умолчанию показывает пользователей в системной базе данных `admin`. Также можно воспользоваться командой `show users`.
 
@@ -35,3 +35,24 @@
       db.locks.find()
 
   Также, попробуйте принудительно сбросить блокировку: `db.fsyncUnlock()`
+
+- Вывести документы, у которых существует поле `execution`, показав только поля `_id` (выводится по умолчанию) и `execution`:
+
+    db.yourcollection.find({execution: {$exists: true}}, {execution: 1})
+
+
+## Docker
+
+Здесь рассматривается ситуация, когда MongoDB крутиться в контейнере, и есть возможность создавать другие контейнеры в общей с MongoDB подсетью (в данном примере `docknet`).
+
+Подключение через временный докер-контейнер:
+
+    sudo docker run -it --rm --net=docknet mongo:3.4.1 mongo -u root -p MONGO_ROOT_PASSWORD --authenticationDatabase admin mongo/admin
+
+Если переменные окружения с именем пользователя и его паролем проброшены в контейнер, и вы не хотите создавать промежуточный контейнер:
+
+    sudo docker exec -ti mongo sh -c 'exec mongo -u $MONGO_ROOT_USERNAME -p $MONGO_ROOT_PASSWORD --authenticationDatabase admin mongo/admin'
+
+Подключение из developers-контейнеров:
+
+    mongo -u root -p MONGO_ROOT_PASSWORD --authenticationDatabase admin mongo/admin
