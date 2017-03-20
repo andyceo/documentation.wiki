@@ -4,9 +4,9 @@
 
 ## Установка
 
-```bash
-sudo aptitude install nginx-naxsi
-```
+
+    sudo aptitude install nginx-naxsi
+
 
 ## Настройка Nginx
 
@@ -16,12 +16,12 @@ sudo aptitude install nginx-naxsi
 
 Генерация сертификата и ключа к нему производится командой:
 
-```bash
-sudo mkdir /etc/nginx/ssl
-sudo cd /etc/nginx/ssl
-sudo openssl req -new -x509 -days 9999 -nodes -out `hostname`.pem -keyout `hostname`.key
-sudo touch /etc/nginx/ssl/ssl.conf
-```
+
+    sudo mkdir /etc/nginx/ssl
+    sudo cd /etc/nginx/ssl
+    sudo openssl req -new -x509 -days 9999 -nodes -out `hostname`.pem -keyout `hostname`.key
+    sudo touch /etc/nginx/ssl/ssl.conf
+
 
 Затем нужно скопировать содержимое файла [ssl.conf](webservers/config/nginx/ssl/ssl.conf) в файл `/etc/nginx/ssl/ssl.conf`, заменив имена файлов с ключом и сертификатом на те, что выдает команда `hostname`. 
 
@@ -31,3 +31,4 @@ sudo touch /etc/nginx/ssl/ssl.conf
   * http://greenmice.info/ru/node/115
   * http://adw0rd.ru/2009/nginx-and-apache-install/
   * http://www.zalas.eu/setting-up-a-php-development-environment-with-nginx-on-ubuntu-1004
+  * [Полезные сниппеты для Nginx конфигов](https://habrahabr.ru/post/272381/)
