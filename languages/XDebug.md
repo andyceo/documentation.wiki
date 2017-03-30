@@ -18,18 +18,18 @@
 
 1. Пробросим удаленный порт на локальный:
 
-      ssh -R 9000:localhost:9000 example
+        ssh -R 9000:localhost:9000 example
 
     Мы открываем порт 9000 (первые 9000 в указанной команде) на удаленном сервере (example) (этот порт будет слушать sshd) на интерфейсе localhost (по умолчанию). Все соединения на этот порт будут слушаться sshd и перенаправляться на порт 9000 (вторые 9000 в указанной команде) на интерфейс localhost (localhost в указанной команде) той машины, с которой мы запустили эту команду.
 
 2. Настроим xdebug на сервере так, чтобы он при отладке соединялся с localhost:9000:
 
-      xdebug.remote_enable=1
-      xdebug.remote_handler=dbgp
-      xdebug.remote_mode=req
-      xdebug.remote_connect_back=0
-      xdebug.remote_host=localhost
-      xdebug.remote_port=9000
+        xdebug.remote_enable=1
+        xdebug.remote_handler=dbgp
+        xdebug.remote_mode=req
+        xdebug.remote_connect_back=0
+        xdebug.remote_host=localhost
+        xdebug.remote_port=9000
 
 3. На рабочей машине (на которой установлен PhpStorm и выполнена команда проброса порта из п.1) запустим PhpStorm и включим слушание 9000-го порта. Все, отладкой можно пользоваться. Заметим лишь, что при данном пробросе портов, настройка PhpStorm ничем не будет отличаться от настройки при локальной отладке, когда php установлен там же, где и сам PhpStorm. 
 
