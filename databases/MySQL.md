@@ -285,6 +285,15 @@ PS: Также можно использовать `split` (http://philipp.cuntz
 
     Источник: http://www.opennet.ru/tips/info/1549.shtml
 
+## Обновление MySQL
+
+Если нужно обновить MySQL, то есть два способа: через `mysql_upgrade` и путем создания дампов со старой базы и импорта их на новую. Версия 5.7.17 умеет апгрейдить "на лету". В случае, если вы запустили докер-контейнер над папкой с данными от MySQL старой версии, можно сделать следующее:
+
+        sudo docker exec -ti mysql-container-name mysql_upgrade -u root -p"YOUR_PASSWORD"
+
+Затем нужно обязательно перезапустить контейнер с MySQL, иначе при попытке дампа может быть такая ошиюка:
+
+        mysqldump: Couldn't execute 'SHOW VARIABLES LIKE 'gtid\_mode'': Native table 'performance_schema'.'session_variables' has the wrong structure (1682)
 
 ## Обновление с помошью dotdeb.org
 
