@@ -127,3 +127,50 @@
 ## Недвижимость
 
 - [Новостройки по Яндексу](https://realty.yandex.ru/newbuilding/map?rgid=741964&priceMax=6000000&utm_source=yandex_teaser&utm_medium=cpm&utm_medium=experiment&utm_campaign=newbuilding_mskmo&utm_content=blackhouse_kvartiri_v_kotorih&yclid=1118436553542601823&leftLongitude=37.33706567251662&topLatitude=55.81858686847343&rightLongitude=37.91384789907912&bottomLatitude=55.66150792489864)
+
+
+## Из браузера, 26.05.2017
+
+- [Конфигурация в fstab](https://wiki.openwrt.org/ru/doc/uci/fstab) - OpenWRT, fstab, на русском
+- [FAQ after Installation of OpenWrt](https://wiki.openwrt.org/doc/faq/after.installation) - Действия после прошивки OpenWRT
+- [Тайны профессора Хокинга](https://science.d3.ru/tainy-professora-khokinga-856094/?sorting=rating) - Знаменитый физик ответил на неожиданные вопросы пользователей интернета
+- [Жизнь верстальщика в Linux](https://habrahabr.ru/post/268719/)
+- [Как йога кодить и жить помогает: личный опыт](https://habrahabr.ru/company/edison/blog/267699/)
+- [Возможности PostgreSQL, которых нет в MySQL, и наоборот](https://habrahabr.ru/post/268631/)
+- [Пошаговая инструкция для самостоятельного подключения телефона](http://static.beeline.ru/upload/images/Gigaset-C610A-IP_new_12_12.pdf)
+- [Спортсмен - заходи, наркоман - не заходи.](https://strong.leprosorium.ru/comments/1211918/) - некоторые правила тренировки
+- [Graph Theory Basics](http://theoryofprogramming.com/2014/12/24/graph-theory-basics/) - основы теории графов. На английском
+- [Разноцветные терминалы](https://habrahabr.ru/post/269967/) - внедрить!!!
+- [Installing Coder Sniffer](https://www.drupal.org/node/1419988) - внедрить!
+- [gislab ФИАС](http://wiki.gis-lab.info/w/%D0%A4%D0%98%D0%90%D0%A1#.D0.A2.D0.B5.D0.BA.D1.81.D1.82.D0.BE.D0.B2.D1.8B.D0.B5_.D1.8D.D0.BB.D0.B5.D0.BC.D0.B5.D0.BD.D1.82.D1.8B_.D0.B0.D0.B4.D1.80.D0.B5.D1.81.D0.B0)
+- [тагва фильм](https://www.google.ru/search?newwindow=1&safe=off&channel=fs&q=%D1%82%D0%B0%D0%B3%D0%B2%D0%B0+%D1%84%D0%B8%D0%BB%D1%8C%D0%BC&nfpr=1&ei=YmmzWNqMNuvw6ASYhLzYCw&emsg=NCSR&noj=1)
+- [Прозрачный обход блокировок в домашней сети](https://habrahabr.ru/post/270657/)
+- [скрипт скачать аудио вконтакте python](https://www.google.ru/search?client=ubuntu&channel=fs&q=%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82+%D1%81%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C+%D0%B0%D1%83%D0%B4%D0%B8%D0%BE+%D0%B2%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D0%B5&ie=utf-8&oe=utf-8&gfe_rd=cr&ei=h7FFVrCCBOrywAPz7oGgDQ#newwindow=1&safe=off&channel=fs&q=%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82+%D1%81%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C+%D0%B0%D1%83%D0%B4%D0%B8%D0%BE+%D0%B2%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D0%B5+python)
+- [Скачивание музыкальной коллекции vk.com](https://habrahabr.ru/post/157925/)
+- [Бекап аудиозаписей с плейлиста ВКонтакте (до 6000) средствами Python и Vk API](https://habrahabr.ru/post/247987/)
+- [kidig/vk-audio-sync](https://github.com/kidig/vk-audio-sync)
+- [ugputu/VkSaver](https://github.com/ugputu/VkSaver/blob/master/vksaver.py)
+- [Делаем бэкап музыкальной базы vkontakte с помощью Python](https://habrahabr.ru/post/143860/)
+- [Плов с курицей](http://chudo-povar.com/plov-s-kuricej-recept-kurinogo-plova-s-foto.html)
+- [the Drupal 8 Site Collection](http://www.d8sites.org/)
+- [Парсинг и обработка веб-страницы на PHP: выбираем лучшую библиотеку](https://tproger.ru/digest/parse-html-via-php/)
+- [Installing Drupal 8 on Ubuntu 14.04 with Nginx](https://conocimientoplus.wordpress.com/2014/12/17/installing-drupal-8-on-ubuntu-14-04-with-nginx/)
+- [How to install Drupal 7 with Nginx, PHP-FPM and MySQL on Ubuntu 14.04](http://redcrackle.com/blog/how-install-drupal-7-nginx-php-fpm-and-mysql-ubuntu-1404)
+- [Использование индексов в СУБД MySQL](https://handyhost.ru/manuals/mysql/mysql-index.html)
+- [How To Optimize Nginx with PHP Pools on an Ubuntu 13.04 VPS](https://www.digitalocean.com/community/tutorials/how-to-optimize-nginx-with-php-pools-on-an-ubuntu-13-04-vps)
+- [How To Host Multiple Websites Securely With Nginx And Php-fpm On Ubuntu 14.04](https://www.digitalocean.com/community/tutorials/how-to-host-multiple-websites-securely-with-nginx-and-php-fpm-on-ubuntu-14-04)
+- [A Simple Drupal 7 to Drupal 8 Migration](https://drupalize.me/blog/201511/simple-drupal-7-drupal-8-migration)
+- [Пост о времени](https://leprosorium.ru/comments/1998493/)
+- [ФОМС - пост о каком-то их портале](https://leprosorium.ru/comments/1998448/)
+- [ls command in Linux/Unix](http://www.rapidtables.com/code/linux/ls.htm) - интересный ресурс о командах Linux
+- [Фильмы - пост рекомендаций](https://leprosorium.ru/comments/2016259/)
+- [Пост про деньги из бизнеса](https://business.leprosorium.ru/comments/2014413/)
+- [Рассел Фостер: Почему мы спим?](https://www.youtube.com/watch?v=1WqE0GuB0kQ)
+- []()
+- []()
+- []()
+- []()
+- []()
+- []()
+- []()
+- []()
