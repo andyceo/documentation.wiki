@@ -239,11 +239,21 @@
 - [Хабр: Что делает центральный процессор, когда ему нечего делать](https://habrahabr.ru/company/intel/blog/283066/)
 - [Хабр: Как включить Intel AMT, если производитель это «забыл»](https://habrahabr.ru/post/283146/)
 - [Хабр: F1 2015: новый уровень реалистичности на PC](https://habrahabr.ru/company/intel/blog/283244/)
-- [Хабр: ]()
+- [Хабр: Блог компании Флант (Devops, полезно!)](https://habrahabr.ru/company/flant/)
 - [Хабр: ]()
 - [Хабр: ]()
 - [Искусственный интеллект превратил 20 долларов в 11 000, играя на скачках](https://hi-news.ru/entertainment/iskusstvennyj-intellekt-prevratil-20-dollarov-v-11-000-igraya-na-skachkax.html)
 - [Open Source Continuous File Synchronization](https://github.com/syncthing/syncthing)
 - []()
 - []()
+- []()
+
+
+## Адвокат
+
+- [О Соглашении (договоре) адвоката с доверителем в уголовном судопроизводстве. Часть 1](https://pravorub.ru/articles/23591.html)
+- [О Соглашении (договоре) адвоката с доверителем в уголовном судопроизводстве. Часть 2](https://pravorub.ru/articles/23592.html)
+- [О Соглашении (договоре) адвоката с доверителем в уголовном судопроизводстве. Часть 3](https://pravorub.ru/articles/23593.html)
+- [ГЛАВА 10. АДВОКАТ В УГОЛОВНОМ ПРОЦЕССЕ - Страница 3](http://uristinfo.net/advokatura/58-mb-smolenskij-advokatskaja-dejatelnost/1071-glava-10-advokat-v-ugolovnom-protsesse.html?start=2)
+- [Страсти по ордеру](http://kozyrevy.ru/publikatsii/11-strasti-po-orderu.html)
 - []()
