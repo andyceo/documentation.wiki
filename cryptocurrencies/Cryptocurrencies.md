@@ -16,3 +16,21 @@
   * sudo mv namecoind /usr/local/bin/namecoind
   * NMCPASS=`openssl rand -base64 15` printf "rpcuser="$USER"\nrpcpassword="$NMCPASS >> ~/.namecoin/namecoin.conf
   * namecoind
+
+
+## Разное
+
+- https://blockchair.com/
+- https://twitter.com/Blockchair
+- https://bitcoinwisdom.com/
+- https://localbitcoins.net/
+- https://btc-e.nz/
+- http://coinmarketcap.com/
+- https://poloniex.com/exchange#btc_ltc
+- https://www.ledgerwallet.com/
+- https://www.google.ru/search?client=ubuntu&channel=fs&q=%D0%BA%D0%BE%D1%88%D0%B5%D0%BB%D0%B5%D0%BA+%D0%B7%D0%B0%D0%BF%D0%BF%D0%BE&ie=utf-8&oe=utf-8&gfe_rd=cr&ei=tRFIWdKiJaKK6ASmu7b4CQ
+- https://www.cryptocompare.com/
+- https://github.com/Har01d/workshop-hse-20161018
+- http://coinsecrets.org/
+- shape shift
+- bitfury
