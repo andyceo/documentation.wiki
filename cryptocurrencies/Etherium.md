@@ -58,3 +58,13 @@ https://github.com/ethereum/homestead-guide/blob/master/source/mining.rst
 ## Узнать баланс
 
 https://github.com/ethereum/go-ethereum/wiki/Managing-your-accounts
+
+## JavaScript Console
+
+Можно ознакомиться с полной [справкой по JavaScript-консоли Ethereum](https://github.com/ethereum/go-ethereum/wiki/JavaScript-Console)
+
+- Узнать только адреса пиров:
+
+      for (var i = 0; i < admin.peers.length; ++i) { console.log(admin.peers[i].network.remoteAddress); }
+
+- ...
