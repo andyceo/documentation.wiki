@@ -79,6 +79,11 @@ w, users, last, vipw, who, finger
 
 * `getent group <GROUPNAME>`: покажет имена пользователей, входящих в группу `<GROUPNAME>`. Если `<GROUPNAME>` не задан, то вывод команды аналогичен выводу `cat /etc/group`.
 
+### Сменить оболочку (shell) пользователя
+
+    sudo chsh -s /bin/bash <username>
+
+Если терминал "шалит", и при нажатии на кнопки-стрелочки "вверх", "вниз" вместо листинга по истории команд, печатаются непонятные символы вроде `^[[A`, `^[[B`, `^[[C` или `^[[D`, нужно сменить его на `bash` (потому что сейчас, скорее всего, он на `sh`). Подробнее см. [Arrow keys, tab-complete not working](https://askubuntu.com/questions/325807/arrow-keys-tab-complete-not-working)    
 
 ## Файловая система
 
