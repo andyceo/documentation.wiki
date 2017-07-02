@@ -24,6 +24,8 @@
 - https://twitter.com/Blockchair
 - https://bitcoinwisdom.com/
 - https://localbitcoins.net/
+- https://www.bestchange.ru/
+- https://cryptopay.me/
 - https://btc-e.nz/
 - http://coinmarketcap.com/
 - https://poloniex.com/exchange#btc_ltc
