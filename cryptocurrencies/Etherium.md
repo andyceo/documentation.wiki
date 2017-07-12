@@ -8,13 +8,14 @@
 - https://github.com/ethereum/go-ethereum/wiki/mining
 - https://2ch.hk/cc/res/125482.html
 - http://coin-lab.com/ethereum-glava-4-majning/
+- https://ethstats.net/
 
 
 ## Быстрая синхронизация с блокчейном
 
 Если начинаете с самого начала, то:
 
-    geth --fast --cache=1024 --jitvm
+    geth --syncmode "fast" --cache=1024 --jitvm
 
 Если у вас уже есть немного блокчейна:
 
@@ -23,7 +24,13 @@
 Если у вас есть немного блокчейна, и вы хотите с самого начала быструю синхронизацию, то:
 
     geth removedb
-    geth --fast --cache=1024 --jitvm
+    geth --syncmode "fast" --cache=1024 --jitvm
+    
+или
+
+    geth --syncmode "light" --cache=1024 --jitvm
+
+для сверхбыстрой синхронизации в режиме light.
     
 Размер кеша зависит от количества вашего RAM, если много, то пробуйте более большие значения, например --cache=2048.
 
@@ -67,4 +74,22 @@ https://github.com/ethereum/go-ethereum/wiki/Managing-your-accounts
 
       for (var i = 0; i < admin.peers.length; ++i) { console.log(admin.peers[i].network.remoteAddress); }
 
-- ...
+- Узнать основной кошелек и баланс на нем:
+
+      primary = eth.accounts[0];
+      balance = web3.fromWei(eth.getBalance(primary), "ether");
+
+- Переслать эфиры с одного кошелька на другой
+
+      sender = eth.accounts[0];
+      receiver = eth.accounts[1];
+      amount = web3.toWei(0.01, "ether")
+      eth.sendTransaction({from:sender, to:receiver, value: amount})
+
+## Описание команд geth
+
+- `removedb`: удаляет локальную базу блокчейна (папки `.ethereum/geth/chaindata`, `.ethereum/geth/lightchaindata`)
+
+## Разное
+
+Когда нода запускается, она создает файл `~/.ethereum/`
