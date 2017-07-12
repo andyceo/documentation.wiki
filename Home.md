@@ -117,7 +117,7 @@
     * [Mantis](Mantis)
     * [Redmine](Redmine)
 * [Cryptocurrencies](Cryptocurrencies)
-    * [Etherium](Etherium)
+    * [Ethereum](Ethereum)
     * [Waves](Waves)
 * Кластеры
     * [Kubernetes](Kubernetes)
