@@ -1,5 +1,9 @@
 ## Ссылки
 
+### Книги
+
+- [Intermediate Python](https://www.gitbook.com/book/lancelote/intermediate-python/details)
+
 
 ### MySQL:
 
