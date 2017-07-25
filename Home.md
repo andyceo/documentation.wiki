@@ -119,6 +119,7 @@
 * [Cryptocurrencies](Cryptocurrencies)
     * [Ethereum](Ethereum)
     * [Waves](Waves)
+    * [Zcash](Zcash)
 * Кластеры
     * [Kubernetes](Kubernetes)
     * [KubernetesArchitecture](Kubernetes Architecture)
