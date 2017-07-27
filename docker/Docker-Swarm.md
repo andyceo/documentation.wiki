@@ -1,3 +1,41 @@
+## Вводные про Docker Swarm
+
+Команды `docker swarm`, `docker node` и `docker service` имеют отношение только к работе Docker Engine в режиме Swarm и могут выполняться только на ноде-менеджере!
+
+- `docker swarm` - управляет самим кластером 
+
+    - ca          Manage root CA
+    - init        Initialize a swarm
+    - join        Join a swarm as a node and/or manager
+    - join-token  Manage join tokens
+    - leave       Leave the swarm
+    - unlock      Unlock swarm
+    - unlock-key  Manage the unlock key
+    - update      Update the swarm
+
+- `docker node` - управляет нодами в кластере
+    
+    - demote      Demote one or more nodes from manager in the swarm
+    - inspect     Display detailed information on one or more nodes
+    - ls          List nodes in the swarm
+    - promote     Promote one or more nodes to manager in the swarm
+    - ps          List tasks running on one or more nodes, defaults to current node
+    - rm          Remove one or more nodes from the swarm
+    - update      Update a node
+
+- `docker service` - управляет сервисами в кластере
+
+    - create      Create a new service
+    - inspect     Display detailed information on one or more services
+    - logs        Fetch the logs of a service or task
+    - ls          List services
+    - ps          List the tasks of one or more services
+    - rm          Remove one or more services
+    - scale       Scale one or multiple replicated services
+    - update      Update a service
+
+Также, комнада `docker system info` (или `docker info`) может показать информацию о статусе текущей ноды и работе кластера.
+
 ## Разворачиваем Docker Swarm
 
 ### Инициализация первого менеджера
