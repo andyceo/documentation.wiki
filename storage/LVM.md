@@ -137,9 +137,18 @@ vgchange -a y vg
 
 @todo: написать про подключение
 
-Создать ФС ext4:
+- Создать ФС ext4:
 
-    sudo mkfs.ext4 /dev/vg-yourhostname-vgname/lvname
+        sudo mkfs.ext4 /dev/vg-yourhostname-vgname/lvname
+
+- Создать ФС ext4 без выделения резервных блоков (по умолчанию резервируется 5%):
+
+        sudo mkfs.ext4 -m 0 /dev/vg-yourhostname-vgname/lvname
+
+- Создать ФС btrfs:
+
+        sudo mkfs.btrfs /dev/vg-yourhostname-vgname/lvname
+
 
 ### Отключение (удаление) ненужной файловой системы, и освобождение ресурсов, занимаемых ней, в LVM 
 
