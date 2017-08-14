@@ -201,7 +201,11 @@
 
 ## rsnapshot
 
+Ссылки:
+
 - [Rsnapshot — инкрементальное резервное копирование](http://webhamster.ru/mytetrashare/index/mtb0/1461805372w7pz6zkfjf) и все другие страницы про rsnapshot
+- [Network Backups via Rsync and Rsnapshot](http://jeffskinnerbox.me/posts/2014/Feb/08/network-backups-via-rsync-and-rsnapshot/)
+- [Rsnapshot (Rsync Based) – A Local/Remote File System Backup Utility for Linux](https://www.tecmint.com/rsnapshot-a-file-system-backup-utility-for-linux/)
 
 Посмотреть занятое бекапами место:
 
