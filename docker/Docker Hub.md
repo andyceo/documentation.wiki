@@ -154,3 +154,16 @@
         sudo docker restart registry
         
 Реестр будет обнулен целиком, не будет содержать в себе ни одного образа. После этого, можно будет в реестр закачать нужные образы снова (с нуля). См. скрипт [push2docker_registry.sh](https://github.com/andyceo/bash_scripts/blob/master/push2docker_registry.sh).
+
+### Полезные ссылки по поднятию своего защищенного докер-репозитория
+
+Если у вас есть кластер Docker Swarm, то можно поднять докер-репозиторий как сервис с репликацией 1, на какой-либо ноде, и опубликовать порт 5000. Тогда с любой ноды кластера можно будет работать с репозиторием по адресу localhost:5000, т.к. Swarm для сервиса на каждой ноде откроет порт 5000. Тогда здесь не нужны ни сертификаты, ни дополнительная настройка Docker Engine, чтобы он работал с недоверенными сертификатами и т.п. Все просто работает.
+
+Ссылки:
+
+- [Deploy a registry server](https://docs.docker.com/registry/deploying/)
+- [Configuring a registry](https://docs.docker.com/registry/configuration)
+- [Docker Registry with AWS & Let's Encrypt](https://rockyj.in/2016/11/14/docker_registry.html)
+- [Docker Swarm with Private Registry for Micro-Services (Behind Corporate Proxy)](https://medium.com/@zh3w4ng/docker-swarm-with-private-registry-for-micro-services-behind-corporate-proxy-bafb349d0b9c)
+- [Start docker registry with letsencrypt certificates (Linux Ubuntu)](https://gist.github.com/PieterScheffers/63e4c2fd5553af8a35101b5e868a811e)
+- [Hosting own docker registry with UI and tls](http://blog.lwolf.org/post/hosting-own-docker-registry/)
