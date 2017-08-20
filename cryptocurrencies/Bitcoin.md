@@ -18,6 +18,7 @@
 - `getbalance` - баланс общий по всему кошельку
 - `getnewaddress` - выдает новый адрес для получения биткойнов
 - `listunspent` - посмотреть не потраченное
+- `bitcoin-cli sendtoaddress <bitcoinaddress> $(bitcoin-cli getbalance) "" "" true` - отправить все деньги с кошелька на адрес `<bitcoinaddress>`.
 
 Ссылки на отличное описание теории:
 
