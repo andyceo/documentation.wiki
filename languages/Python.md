@@ -20,6 +20,14 @@
 
 * http://www.ibm.com/developerworks/ru/library/l-python_part_6/index.html
 
+### Создание модулей и пакетов (modules and packages)
+
+* [Python 201: Creating Modules and Packages](https://www.blog.pythonlibrary.org/2012/07/08/python-201-creating-modules-and-packages/)
+
+## Портирование PHP на Python
+
+- [Php2Python](http://www.php2python.com/)
+
 ### Регулярки:
 
 * http://ru.wikisource.org/wiki/%D0%9F%D0%BE%D0%B3%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_Python_3_(%D0%9F%D0%B8%D0%BB%D0%B3%D1%80%D0%B8%D0%BC)/%D0%A0%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F

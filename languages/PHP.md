@@ -57,3 +57,7 @@
 Пакет php5-xhprof ставится аналогично
 
 Пакет php5-gd ставится аналогично
+
+## Портирование PHP на Python
+
+- [Php2Python](http://www.php2python.com/)
