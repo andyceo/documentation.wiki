@@ -20,8 +20,8 @@
 
 ## Разное
 
-- https://blockchair.com/
-- https://twitter.com/Blockchair
+- [Blockchair](https://blockchair.com/), [твиттер проекта](https://twitter.com/Blockchair)
+- [BTC fork monitor](https://www.btcforkmonitor.info/)
 - https://bitcoinwisdom.com/
 - https://localbitcoins.net/
 - https://www.bestchange.ru/
