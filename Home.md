@@ -117,7 +117,9 @@
     * [Mantis](Mantis)
     * [Redmine](Redmine)
 * [Cryptocurrencies](Cryptocurrencies)
+    * [Bitcoin](Bitcoin)
     * [Ethereum](Ethereum)
+    * [Monero](Monero)
     * [Waves](Waves)
     * [Zcash](Zcash)
 * Кластеры
