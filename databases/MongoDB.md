@@ -56,3 +56,8 @@
 Подключение из developers-контейнеров:
 
     mongo -u root -p MONGO_ROOT_PASSWORD --authenticationDatabase admin mongo/admin
+
+
+## Ссылки
+
+- [Things I wish I knew about MongoDB a year ago](http://snmaynard.com/2012/10/17/things-i-wish-i-knew-about-mongodb-a-year-ago/) (октябрь 12-го, надо бы посвежее)

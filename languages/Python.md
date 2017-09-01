@@ -65,3 +65,7 @@
     http://localhost:8888/
 
 [Remote Access to IPython Notebooks via SSH](https://coderwall.com/p/ohk6cg/remote-access-to-ipython-notebooks-via-ssh)
+
+### Форматирование чисел с плаваяющей запятой
+
+- [Formatting floats to a specific number of significant digits in Python](http://randlet.com/blog/python-significant-figures-format/)
