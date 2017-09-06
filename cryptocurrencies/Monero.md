@@ -34,3 +34,11 @@
 
 рекомендую вам перед хардфорком монеры продавать аеон, и откупать через несколько дней, если уж так хочется. обычно о багах рассказывают сразу после хардфорка
 
+
+Ссылки:
+
+- http://monerobenchmarks.info/
+- https://minemonero.pro/ru/#!/dashboard
+- http://miningclub.info/threads/xmr-stak-cpu-nastrojka.4119/
+- https://aeonmining.pro/#getting_started
+- https://bitcointalk.org/index.php?topic=1754314.0
