@@ -1,0 +1,4 @@
+[
+	"enode://hex(nodekey1)@[::]:30301?discport=0",
+	"enode://hex(nodekey2)@[::]:30302?discport=0"
+]

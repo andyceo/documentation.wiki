@@ -1,0 +1,14 @@
+{
+    "config": {
+        "chainId": 4242,
+        "homesteadBlock": 0,
+        "eip155Block": 0,
+        "eip158Block": 0
+    },
+    "gasLimit": "0x8000000",
+    "difficulty": "0x200",
+    "alloc": {
+        "ce586e9349e8f8637fd16417c5cd87793c287338": { "balance": "0" },
+        "8b4bf1319c3372051c361b028f102e4f83e8c202": { "balance": "1000000000000000000000000" }
+    }
+}
