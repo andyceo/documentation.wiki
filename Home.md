@@ -107,6 +107,8 @@
 * Нагрузочное тестирование
     * [Siege](wiki/Siege)
     * [Yandex.Tank](wiki/YandexTank)
+* Облака
+    * [Azure](Azure)
 * Терминалы, bash
     * [bash](bash)
     * [tmux](tmux)
