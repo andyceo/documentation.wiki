@@ -38,13 +38,13 @@
 
 Установка описана здесь: [Install Azure CLI 2.0](https://docs.microsoft.com/ru-ru/cli/azure/install-azure-cli?view=azure-cli-latest)
 
-Поставим через Docker: `sudo docker run --rm -v ${HOME}/.azure:/root/.azure -v ${HOME}/.azuressh:/root/.ssh azuresdk/azure-cli-python:2.0.18 az --version`. Версия 2.0.18 - последняя стабильная на момент написания этого документа (2017-09-24).
+Поставим через Docker: `sudo docker run --rm -ti -v azure:/root azuresdk/azure-cli-python:2.0.18 az --version`. Версия 2.0.18 - последняя стабильная на момент написания этого документа (2017-09-24).
 
-Обратите внимание, что Azure CLI в докере пишет из-под рута, а ваша папка `~/.azure` и файлы в ней созданы из-под вашего рабочего пользователя.
+Обратите внимание, что Azure CLI пишет файлы в именованный том Docker `azure`. Нужно периодически создавать резервные копии этого тома.
 
 Для упрощения работы, можно добавить алиас для вышеуказанной команды, в файл `~/.bash_aliases`:
 
-    alias az='sudo docker run --rm -v ${HOME}/.azure:/root/.azure -v ${HOME}/.azuressh:/root/.ssh azuresdk/azure-cli-python:2.0.18 az'
+    alias az='sudo docker run --rm -ti -v azure:/root azuresdk/azure-cli-python:2.0.18 az'
 
 После этого, можно будет использовать Azure CLI так: `az --version`. Далее будем использовать именно короткую запись.
 
@@ -77,16 +77,9 @@
 
 Первый IP это адрес мастер-ноды, на которой будет установлен docker, а второй - это адрес пула (ingress-сети), на который мы будем слать запросы из внешнего мира.
 
-Затем пропишем в своем `~/.ssh/config`-файле алиас для будущего ssh-туннеля к мастер-ноде кластера:
-
-    Host azure_docker_swarm_master_node
-    Hostname IPAddress
-    User azureuser
-    IdentityFile ~/.azuressh/id_rsa
-
 Поднимем SSH-туннель к мастер-ноде кластера:
 
-    ssh -p 2200 -fNL 2375:localhost:2375 azure_docker_swarm_master_node
+    ssh -p 2200 -i /var/lib/docker/volumes/azure/_data/.ssh/id_rsa -fNL 2375:localhost:2375 azureuser@IPAddress
 
 Пропишем переменную окружения DOCKER_HOST, которая будет направлять наши docker-команды на Azure Docker Swarm Cluster, вместо локального демона docker:
 
@@ -97,3 +90,75 @@
 Удалим кластер:
 
     az group delete --name DockerSwarmResourceGroup --no-wait
+
+
+## Развертываем кластер для тестирования
+
+Развернем такой же кластер, как и выше, чтобы свободно экспериментировать с ним. Ключи ssh будем использовать от ранее созданного кластера.
+
+    az group create --name DockerSwarmTestNetResourceGroup --location eastus
+    az acs create --name DockerSwarmTestNetCluster --orchestrator-type Swarm --resource-group DockerSwarmTestNetResourceGroup
+
+Посмотрим список всех кластеров:
+
+    az acs list --output table
+
+Получим список всех кластеров внутри группы ресурсов `DockerSwarmTestNetResourceGroup`
+
+    az acs list -g DockerSwarmTestNetResourceGroup --output table
+
+Отображение сведений о кластере `DockerSwarmTestNetCluster` службы контейнеров внутри группы `DockerSwarmTestNetResourceGroup`:
+
+    az acs show -g DockerSwarmTestNetResourceGroup -n DockerSwarmTestNetCluster --output list
+
+Масштабирование кластера (увеличим количество агентов):
+
+    az acs scale -g DockerSwarmTestNetResourceGroup -n DockerSwarmTestNetCluster --new-agent-count 4
+
+Посмотрим FQDN имена мастер-ноды кластера:
+
+    az acs list -g DockerSwarmTestNetResourceGroup --query '[*].{Master:masterProfile.fqdn,Agent:agentPoolProfiles[0].fqdn}' -o table
+
+Создадим SSH-туннель к главному узлу кластера (замените `MasterFQDN` на то что вам выдала предыдущая команда) (подробнее можно посмотреть на странице [Создание удаленного подключения к кластеру Kubernetes, DC/OS или Docker Swarm](https://docs.microsoft.com/ru-ru/azure/container-service/dcos-swarm/container-service-connect)):
+
+    sudo ssh -p 2200 -i /var/lib/docker/volumes/azure/_data/.ssh/id_rsa -fNL 2374:localhost:2375 azureuser@MasterFQDN
+
+Установите переменную среды DOCKER_HOST. Так вы сможете выполнять команды Docker с Docker Swarm без указания имени узла:
+
+    export DOCKER_HOST=localhost:2374
+
+Развернем тестовый Docker Stack azurevote:
+
+    docker-compose up -d -f docker-stack-azurevote.yaml
+
+Откроем в браузере по домену агента, взятому из пункта про FQDN.
+
+
+## Ссылки на документацию
+
+- [Хранилище](https://docs.microsoft.com/ru-ru/azure/storage/)
+
+
+## Команды Azure CLI
+
+- Список всех поддерживаемых регионов:
+
+        az account list-locations
+
+    или
+    
+        az account list-locations --query "[].{Region:name}" -o table
+
+- Создадим группу ресурсов (логический контейнер для ресурсов) в регионе `eastus`:
+
+        az group create --name myResourceGroup --location eastus
+
+- Создадим аккаунт хранения:
+
+        az storage account create -n mystorageaccount -g myResourceGroup --location eastus --sku Standard_LRS --encryption blob
+
+- Список всех Storage Accounts в виде удобной таблицы:
+
+        az storage account list --query "[].{ID:name,Loc:location,Group:resourceGroup,SKU:sku.name}" -o table
+
+- ...
