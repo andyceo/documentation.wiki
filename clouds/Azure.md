@@ -31,7 +31,7 @@
 
 И можно запустить: `ansible-playbook -i inventory/azure_rm.py azure_soundchain.yml`
 
-Дополнительную информацию по работе с Azure в Ansible можно посмотреть на странице [Getting Started with Azure](http://docs.ansible.com/ansible/latest/guide_azure.html)
+Дополнительную информацию по работе с Azure в Ansible можно посмотреть на странице документации Ansible [Getting Started with Azure](http://docs.ansible.com/ansible/latest/guide_azure.html) и странице документации Azure [Установка и настройка Ansible для управления виртуальными машинами в Azure](https://docs.microsoft.com/ru-ru/azure/virtual-machines/linux/ansible-install-configure) (также будет полезно пролистать дальнейшие инструкции в этом разделе документации).
 
 
 ## Azure CLI
@@ -133,13 +133,94 @@
 
 Откроем в браузере по домену агента, взятому из пункта про FQDN.
 
+Получившийся кластер малополезен, без постоянного хранилища для stateful-контейнеров. Мы не можем управлять, на какой ноде будет развернут наш контейнер. Выход - использовать [Docker Volume Driver for Azure File Storage](https://github.com/Azure/azurefile-dockervolumedriver), но по умолчанию этого плагина в кластере нет. Есть инструкция, как его установить на все ноды кластера: [Installing Docker Volume Driver for Azure File Storage on Azure Container Services](https://github.com/theonemule/azure-file-storage-on-acs)
+
+
+## Создаем общую папку для постоянного хранения данных контейнеров и подключаем ее к созданному ранее Docker Swarm
+
+
+### Создаем общую папку (file share)
+
+1. Сначала создадим Storage Account там же, где у нас группа ресурсов:
+
+        az storage account create -n dockerswarmtestnetdata -g DockerSwarmTestNetResourceGroup --sku Standard_LRS --encryption blob
+
+2. Потом создадим общую папку:
+
+        az storage share create --name dockerswarmtestnetdata --quota 4096 --account-name dockerswarmtestnetdata
+
+Обратите внимание, что Storage Account и общая папка называются одинаково.
+
+
+### Компилируем плагин и рспространяем его на все ноды кластера Docker Swarm
+
+1. Копируем приватный ключ на мастер-ноду (узнайте ваш MasterFQDN сначала):
+
+        sudo scp -i /var/lib/docker/volumes/azure/_data/.ssh/id_rsa /var/lib/docker/volumes/azure/_data/.ssh/id_rsa azureuser@MasterFQDN:~/.ssh/id_rsa
+
+2. Зайдем по ssh на мастер-ноду:
+
+        sudo ssh -i /var/lib/docker/volumes/azure/_data/.ssh/id_rsa azureuser@MasterFQDN
+
+3. Перейдем в папку `~/.ssh`:
+
+        cd ~/.ssh
+
+4. Изменим права на файл:
+
+        chmod 600 id_rsa
+
+5. Установим unzip:
+
+        sudo apt-get install -y unzip
+
+6. Перейдем в папку пользователя:
+
+        cd ~
+
+7. Скачаем архив:
+
+        wget https://github.com/theonemule/azure-file-storage-on-acs/archive/master.zip
+
+8. Распакуем архив:
+
+        unzip master.zip
+
+9. Перейдем в папку со скриптами:
+
+        cd azure-file-storage-on-acs-master
+
+10. Соберем драйвер из исходников:
+
+        sudo sh build.sh
+
+11. Отредактируем install-local.sh:
+
+        nano install-local.sh
+
+    Нужно заменить "yourstorageaccount" и "yourkey" данными из вашего Storage Account. Кавычки оставить. Получить ключи для хранилища можно командой:
+    
+        az storage account keys list -g DockerSwarmTestNetResourceGroup -n dockerswarmtestnetdata
+
+12. Запишите изменения: Ctrl+O и выйдите из редактора nano: Ctrl+X
+
+13. Запустите install-agents.sh:
+
+        sh install-agents.sh
+
+14. Тестируем:
+
+        
 
 ## Ссылки на документацию
 
 - [Хранилище](https://docs.microsoft.com/ru-ru/azure/storage/)
+- [Создание полнофункциональной виртуальной машины Linux с помощью Azure CLI](https://docs.microsoft.com/ru-ru/azure/virtual-machines/linux/create-cli-complete) - хороший туториал, где объясняются все основные виды ресурсов и создается виртуальная машина.
 
 
 ## Команды Azure CLI
+
+Полное описание возможных команд доступно здесь: [Azure CLI 2.0](https://docs.microsoft.com/en-us/cli/azure/overview?view=azure-cli-latest)
 
 - Список всех поддерживаемых регионов:
 
@@ -153,6 +234,15 @@
 
         az group create --name myResourceGroup --location eastus
 
+- Просмотреть список популярных образов виртуальных машин:
+
+        az vm image list -o table
+
+    подробнее см. [Поиск образов виртуальных машин Linux в Azure Marketplace с помощью Azure CLI](https://docs.microsoft.com/ru-ru/azure/virtual-machines/linux/cli-ps-findimage)
+
+
+### Команды хранилища
+
 - Создадим аккаунт хранения:
 
         az storage account create -n mystorageaccount -g myResourceGroup --location eastus --sku Standard_LRS --encryption blob
@@ -161,4 +251,20 @@
 
         az storage account list --query "[].{ID:name,Loc:location,Group:resourceGroup,SKU:sku.name}" -o table
 
-- ...
+- Список всех контейнеров (аналог папки) внутри заданного Storage Account:
+
+        az storage container list --account-name mystorageaccount
+
+- Список всех blobs (аналог файла) внутри контейнера `mystoragecontainer` и Storage Account `mystorageaccount`:
+
+        az storage blob list --account-name mystorageaccount -c mystoragecontainer -o table
+
+    Полезные данные про это находятся здесь: [Perform Blob storage operations with Azure CLI](https://docs.microsoft.com/ru-ru/azure/storage/blobs/storage-how-to-use-blobs-cli)
+
+- Посмотреть свойства blob'а:
+
+        az storage blob show --account-name mystorageaccount -c mystoragecontainer -n blobName -o table
+
+    или
+        
+        az storage blob metadata show --account-name mystorageaccount -c mystoragecontainer -n blobName -o table
