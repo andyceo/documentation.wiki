@@ -126,3 +126,9 @@ google -> geth download, распаковка, запуск.
 
 - https://ethereum.org/cli
 - https://github.com/andyceo/documentation/wiki/Ethereum#javascript-console
+
+
+## Контакты
+
+- **Email**: andyceo@yandex.ru
+- **Telegram**: @andyceo
