@@ -64,9 +64,11 @@ google -> geth download, распаковка, запуск.
 
 ## Genesis-block
 
+Скачайте [genesis.json](../texts/ethereum-private/genesis.json) и поправьте его под свои нужды (идентификатор сети, адреса кошельков и т.п.)
+
 Обращаем внимание на:
 
-- "chainId": 42
+- "chainId": 4242
 - секция "alloc".
 
 
@@ -85,9 +87,12 @@ google -> geth download, распаковка, запуск.
 Запустим первую ноду:
 
     /tmp/geth --networkid 4242 --nodiscover --maxpeers 3 --verbosity 6 --datadir="/tmp/datadir/node1" --port=30301
-    
 
-Файл `NODE2_DATADIR/static-nodes.json` для нод 2, 3:
+
+Скачайте [static-nodes.json](../texts/ethereum-private/static-nodes.json) и поправьте его под свои нужды (адреса нод, порты) для каждой из нод (2, 3).
+
+
+Файл `NODE2_DATADIR/static-nodes.json` для ноды 2:
 
     [
       "enode://hex(nodekey1)@[::]:30301?discport=0"
