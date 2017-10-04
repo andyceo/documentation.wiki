@@ -48,6 +48,10 @@
 
 После этого, можно будет использовать Azure CLI так: `az --version`. Далее будем использовать именно короткую запись.
 
+Примечание: т.к. мы удаляем контейнер каждый раз (опция `--rm`), то запустив однажды очистку томов Docker `sudo docker volume prune`, наш том `azure` удалится. Поэтому сделаем контейнер-хранилище для него:
+
+    sudo docker run -ti --name az_cli_storage -v azure:/root azuresdk/azure-cli-python:2.0.18 az --version
+
 Теперь нужно залогиниться, либо под вашим пользователем, либо под service principal. Под пользователем: `az login` и следовать инструкциям, которые распечатала команда.
 
 Если вы уже создали Service Principal, то давайте залогинимся используя его. Для этого, нам сначала нужно залогиниться как пользователь, чтобы иметь возможность выполнять команды: `az login`
@@ -216,6 +220,7 @@
 
 - [Хранилище](https://docs.microsoft.com/ru-ru/azure/storage/)
 - [Создание полнофункциональной виртуальной машины Linux с помощью Azure CLI](https://docs.microsoft.com/ru-ru/azure/virtual-machines/linux/create-cli-complete) - хороший туториал, где объясняются все основные виды ресурсов и создается виртуальная машина.
+- [Build and deploy a container](https://docs.microsoft.com/en-us/azure/container-instances/container-instances-tutorial-prepare-app) - как развернуть докер-контейнер в Azure, без всяких виртуалок. Можно [подключить общую папку](https://docs.microsoft.com/ru-ru/azure/container-instances/container-instances-mounting-azure-files-volume)
 
 
 ## Команды Azure CLI
@@ -239,6 +244,22 @@
         az vm image list -o table
 
     подробнее см. [Поиск образов виртуальных машин Linux в Azure Marketplace с помощью Azure CLI](https://docs.microsoft.com/ru-ru/azure/virtual-machines/linux/cli-ps-findimage)
+
+- Создать виртуальную машину:
+
+        az vm create -n myVM -g myResourceGroup --image UbuntuLTS --admin-username azureuser
+
+- Создать свой репозиторий Docker-образов Azure Container Registry:
+
+        az acr create --resource-group myResourceGroup --name mycontainerregistry082 --sku Basic --admin-enabled true
+
+- Задеплоим шаблон:
+
+        az group deployment create -n ExampleDeployment -g ExampleGroup --template-file "azuredeploy.json"
+
+- Экспортируем группу `manual` в шаблон (все значения захардкожены, осторожно!)
+
+        az group export -n manual
 
 
 ### Команды хранилища
@@ -268,3 +289,31 @@
     или
         
         az storage blob metadata show --account-name mystorageaccount -c mystoragecontainer -n blobName -o table
+
+
+### Команды дисков
+
+- Создадим управляемый диск (managed disk) и назовем его `data`:
+
+        az disk create -n data -g myResourceGroup --size-gb 10
+
+- Узнаем идентификатор диска `data` (вообще он был показан при создании, так что это не обязательно):
+
+        az disk show -g myResourceGroup -n data --query 'id' -o tsv
+
+- Присоединим диск `data` к виртуальной машине `myVM`:
+
+        az vm disk attach -g myResourceGroup --vm-name myVM --disk data
+
+    Дальнейшая работа с присоединенным диском показана здесь: [Add a disk to a Linux VM](https://docs.microsoft.com/en-us/azure/virtual-machines/linux/add-disk?toc=%2fazure%2fvirtual-machines%2flinux%2ftoc.json)
+
+
+### Работа с шаблонами (templates)
+
+- Задеплоим шаблон:
+
+        az group deployment create -n ExampleDeployment -g ExampleGroup --template-file "azuredeploy.json"
+
+- Экспортируем группу `manual` в шаблон (все значения захардкожены, осторожно!)
+
+        az group export -n manual
