@@ -308,6 +308,26 @@
     Дальнейшая работа с присоединенным диском показана здесь: [Add a disk to a Linux VM](https://docs.microsoft.com/en-us/azure/virtual-machines/linux/add-disk?toc=%2fazure%2fvirtual-machines%2flinux%2ftoc.json)
 
 
+#### Подсоединяем диск внутри Linux-виртуалки
+
+    sudo fdisk /dev/sdc
+    sudo mkfs -t ext4 /dev/sdc1 && sudo aptitude purge docker-ce -y
+    # drwx--x--x 12 root    root    4096 Oct  6 13:03 docker/
+    # Access: (0711/drwx--x--x)  Uid: (    0/    root)   Gid: (    0/    root)
+    # sudo mkdir /var/lib/docker
+    sudo mount /dev/sdc1 /var/lib/docker && sudo chmod go-wr+x /var/lib/docker && sudo -i blkid | grep sdc1
+    sudo vi /etc/fstab
+    # UUID=f97f11d0-8479-4250-98a8-da683c4f55a4   /var/lib/docker   ext4   defaults,discard,nofail   1   2
+    sudo umount /var/lib/docker
+    sudo mount /var/lib/docker
+    sudo aptitude install docker-ce -y
+    sudo reboot
+    
+    ifconfig
+    sudo docker swarm join --token SWMTKN-1-4cyzflewghgblqs4xfy5uztsq41u6zj4lmxacz5hmsrbci597l-4d7yuxaqedn1d0fg3ho1d2gx0 192.168.1.9:2377
+    
+Подробности здесь: [Подключение диска данных к виртуальной машине Linux](https://docs.microsoft.com/ru-ru/azure/virtual-machines/linux/classic/attach-disk)
+
 ### Работа с шаблонами (templates)
 
 - Задеплоим шаблон:
@@ -317,3 +337,16 @@
 - Экспортируем группу `manual` в шаблон (все значения захардкожены, осторожно!)
 
         az group export -n manual
+
+## Разное
+
+- https://docs.microsoft.com/en-us/azure/virtual-machines/windows/tutorial-load-balancer
+- [Optimize your Linux VM on Azure](https://docs.microsoft.com/en-us/azure/virtual-machines/linux/optimization)
+- [Create VM from existing VHDs and connect it to existingVNET](https://azure.microsoft.com/en-us/resources/templates/201-vm-os-disk-and-data-disk-existing-vnet/)
+- [Общие сведения о частных реестрах контейнеров Docker](https://docs.microsoft.com/ru-ru/azure/container-registry/container-registry-intro)
+- [Подключение файлового ресурса Azure с помощью Экземпляров контейнеров Azure](https://docs.microsoft.com/ru-ru/azure/container-instances/container-instances-mounting-azure-files-volume)
+- https://raw.githubusercontent.com/Azure/azure-quickstart-templates/master/101-aci-linuxcontainer-public-ip/azuredeploy.json
+- https://raw.githubusercontent.com/Azure/azure-quickstart-templates/master/201-2-vms-internal-load-balancer/azuredeploy.json
+- https://raw.githubusercontent.com/Azure/azure-quickstart-templates/master/docker-simple-on-ubuntu/azuredeploy.json
+- https://raw.githubusercontent.com/Azure/azure-quickstart-templates/master/201-2-vms-loadbalancer-natrules/azuredeploy.json
+- https://raw.githubusercontent.com/Azure/azure-quickstart-templates/875d139c16c9c023dce519e6dd48c707e3473346/201-vm-copy-index-loops/azuredeploy.json
