@@ -14,11 +14,20 @@
 
 ## Описание консольных команд (использовать как `bitcoin-cli COMMAND`)
 
+Можно посмотреть весь список тут: https://en.bitcoin.it/wiki/Original_Bitcoin_client/API_calls_list
+
 - `listreceivedbyaddress` - список адресов
 - `getbalance` - баланс общий по всему кошельку
 - `getnewaddress` - выдает новый адрес для получения биткойнов
 - `listunspent` - посмотреть не потраченное
 - `bitcoin-cli sendtoaddress <bitcoinaddress> $(bitcoin-cli getbalance) "" "" true` - отправить все деньги с кошелька на адрес `<bitcoinaddress>`.
+
+### Защита (шифрование) кошелька wallet.dat
+
+- `encryptwallet <passphrase>` - зашифровывает кошелек ключом `<passphrase>`
+- `walletlock` - ключ шифрования убирается из памяти, и кошелек запирается. Чтобы сделать любую операцию, требующую незапертый кошелек, нужно будет сначала открыть его с помощью `walletpassphrase`
+- `walletpassphrase <passphrase> <timeout>` - сохраняет ключ щифрования `<passphrase>` на `<timeout>` секунд в памяти
+- `walletpassphrasechange <oldpassphrase> <newpassphrase>` - меняет ключ шифрования кошелька `<oldpassphrase>` на `<newpassphrase>`
 
 Ссылки на отличное описание теории:
 
