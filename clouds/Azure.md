@@ -253,14 +253,6 @@
 
         az acr create --resource-group myResourceGroup --name mycontainerregistry082 --sku Basic --admin-enabled true
 
-- Задеплоим шаблон:
-
-        az group deployment create -n ExampleDeployment -g ExampleGroup --template-file "azuredeploy.json"
-
-- Экспортируем группу `manual` в шаблон (все значения захардкожены, осторожно!)
-
-        az group export -n manual
-
 
 ### Команды хранилища
 
