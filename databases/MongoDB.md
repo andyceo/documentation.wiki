@@ -13,6 +13,8 @@
 
 - Посмотреть список пользователей в базе данных: `db.getUsers()`. По умолчанию показывает пользователей в системной базе данных `admin`. Также можно воспользоваться командой `show users`.
 
+- Создать административного пользователя: `db.createUser({ user: 'root', pwd: 'Yeew0E%aQaek2Quie', roles: [ { role: "root", db: "admin" } ] })`
+
 - Создать пользователя в базе данных и предоставить ему все привилегии на эту базу:
 
       use mydatabase
@@ -43,11 +45,13 @@
 
 ## Docker
 
-Здесь рассматривается ситуация, когда MongoDB крутиться в контейнере, и есть возможность создавать другие контейнеры в общей с MongoDB подсетью (в данном примере `docknet`).
+Самый простой способ: `sudo docker exec -it mongo mongo admin`
 
-Подключение через временный докер-контейнер:
+Далее рассматривается ситуация, когда MongoDB крутится в контейнере, и есть возможность создавать другие контейнеры в общей с MongoDB подсетью (в данном примере `docknet`).
 
-    sudo docker run -it --rm --net=docknet mongo:3.4.1 mongo -u root -p MONGO_ROOT_PASSWORD --authenticationDatabase admin mongo/admin
+Подключение из вновь созданного временного контейнера:
+
+    sudo docker run -it --rm --net=docknet mongo:3.4 mongo -u root -p MONGO_ROOT_PASSWORD --authenticationDatabase admin mongo/admin
 
 Если переменные окружения с именем пользователя и его паролем проброшены в контейнер, и вы не хотите создавать промежуточный контейнер:
 
