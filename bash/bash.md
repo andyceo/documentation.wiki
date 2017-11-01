@@ -91,3 +91,39 @@ cvsdp () { # for checkout/update drupal profile in current directory
   cvs -z6 -d:pserver:anonymous:anonymous@cvs.drupal.org:/cvs/drupal-contrib checkout -r $2 -d $1 contributions/profiles/$1
 }
 </code>
+
+
+## Подстановки переменных
+
+    +--------------------+----------------------+-----------------+-----------------+
+    |                    |       parameter      |     parameter   |    parameter    |
+    |                    |   Set and Not Null   |   Set But Null  |      Unset      |
+    +--------------------+----------------------+-----------------+-----------------+
+    | ${parameter:-word} | substitute parameter | substitute word | substitute word |
+    | ${parameter-word}  | substitute parameter | substitute null | substitute word |
+    | ${parameter:=word} | substitute parameter | assign word     | assign word     |
+    | ${parameter=word}  | substitute parameter | substitute null | assign word     |
+    | ${parameter:?word} | substitute parameter | error, exit     | error, exit     |
+    | ${parameter?word}  | substitute parameter | substitute null | error, exit     |
+    | ${parameter:+word} | substitute word      | substitute null | substitute null |
+    | ${parameter+word}  | substitute word      | substitute word | substitute null |
+    +--------------------+----------------------+-----------------+-----------------+
+
+
+Ссылка: [How to check if a variable is set in Bash?](https://stackoverflow.com/questions/3601515/how-to-check-if-a-variable-is-set-in-bash)
+
+
+## Проверки переменных
+
+    +-----------------------+-------+-------+-----------+
+    |               VAR is: | unset | empty | non-empty |
+    +-----------------------+-------+-------+-----------+
+    | [ -z "${VAR}" ]       | true  | true  | false     |
+    | [ -z "${VAR+set}" ]   | true  | false | false     |
+    | [ -z "${VAR-unset}" ] | false | true  | false     |
+    | [ -n "${VAR}" ]       | false | false | true      |
+    | [ -n "${VAR+set}" ]   | false | true  | true      |
+    | [ -n "${VAR-unset}" ] | true  | false | true      |
+    +-----------------------+-------+-------+-----------+
+
+Ссылка: [How to determine if a bash variable is empty?](https://serverfault.com/questions/7503/how-to-determine-if-a-bash-variable-is-empty)
