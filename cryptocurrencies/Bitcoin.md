@@ -3,6 +3,7 @@
 - https://blockchain.info - самый распространенный кошелек. Не дает скачать приватный ключ!
 - https://blockchain.info/ - посмотреть информацию о транзакции (/tx/номер_транзакции)
 - https://bitref.com/ - посмотреть информацию о кошельке (/номер_кошелька)
+- [Running A Full Node](https://bitcoin.org/en/full-node)
 
 ## Docker и установка
 
