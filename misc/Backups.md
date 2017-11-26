@@ -208,6 +208,10 @@
 - [Rsnapshot (Rsync Based) – A Local/Remote File System Backup Utility for Linux](https://www.tecmint.com/rsnapshot-a-file-system-backup-utility-for-linux/)
 - [How to Install and Use Rsnapshot (Making Server's Backups)](https://community.time4vps.eu/discussion/159/how-to-install-and-use-rsnapshot-making-servers-backups)
 
+Тестировать конфигурацию:
+
+    sudo rsnapshot configtest
+
 Посмотреть занятое бекапами место:
 
     sudo rsnapshot du
