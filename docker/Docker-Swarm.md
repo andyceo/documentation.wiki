@@ -1,6 +1,6 @@
 ## Вводные про Docker Swarm
 
-Команды `docker swarm`, `docker node` и `docker service` имеют отношение только к работе Docker Engine в режиме Swarm и могут выполняться только на ноде-менеджере!
+Команды `docker swarm`, `docker node`, `docker config`, `docker secret` и `docker service` имеют отношение только к работе Docker Engine в режиме Swarm и могут выполняться только на ноде-менеджере!
 
 - `docker swarm` - управляет самим кластером 
 
@@ -93,6 +93,10 @@
 - Запуск сервиса, объявленного в файле `docker-cloud.yml`:
 
         docker stack deploy --compose-file docker-cloud.yml stack_name
+
+## Quick config creation for Docker Swarm
+
+    sudo docker config create YOUR-CONFIG-NAME-`date --utc --iso-8601=seconds | sed 's/+00:00/Z/g' | sed 's/-//g' | sed 's/://g'` /data/configs/YOUR/CONFIG/NAME
 
 ## Ссылки
 
