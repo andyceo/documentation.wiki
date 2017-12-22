@@ -77,7 +77,7 @@
 
 Обычно эту команду делают, когда обновляют InfluxDB. Полученный файл можно сохранить в системе контроля версий.
 
-### Краткие полезные команды CLI
+### Краткие полезные команды языка InfluxQL
 
 #### Управление базами данных
 
@@ -85,12 +85,29 @@
 - Использовать базу данных `mydb` в будущих запросах: `USE mydb`
 - Создать базу данных `mydb`: `CREATE DATABASE mydb`
 
+#### Управление политиками удержания (RETENTION POLICY)
+
+Показать все политики: `SHOW RETENTION POLICIES`
+
+Общий синтаксис: `CREATE RETENTION POLICY <retention_policy_name> ON <database_name> DURATION <duration> REPLICATION <n> [SHARD DURATION <duration>] [DEFAULT]`
+
+Подробнее: [Retention Policy Management](https://docs.influxdata.com/influxdb/v1.4/query_language/database_management/#retention-policy-management)
+
 #### Управление пользователями
 
 - Показать всех пользователей и их привилегии: `SHOW USERS`
-- Создать пользователя-админа: `CREATE USER <username> WITH PASSWORD 'secret_password' WITH ALL PRIVILEGES`
+- Создать глобального пользователя-админа: `CREATE USER <username> WITH PASSWORD 'secret_password' WITH ALL PRIVILEGES`
 - Создать обычного пользователя: `CREATE USER <username> WITH PASSWORD '<password>'`
+- Повысить/понизить обычного пользователя до глобавльного админа: `[GRANT | REVOKE] ALL PRIVILEGES TO <username>`
+- Дать/отобрать права `READ`, `WRITE` или `ALL` пользователю `<username>` на базу `<database_name>`: `[GRANT | REVOKE] [READ,WRITE,ALL] ON <database_name> TO <username>`
 - Удалить пользователя: `DROP USER <username>`
+
+Подробнее: [Authentication and Authorization: User Management Commands](https://docs.influxdata.com/influxdb/v1.4/query_language/authentication_and_authorization/#user-management-commands)
+
+#### Примеры
+
+- Показать измерения в базе данных `telegraf`, используя `curl`: `curl -GET 'http://influxdb:8086/query?pretty=true' -u '<username>:<password>' --data-urlencode "db=telegraf" --data-urlencode "q=SHOW MEASUREMENTS"`
+- Показать данные измерения `hddtemp` в базе данных `telegraf`: `curl -GET 'http://influxdb:8086/query?pretty=true' -u '<username>:<password>' --data-urlencode "db=telegraf" --data-urlencode "q=SELECT \"temperature\" FROM \"hddtemp\""`
 
 ## Пример Ansible-команд для запуска InfluxDB
 
