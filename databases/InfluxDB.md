@@ -120,27 +120,6 @@
     - name: Execute some queries to the InfluxDB
       shell: docker exec -ti influxdb /usr/bin/influx -host=127.0.0.1 -port=8086 -username="{{ influxdb.admin_user }}" -password="{{ influxdb.init_pwd }}" -execute="ALTER RETENTION POLICY "default" ON "grafana" DURATION 72h REPLICATION 1 DEFAULT; CREATE USER grafana WITH PASSWORD '{{ influxdb.users.grafana }}'; GRANT READ ON grafana TO grafana"
 
-
-## Пример настройки Ansible-роли andyceo.nginx для работы с web-интерфейсом InfluxDB
-
-Вставьте это в переменную `vhosts` (см. [ansible-role-nginx](https://github.com/andyceo/ansible-role-nginx))
- 
-    'influxdb':
-      enabled: yes
-      listen:
-        - '*:80'
-      root: /var/www
-      name: influxdb.deploy.hosts.example.com
-      nginx:
-        locations:
-          main:
-            pattern: '/'
-            includes:
-              - main
-            location: |
-              proxy_pass http://127.0.0.1:8083;
-
-
 ## Ссылки
 
 - [Time Series, метрики и статистика: знакомство с InfluxDB](https://habrahabr.ru/company/selectel/blog/245515/)
