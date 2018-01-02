@@ -93,3 +93,15 @@ https://github.com/ethereum/go-ethereum/wiki/Managing-your-accounts
 ## Разное
 
 Когда нода запускается, она создает файл `~/.ethereum/`
+
+Чтобы запустить в geth-докер-контейнере оболочку `sh` вместо самого `geth`, что по умолчанию, нужно подменить `entrypoint` (`cmd` менять не надо, когда меняешь `entrypoint`, он обнуляется):
+
+      eth:
+        image: ethereum/client-go:v1.7.3
+        entrypoint:
+          - "/bin/sh"
+          - "-c"
+          - "sleep 100000"
+        #command: --cache=1024 --syncmode "full" --verbosity 5 --rpc --nousb
+
+Это нужно для того, чтобы иметь возможность залезть внутрь контейнера с установленным geth и выполнить там команды geth removedb и другие.
