@@ -167,3 +167,12 @@
 - [Docker Swarm with Private Registry for Micro-Services (Behind Corporate Proxy)](https://medium.com/@zh3w4ng/docker-swarm-with-private-registry-for-micro-services-behind-corporate-proxy-bafb349d0b9c)
 - [Start docker registry with letsencrypt certificates (Linux Ubuntu)](https://gist.github.com/PieterScheffers/63e4c2fd5553af8a35101b5e868a811e)
 - [Hosting own docker registry with UI and tls](http://blog.lwolf.org/post/hosting-own-docker-registry/)
+
+
+## Полезные утилиты на Docker Hub
+
+- [composer](https://hub.docker.com/r/library/composer/) (Official)
+- [satis](https://hub.docker.com/r/composer/satis/)
+- [Microsoft Azure CLI 2.0](https://hub.docker.com/r/azuresdk/azure-cli-python/)
+- [acme.sh](https://hub.docker.com/r/neilpang/acme.sh/)
+- [lrzip](https://hub.docker.com/r/andyceo/lrzip/)
