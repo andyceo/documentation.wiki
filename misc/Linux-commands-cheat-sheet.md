@@ -373,7 +373,8 @@ password-db = userfile
 
 
 
-Привилегии
+### Привилегии
+
 sudo command – запустить command с правами root
 sudo su – открыть командную строку с правами root
 sudo su user – открыть коммандную строку с правами user
@@ -384,7 +385,10 @@ sudo visudo – редактировать /etc/sudoers
 gksudo nautilus – файловый менеджер с правами root (GNOME)
 kdesudo konqueror – файловый менеджер с правами root (KDE)
 passwd – сменить Ваш пароль
-Управление X-сервером
+
+
+### Управление X-сервером
+
 sudo /etc/init.d/gdm restart – перезапустить X (GNOME)
 sudo /etc/init.d/kdm restart – перезапустить X (KDE)
 файл /etc/X11/xorg.conf – конфигурация X
@@ -392,7 +396,10 @@ sudo dpkg-reconfigure -phigh xserver-xorg – сбросить конфигур�
 Ctrl+Alt+Bksp – перезапустить X-сервер
 Ctrl+Alt+Fn – переключиться на консоль №n
 Ctrl+Alt+F7 – вернуться к X
-Управление системными сервисами
+
+
+### Управление системными сервисами
+
 start service – запустить service (Upstart)
 stop service – остановить service (Upstart)
 status service – проверить, запущен ли service (Upstart)
@@ -401,18 +408,24 @@ status service – проверить, запущен ли service (Upstart)
 /etc/init.d/service status – проверить service (SysV)
 /etc/init.d/service restart – перезапустить service (SysV)
 runlevel – посмотреть текущий runlevel
-Управление пакетами
-apt-get update – обновить базу пакетов
-apt-get upgrade – обновить все пакеты
-apt-get dist-upgrade – обновить версию Ubuntu
-apt-get install pkg – установить pkg
-apt-get remove pkg – удалить pkg
-apt-get autoremove – удалить устаревшие пакеты
-apt-get -f install – попытаться исправить сломаные пакеты(зависимости)
-dpkg –configure -a – попытаться исправить сломаные пакеты(зависимости)
-dpkg -i pkg.deb – установить пакет из файла pkg.deb
-файл /etc/apt/sources.list – список репозиториев APT
-Настройка сетевых подключений
+
+
+### Управление пакетами
+
+- `apt-get update` – обновить базу пакетов
+- `apt-get upgrade` – обновить все пакеты
+- `apt-get dist-upgrade` – обновить версию Ubuntu
+- `apt-get install pkg` – установить pkg
+- `apt-get remove pkg` – удалить pkg
+- `apt-get autoremove` – удалить устаревшие пакеты
+- `apt-get -f install` – попытаться исправить сломаные пакеты(зависимости)
+- `dpkg –configure -a` – попытаться исправить сломаные пакеты(зависимости)
+- `dpkg -i pkg.deb` – установить пакет из файла pkg.deb
+- файл `/etc/apt/sources.list` – список репозиториев APT
+
+
+### Настройка сетевых подключений
+
 ifconfig – просмотр сетевой информации
 iwconfig – просмотр информации беспроводных устройств
 sudo iwlist scan – сканировать беспроводные сети
@@ -420,7 +433,10 @@ sudo /etc/init.d/networking restart – перезапустить сеть
 файл /etc/network/interfaces – файл для ручной настройки сети
 ifup interface – поднять interface
 ifdown interface – положить interface
-Специальные пакеты
+
+
+### Специальные пакеты
+
 ubuntu-desktop – стандартная среда Ubuntu
 kubuntu-desktop – рабочий стол KDE
 xubuntu-desktop – рабочий стол XFCE
@@ -432,7 +448,10 @@ xubuntu-restricted-extras – несвободные пакеты для xubuntu
 build-essential – пакеты, необходимые для сборки программ
 linux-image-generic – последнее generic ядро
 linux-headers-generic – последние хедеры ядра
-Управление Фаерволом
+
+
+### Управление Фаерволом
+
 ufw enable – включить фаервол
 ufw disable – выключить фаервол
 ufw default allow – разрешить все подключения
@@ -442,7 +461,8 @@ ufw allow port – разрешить соединения по порту port
 ufw deny port – закрыть port
 ufw deny from ip – заблокировать ip адрес
 
-Имена приложений
+###Имена приложений
+
 nautilus – файловый менеджер (GNOME)
 dolphin – файловый менеджер (KDE)
 krusader —двухпанельный файловый менеджер
@@ -451,17 +471,17 @@ kate – текстовый редактор (KDE)
 gedit – текстовый редактор (GNOME)
 
 
-==== Разное ====
+## Разное
 
-  * cat drupal_20110317_1337.sql.gz | gunzip | sql
-  * sql dump
-  * zcat drupal_20110322_1404.sql.gz | less
-  * zcat drupal_20110322_1404.sql.gz | head -n 3000 | tail -n 1 | less
-  * zcat drupal_20110322_1404.sql.gz | head -n 3000 | tail -n 1
-  * head -3000 dump.sql > tt.sql
+* cat drupal_20110317_1337.sql.gz | gunzip | sql
+* sql dump
+* zcat drupal_20110322_1404.sql.gz | less
+* zcat drupal_20110322_1404.sql.gz | head -n 3000 | tail -n 1 | less
+* zcat drupal_20110322_1404.sql.gz | head -n 3000 | tail -n 1
+* head -3000 dump.sql > tt.sql
 
 
-==== Ссылки ====
+## Ссылки
 
-  * http://forum.ubuntu.ru/index.php?topic=124998.0
-  * http://www.f-notes.info/linux:linux_command
+* http://forum.ubuntu.ru/index.php?topic=124998.0
+* http://www.f-notes.info/linux:linux_command
