@@ -190,26 +190,6 @@ w, users, last, vipw, who, finger
 - [Best way to make a shell script daemon?](http://stackoverflow.com/questions/3430330/best-way-to-make-a-shell-script-daemon)
 - [Run bash script as daemon](http://stackoverflow.com/questions/19233529/run-bash-script-as-daemon)
 
-## Работа с пакетами
-
-- Как обновить пакет Ubuntu-Debian? (т.е. программу): 
-
-        sudo aptitude upgrage <имя пакета>
-
-- Как зафиксировать пакет Ubuntu-Debian от обновления?
-
-        sudo aptitude hold <имя пакета>
-
-Заметим, что `aptitude` использует отличный от `apt-get` и `dselect` метод регистрации зафиксированных пакетов. Определить, какие пакеты зафиксированы через `aptitude`, можно с помощью:  
-
-    aptitude search "~ahold"
-
-Если вы хотите проверить, какие пакеты зафиксированы через `apt-get`, используйте
-
-    dpkg --get-selections | grep hold
-
-Источник: http://www.debian.org/releases/stable/mips/release-notes/ch-upgrading.ru.html#package-status
-
 ## Копирование с одного сервера на другой
 
 Ключевые слова: `fuse`, `sshfs`, есть монтирование в mc, `scp`
@@ -370,7 +350,7 @@ password-db = userfile
 
 
 
-
+## Разное
 
 
 ### Привилегии
@@ -422,6 +402,38 @@ runlevel – посмотреть текущий runlevel
 - `dpkg –configure -a` – попытаться исправить сломаные пакеты(зависимости)
 - `dpkg -i pkg.deb` – установить пакет из файла pkg.deb
 - файл `/etc/apt/sources.list` – список репозиториев APT
+- `grep ^Package: /var/lib/apt/lists/ppa.launchpad.net_*_Packages` - посмотреть список всех пакетов из всех ppa локально
+- Посмотреть все установленные ppa:
+
+        #! /bin/sh 
+        # listppa Script to get all the PPA installed on a system ready to share for reininstall
+        for APT in `find /etc/apt/ -name \*.list`; do
+            grep -o "^deb http://ppa.launchpad.net/[a-z0-9\-]\+/[a-z0-9\-]\+" $APT | while read ENTRY ; do
+                USER=`echo $ENTRY | cut -d/ -f4`
+                PPA=`echo $ENTRY | cut -d/ -f5`
+                echo sudo apt-add-repository ppa:$USER/$PPA
+            done
+        done
+
+### Работа с пакетами - разное
+
+- Как обновить пакет Ubuntu-Debian? (т.е. программу): 
+
+        sudo aptitude upgrage <имя пакета>
+
+- Как зафиксировать пакет Ubuntu-Debian от обновления?
+
+        sudo aptitude hold <имя пакета>
+
+Заметим, что `aptitude` использует отличный от `apt-get` и `dselect` метод регистрации зафиксированных пакетов. Определить, какие пакеты зафиксированы через `aptitude`, можно с помощью:  
+
+    aptitude search "~ahold"
+
+Если вы хотите проверить, какие пакеты зафиксированы через `apt-get`, используйте
+
+    dpkg --get-selections | grep hold
+
+Источник: http://www.debian.org/releases/stable/mips/release-notes/ch-upgrading.ru.html#package-status
 
 
 ### Настройка сетевых подключений
@@ -461,7 +473,7 @@ ufw allow port – разрешить соединения по порту port
 ufw deny port – закрыть port
 ufw deny from ip – заблокировать ip адрес
 
-###Имена приложений
+### Имена приложений
 
 nautilus – файловый менеджер (GNOME)
 dolphin – файловый менеджер (KDE)
@@ -471,7 +483,7 @@ kate – текстовый редактор (KDE)
 gedit – текстовый редактор (GNOME)
 
 
-## Разное
+## Разное про архивы
 
 * cat drupal_20110317_1337.sql.gz | gunzip | sql
 * sql dump
