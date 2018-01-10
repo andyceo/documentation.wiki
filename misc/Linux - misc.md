@@ -184,6 +184,14 @@
 
 Хорошая статья на тему свопа: [How To Add Swap on Ubuntu 14.04](https://www.digitalocean.com/community/tutorials/how-to-add-swap-on-ubuntu-14-04)
 
+
+### Активируем zram (бывший compcache) для быстрого сжатого свопа в оперативной памяти
+
+В Ubuntu 16.04 достаточно установить пакет `zram-config` и перезагрузить компьютер:
+
+    sudo apt install zram-config
+    sudo reboot
+
 --------------------------------
 
 Устанавливаем нужные модули:
