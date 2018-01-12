@@ -36,6 +36,7 @@
 
 Также, комнада `docker system info` (или `docker info`) может показать информацию о статусе текущей ноды и работе кластера.
 
+
 ## Разворачиваем Docker Swarm
 
 ### Инициализация первого менеджера
@@ -94,9 +95,23 @@
 
         docker stack deploy --compose-file docker-cloud.yml stack_name
 
-## Quick config creation for Docker Swarm
+
+## Misc
+
+### Quick config creation for Docker Swarm
 
     sudo docker config create YOUR-CONFIG-NAME-`date --utc --iso-8601=seconds | sed 's/+00:00/Z/g' | sed 's/-//g' | sed 's/://g'` /data/configs/YOUR/CONFIG/NAME
+
+### List docker swarm nodes with lables
+
+    sudo docker node ls -q | xargs sudo docker node inspect -f '{{ .ID }} [{{ .Description.Hostname }}]: {{ .Spec.Labels }}'
+
+More pretty formatting:
+
+    sudo docker node ls -q | xargs sudo docker node inspect -f '{{ .ID }} [{{ .Description.Hostname }}]: {{ range $k, $v := .Spec.Labels }}{{ $k }}={{ $v }} {{end}}'
+
+Source: [How to list docker swarm nodes with lables](https://stackoverflow.com/questions/42414703/how-to-list-docker-swarm-nodes-with-lables)
+
 
 ## Ссылки
 
