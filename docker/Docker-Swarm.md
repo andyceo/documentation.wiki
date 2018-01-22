@@ -121,3 +121,4 @@ Source: [How to list docker swarm nodes with lables](https://stackoverflow.com/q
 - [Compose file version 3 reference](https://docs.docker.com/compose/compose-file/)
 - [Deploy Swarm Services with the new docker `stack` and a compose file!](http://jmkhael.io/deploy-swarm-services-with-the-new-docker-stack-and-a-compose-file-2/)
 - [Deploy Docker Compose (v3) to Swarm (mode) Cluster](http://blog.terranillius.com/post/composev3_swarm/)
+- [How Docker Swarm Container Networking Works – Under the Hood](https://neuvector.com/blog/docker-swarm-container-networking/)
