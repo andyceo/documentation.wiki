@@ -9,6 +9,11 @@
 
 Не забудьте пробросить проксирующий nginx на порт 8080.
 
+Также имейте в виду (особенно если вы используете образ на основе Alpine), что переменная `JAVA_OPTS` может называться по-другому в разных дистрибутивах Linux (`JENKINS_JAVA_OPTIONS`, например), а также `JAVA_OPTS` и `JENKINS_JAVA_OPTIONS` могут использоваться совместно, для разных настроек. Например для `jenkins/jenkins:lts-alpine`:
+
+    JAVA_OPTS: -Dhudson.footerURL=https://jenkins.example.com -Dorg.apache.commons.jelly.tags.fmt.timeZone=Europe/Moscow
+    JENKINS_JAVA_OPTIONS: -Djava.awt.headless=true -Dhudson.security.csrf.requestfield=crumb -Xms128m -Xmx512m
+
 В первый запуск, нужно создать админ-пользователя.
 
 Можно установить из официального образа [jenkins](https://hub.docker.com/_/jenkins/), и с помощью Ansible-роли [andyceo.docker](https://galaxy.ansible.com/andyceo/docker/): [Ansible Docker config](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example_containers.yml).
