@@ -148,6 +148,83 @@
 - [Yet another инструкция по получению ssl-сертификата Let's Encrypt](https://habrahabr.ru/post/279695/)
 
 
+## Получение и обновление сертификатов LetsEncrypt (nginx + certbot + docker swarm)
+
+certbot будет работать в режиме webroot, т.к. 80 и 443 порты уже заняты nginx и standalone-режим использовать нельзя. Поэтому требуется сначала загрузить в nginx конфиг виртуального хоста, работающий хотя бы по 80 порту, т.к. если используется модуль webroot, то certbot всегда будет работать на 80 порту).
+
+Общая последовательность действий следующая:
+
+- залить в nginx конфиг нового виртуального хоста, перезагрузить nginx
+- запросить сертификат и получить его
+- вписать в конфиг виртуального хоста в nginx полученный сертификат, перезагрузить nginx
+
+Сервис, продлевающий сертификаты, может работать параллельно, никаких изменений в конфигах nginx он не требует, только перечитывания конфигурации самого nginx после обновления какого-либо сертификата.
+
+Распишем подробнее последовательность действий.
+
+### Загрузка в nginx виртуального хоста
+
+Создайте конфигурацию виртуального хоста, какой ее хотите, только имейте в виду, чтобы работало получение сертификатов через certbot и его модуль webroot, нужно добавить в конфигурацию виртуального хоста соответствующий location (на 80 порт):
+
+    # For Certbot (Official EFF ACME client for Let's Encrypt)
+    location /.well-known/acme-challenge {
+        satisfy any;
+        auth_basic off;
+        allow all;
+        root /webroot;
+    }
+
+### Получение сертификата с помощью certbot
+
+    sudo docker run -it --rm --name certbot \
+      -v "/data/certbot/etc:/etc/letsencrypt:rw" \
+      -v "/data/certbot/lib:/var/lib/letsencrypt:rw" \
+      -v "/data/certbot/log:/var/log/letsencrypt:rw" \
+      -v "/data/certbot/webroot:/letsencrypt-webroot:rw" \
+      certbot/certbot certonly --no-self-upgrade --agree-tos --text
+      --non-interactive --keep-until-expiring --expand --webroot --email andyceo@yandex.ru \
+      -w /letsencrypt-webroot -d example.com
+
+Не забудьте подменить домен `example.com` на свой, а также прокинуть свои папки и указать свою почту.
+
+### Вписывание полученного сертификата в конфигурацию виртуального хоста и перезагрузка nginx
+
+В общем-то в заголовке все указано, необходимо вписать полученный сертификат в конфигурацию виртуального хоста и перезагрузить (перечитать конфигурацию) nginx.
+
+## Дальнейшая работа с certbot и сертификатами Lets Encrypt
+
+### Автоматическое продление всех сертификатов (симуляция, уберите --dry-run для реального обновления)
+
+    sudo docker run -it --rm --name certbot \
+      -v "/data/certbot/etc:/etc/letsencrypt:rw" \
+      -v "/data/certbot/lib:/var/lib/letsencrypt:rw" \
+      -v "/data/certbot/log:/var/log/letsencrypt:rw" \
+      -v "/data/certbot/webroot:/letsencrypt-webroot:rw" \
+      certbot/certbot renew --no-self-upgrade --agree-tos --text --non-interactive \
+      --keep-until-expiring --expand --email andyceo@yandex.ru --dry-run
+
+Не забудьте прокидывать свои директории и указывать свою почту.
+
+### Отзыв сертификата для домена example.com
+
+    export DOMAIN=example.com && \
+    sudo docker run -it --rm --name certbot \
+      -v "infrastructure_certbot-etc:/etc/letsencrypt:rw" \
+      -v "infrastructure_certbot-lib:/var/lib/letsencrypt:rw" \
+      -v "infrastructure_certbot-log:/var/log/letsencrypt:rw" \
+      -v "infrastructure_certbot-webroot:/webroot:rw" \
+      certbot/certbot revoke --no-self-upgrade --agree-tos --text --non-interactive --keep-until-expiring --expand \
+      --webroot -w /webroot -d $DOMAIN --cert-path /etc/letsencrypt/live/$DOMAIN/cert.pem
+
+Не забудьте прокидывать свои директории и указывать свою почту.
+
+### Получение нового сертификата для домена example.com
+
+Мы уже делали это в самом начале этого раздела, см. пункт **Получение сертификата с помощью certbot**
+
+
+Смотри также [How to stop renewing a letsencrypt/certbot certificate?](http://stackoverflow.com/questions/40030537/how-to-stop-renewing-a-letsencrypt-certbot-certificate)
+
 ## Создание собственного Центра сертификации (CA) и генерация сертификатов, подписанных своим центром
 
 ### Общая информация
