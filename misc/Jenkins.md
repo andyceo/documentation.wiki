@@ -82,3 +82,18 @@
 - Репозиторий: Git
 - Refspec: +refs/tags/*:refs/remotes/origin/tags/*
 - Branches to build: origin/tags/*
+
+
+## GitHub + Jenkins
+
+- Ставим [GitHub Plugin](https://wiki.jenkins.io/display/JENKINS/GitHub+plugin)
+- Заходим на страницу настройки Jenkins `/configure`, листаем до Github Plugin
+- Заходим в свой Github-аккаунт, и [создаем там персональный токен](https://github.com/settings/tokens) для Jenkins с теми разрешениями, что указаны на странице настройки Github-плагина
+- Прописываем в настройки Github plugin нужные параметры доступа (credentials), в котором есть вышесозданный токен. Теперь Github Plugin может сам прописывать необходимые вебхуки в ваши репозитории на GitHub
+- Добавляем задачу (сборку). В ней указываем что она:
+    - GitHub project (указываем URL на GitHub)
+    - Управление исходным кодом: Git, а также очищаем поле Branch Specifier (blank for 'any'), чтобы собирались все ветки
+    - Триггеры сборки: GitHub hook trigger for GITScm polling (если вы сделали предыдущие шаги с токеном GitHub, то вебхук в репозиторий Jenkins добавит сам)
+    - Сборка - добавляем те шаги, что требуются
+    - Послесборочные операции: оставляем все по умолчанию, кроме секции What: - Там ищем Status result и проставляем сначала SUCCESS, затем FAILURE или что-то что требуется. Первый найденный статус будет отправлен на GitHub
+    - Сохраняем и наслаждаемся автосборками и автоматическими репортами на GitHub!
