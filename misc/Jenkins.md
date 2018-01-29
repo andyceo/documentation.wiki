@@ -5,7 +5,7 @@
         -p 8080:8080 -p 50000:50000 \
         -v /data/jenkins:/var/jenkins_home \
         --env JAVA_OPTS=-Dhudson.footerURL=http://jenkins.example.com-Djava.awt.headless=true -Dhudson.security.csrf.requestfield=crumb \
-        jenkins:2.0-beta-2
+        jenkins/jenkins:lts-alpine
 
 Не забудьте пробросить проксирующий nginx на порт 8080.
 
@@ -16,9 +16,7 @@
 
 См. также [How to add Java arguments to Jenkins?](https://support.cloudbees.com/hc/en-us/articles/209715698-How-to-add-Java-arguments-to-Jenkins-)
 
-В первый запуск, нужно создать админ-пользователя.
-
-Можно установить из официального образа [jenkins](https://hub.docker.com/_/jenkins/), и с помощью Ansible-роли [andyceo.docker](https://galaxy.ansible.com/andyceo/docker/): [Ansible Docker config](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example_containers.yml).
+В первый запуск, Jenkins создаст админ-пользователя (по умолчанию `admin`). Jenkins создаст файл с паролем в своей директории `$JENKINS_HOME/secrets/initialAdminPassword`.
 
 ## Перезапуск Jenkins
 
@@ -29,12 +27,20 @@
 
 @todo
 
-## Настройка SSH-slaves
+## Настройка SSH-slaves в виде контейнеров
 
-Нужно поднять контейнер, который может собирать проект.
+Нужно поднять контейнер, который может собирать проект. В качестве примера см. [andyceo/phpdevenv](https://hub.docker.com/r/andyceo/phpdevenv/) - контейнер эмулирует виртуалку на Ubuntu.
 
-Затем, добавить новую ноду (jenkins-slave) в [список нод Jenkins](http://jenkins.example.com/computer/) (нода, на котором выполняется сам Дженкинс, называется master): см. https://wiki.jenkins-ci.org/display/JENKINS/Distributed+builds SSH-ключ можно не копировать, если используешь логин-пароль.
+Затем надо поставить плагин [SSH Slaves](https://wiki.jenkins-ci.org/display/JENKINS/SSH+Slaves+plugin).
 
+Затем, добавить новую ноду, в свойствах ноды выбрать `Launch slave agents via SSH` (`jenkins-slave`) в [список нод Jenkins](http://jenkins.example.com/computer/) (нода, на котором выполняется сам Дженкинс, называется `master`): см. [Distributed builds](https://wiki.jenkins-ci.org/display/JENKINS/Distributed+builds) SSH-ключ можно не копировать, если используешь логин-пароль, но можно создать SSH-ключ для пользователя Jenkins (`ssh-keygen`) (в случае, если Jenkins крутится внутри контейнера, нужно зайти внутрь контейнера с помощью `docker exec`), затем скопировать его на slave-ноды (`ssh-copy-id`), и при задании новой ноды, указывать:
+
+- Launch slave agents via SSH
+- Host: your_host
+- Credentials - выберите уже существующий или создайте новый credential, указав логин (на удаленной машине) и откуда читать приватный ключ чтобы залогиниться
+- Host Key Verification Strategy: Non verifying Verification Strategy - означает что SSH-отпечаток slave-ноды проверяться не будет. Если используем контейнеры в качестве сборочной ноды, то при использовании новой версии образа ключ будет заменен и проверку не пройдет, если она будет. Поэтому выбирайте подходящий вам вариант для каждой из slave-нод.
+
+Остальные параметры выберите по своему усмотрению.
 
 ## Дергаем задачу (она же билд, таск) удаленно
 
