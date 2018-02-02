@@ -101,3 +101,28 @@
 Создавать и добавлять SSH-ключ для пользователя Jenkins (из-под которого работает сам Jenkins), не обязательно, если ваши репозитории общедоступны, с ними можно работать по HTTPS.
 
 Также не имеет большого смысла создавать отдельного пользователя на GitHub (например `devops`), из-под которого потом делать персональный токен для Jenkins. Этому пользователю придется добавить те же права доступа, что и владельцу репозиториев, чтобы создать полнофункциональный токен для Jenkins.
+
+
+## Список плагинов Jenkins
+
+### Полезные общие плагины для любых проектов (musthave)
+
+- [GitHub Authentication](https://plugins.jenkins.io/github-oauth): позволяет организовать доступ к Jenkins через GitHub OAuth. Лучше сразу использовать Github Committer Authorization Strategy и сразу вписывать логины админов
+- [Green Balls](https://plugins.jenkins.io/greenballs): заменяет голубые шарики, сигнализирующие об успешных сборках, на зеленые
+- [SSH Slaves](https://plugins.jenkins.io/ssh-slaves): позволяет запускать сборки на удаленных машинах по SSH
+- [timestamper](https://plugins.jenkins.io/timestamper): добавляет вывод времени в вывод консоли при сборке
+- [Git Parameter Plugin](https://plugins.jenkins.io/git-parameter): позволяет добавить git тег или sha1 ревизии как параметер в сборки с параметрами
+- [Bitbucket](https://plugins.jenkins.io/bitbucket): интеграция с Bitbucket. Возможно этот плагин лучше: [Bitbucket Branch Source](https://plugins.jenkins.io/cloudbees-bitbucket-branch-source), с ним также интегрируются полезные плагины Bitbucket Aged References SCM Filter Plugin, Bitbucket Branch Source Plugin configuration, Bitbucket Jira Validator SCM Filter Plugin, Bitbucket Commit Skip SCM Behaviour
+
+### Остальные плагины
+
+- [InfluxDB](https://plugins.jenkins.io/influxdb): позволяет отсылать метрики Jenkins о сборках в InfluxDB-базу. Нестабильный плагин, требует включения необязательных плагинов, а без них падает с ошибкой. Судя по всему, годен только для Java-based проектов с включенными тестами JUnit и подобными
+- [FindBugs](https://plugins.jenkins.io/findbugs): для Java-проектов - позволяет построить график stability, в зависимости от отчетов утилиты findbugs. Требуется настроить шаг после сборки и указать в нем где лежит файл отчета в формате xml, образовавшийся на шагах сборки.
+- [Static Analysis Collector](https://plugins.jenkins.io/analysis-collector): агрегирует данные многих утилит статического анализа кода наподобие findbugs.
+
+## Работа с артефактами Jenkins
+
+- [Archive the artifacts in Jenkins](https://stackoverflow.com/questions/5821545/archive-the-artifacts-in-jenkins)
+- [Understanding Jenkins' Archive The Artifacts and the use of it](https://stackoverflow.com/questions/36213600/understanding-jenkins-archive-the-artifacts-and-the-use-of-it)
+- [Jenkins Project Artifacts and Workspace](https://stackoverflow.com/questions/39397329/jenkins-project-artifacts-and-workspace)
+- [what exactly does “archive artifacts” step do in Jenkins?](https://stackoverflow.com/questions/33044543/what-exactly-does-archive-artifacts-step-do-in-jenkins)
