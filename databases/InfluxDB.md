@@ -77,6 +77,12 @@
 
 Обычно эту команду делают, когда обновляют InfluxDB. Полученный файл можно сохранить в системе контроля версий.
 
+## Получить конфиг по умолчанию
+
+    sudo docker container run --rm influxdb:alpine influxd config > /tmp/influxdb.conf
+
+Затем можно сравнить с вашим конфигом, используя `diff` или `meld`.
+
 ### Краткие полезные команды языка InfluxQL
 
 #### Управление базами данных
@@ -84,6 +90,10 @@
 - Показать базы данных: `SHOW DATABASES`
 - Использовать базу данных `mydb` в будущих запросах: `USE mydb`
 - Создать базу данных `mydb`: `CREATE DATABASE mydb`
+
+Создание базы данных из командной строки через curl, с аутентификацией:
+
+    curl -i -X POST 'http://influxdb:8086/query?pretty=true' -u 'USERNAME:PASSWORD' --data-urlencode 'q=CREATE DATABASE mydb'
 
 #### Управление политиками удержания (RETENTION POLICY)
 
@@ -104,10 +114,21 @@
 
 Подробнее: [Authentication and Authorization: User Management Commands](https://docs.influxdata.com/influxdb/v1.4/query_language/authentication_and_authorization/#user-management-commands)
 
+Создание обычного пользователя, из командной строки через curl, с аутентификацией:
+
+    curl -i -X POST 'http://influxdb:8086/query?pretty=true' -u 'USERNAME:PASSWORD' --data-urlencode "q=CREATE USER <username> WITH PASSWORD '<password>'"
+
+Дадим этому пользователю полный доступ на базу данных `mydb`:
+
+    curl -i -X POST 'http://influxdb:8086/query?pretty=true' -u 'USERNAME:PASSWORD' --data-urlencode "q=GRANT ALL ON mydb TO <username>"
+
 #### Примеры
 
 - Показать измерения в базе данных `telegraf`, используя `curl`: `curl -GET 'http://influxdb:8086/query?pretty=true' -u '<username>:<password>' --data-urlencode "db=telegraf" --data-urlencode "q=SHOW MEASUREMENTS"`
 - Показать данные измерения `hddtemp` в базе данных `telegraf`: `curl -GET 'http://influxdb:8086/query?pretty=true' -u '<username>:<password>' --data-urlencode "db=telegraf" --data-urlencode "q=SELECT \"temperature\" FROM \"hddtemp\""`
+- Создадим базу данных, пользователя и дадим пользователю все права на эту БД с помощью curl, с аутентификацией:
+
+        curl -i -X POST 'http://influxdb:8086/query?pretty=true' -u 'USERNAME:PASSWORD' --data-urlencode "q=CREATE DATABASE mydb; CREATE USER <username> WITH PASSWORD <password>; GRANT ALL ON mydb TO <username>;"
 
 ## Пример Ansible-команд для запуска InfluxDB
 
