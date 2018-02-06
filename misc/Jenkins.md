@@ -109,8 +109,9 @@
 
 - [GitHub Authentication](https://plugins.jenkins.io/github-oauth): позволяет организовать доступ к Jenkins через GitHub OAuth. Лучше сразу использовать Github Committer Authorization Strategy и сразу вписывать логины админов
 - [Green Balls](https://plugins.jenkins.io/greenballs): заменяет голубые шарики, сигнализирующие об успешных сборках, на зеленые
+- [AnsiColor](https://plugins.jenkins.io/ansicolor): плагин добавляет поддержку escape-последовательностей, включая цветовые, в вывод консоли (Console Output)
+- [timestamper](https://plugins.jenkins.io/timestamper): добавляет вывод времени в вывод консоли (Console Output) при сборке
 - [SSH Slaves](https://plugins.jenkins.io/ssh-slaves): позволяет запускать сборки на удаленных машинах по SSH
-- [timestamper](https://plugins.jenkins.io/timestamper): добавляет вывод времени в вывод консоли при сборке
 - [Git Parameter Plugin](https://plugins.jenkins.io/git-parameter): позволяет добавить git тег или sha1 ревизии как параметер в сборки с параметрами
 - [Bitbucket](https://plugins.jenkins.io/bitbucket): интеграция с Bitbucket. Возможно этот плагин лучше: [Bitbucket Branch Source](https://plugins.jenkins.io/cloudbees-bitbucket-branch-source), с ним также интегрируются полезные плагины Bitbucket Aged References SCM Filter Plugin, Bitbucket Branch Source Plugin configuration, Bitbucket Jira Validator SCM Filter Plugin, Bitbucket Commit Skip SCM Behaviour
 
