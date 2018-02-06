@@ -111,3 +111,14 @@
     +-----------------------+-------+-------+-----------+
 
 Ссылка: [How to determine if a bash variable is empty?](https://serverfault.com/questions/7503/how-to-determine-if-a-bash-variable-is-empty)
+
+
+## Проверки для файлов и директорий
+
+- `if [ -d "$DIRECTORY" ]; then`: проверка что папка существует. Символическая ссылка также пройдет проверку
+- `if [ -L "$LINK_OR_DIR" ]; then`: сработает, если `$LINK_OR_DIR` является символической ссылкой
+
+Ссылки:
+
+- [Introduction to if](http://tldp.org/LDP/Bash-Beginners-Guide/html/sect_07_01.html)
+- [Check if a directory exists in a shell script](https://stackoverflow.com/questions/59838/check-if-a-directory-exists-in-a-shell-script)
