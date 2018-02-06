@@ -1,33 +1,8 @@
-## Установка на Ubuntu 14.04
+## Установка на Ubuntu
 
-    sudo apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 58118E89F3A912897C070ADBF76221572C52609D
-    sudo mcedit /etc/apt/sources.list.d/docker.list
+Подробно установка описана на официальной странице [Get Docker CE for Ubuntu](https://docs.docker.com/install/linux/docker-ce/ubuntu/).
 
-    # File docker.list should be clear.
-    #
-    # Add line to the docker.list:
-    # deb https://apt.dockerproject.org/repo ubuntu-trusty main
-
-    sudo aptitude update
-    sudo aptitude purge lxc-docker
-
-    # Verify that apt is pulling from the right repository
-    # apt-cache policy docker-engine
-
-    # Install linux-image-extra to use aufs storage driver.
-    sudo aptitude install linux-image-extra-$(uname -r)
-
-    # Finally install docker
-    sudo aptitude install docker-engine
-
-    # Start docker daemon
-    sudo service docker start
-
-    # Verify docker installed correctly
-    # sudo docker run hello-world
-
-
-Подробно: https://docs.docker.com/engine/installation/ubuntulinux/
+Также можно установить через Ansible с помощью роли [andyceo.docker](https://github.com/andyceo/ansible-role-docker), которая следует лучшим практикам, описанным в официальной документации.
 
 ## Основные команды
 
@@ -130,7 +105,13 @@
     
 1. Посмотреть логи демона Docker в Ubuntu:
 
+        sudo sudo journalctl -fu docker.service
+
+    В старых Ubuntu без systemd:
+
         sudo tail -f /var/log/upstart/docker.log
+
+    Подробнее и для других операционных систем можно глянуть эту страницу: [Where is the Docker daemon log?](https://stackoverflow.com/questions/30969435/where-is-the-docker-daemon-log)
 
 1. Посмотреть список процессов в контейнере:
 
