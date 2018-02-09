@@ -41,28 +41,25 @@ git config --global color.ui auto
 
 ### Настройка других параметров
 
-```bash
-git config --global color.diff no
-git config --global color.status auto
-git config --global color.branch auto
-git config --global core.editor vim
-git config --global core.pager "vim -"
-```
+    git config --global color.diff no
+    git config --global color.status auto
+    git config --global color.branch auto
+    git config --global core.editor vim
+    git config --global core.pager "vim -"
 
 
 ## Основные команды GIT
 
 ### Извлечение (клонирование) репозитория ###
 
-  * Извлечь репозиторий полностью в папку (latest development version): `git clone путь-к-репозиторию папка-куда-извлечь`.
-        ```bash
+* Извлечь репозиторий полностью в папку (latest development version): `git clone путь-к-репозиторию папка-куда-извлечь`.
+        
         git clone /home/alice/project myrepo
-        ```
-  * Извлечь последний код без извлечения всего репозитория:
-        ```bash
+        
+* Извлечь последний код без извлечения всего репозитория:
+        
         git clone --depth 1 your_repo_url
         git clone --depth 1 git://phpmyadmin.git.sourceforge.net/gitroot/phpmyadmin/phpmyadmin pma.ruware.com
-        ```
 
 ### Обновление репозитория ###
 
@@ -361,3 +358,5 @@ subtree История коммитов из внешнего проекта п�
   * [Удачная модель ветвления для Git](http://habrahabr.ru/blogs/Git/106912/)
   * [Интересная графическая штука вроде TortoiseSVN для Gnome](http://live.gnome.org/giggle)
   * [Set Up Git](https://help.github.com/articles/set-up-git)
+  * [Git HowTo: revert a commit already pushed to a remote repository](http://christoph.ruegg.name/blog/git-howto-revert-a-commit-already-pushed-to-a-remote-reposit.html) - удаление последнего коммита, даже если он был запушен
+
