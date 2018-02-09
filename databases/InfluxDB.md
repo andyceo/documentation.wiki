@@ -110,6 +110,7 @@
 - Создать обычного пользователя: `CREATE USER <username> WITH PASSWORD '<password>'`
 - Повысить/понизить обычного пользователя до глобавльного админа: `[GRANT | REVOKE] ALL PRIVILEGES TO <username>`
 - Дать/отобрать права `READ`, `WRITE` или `ALL` пользователю `<username>` на базу `<database_name>`: `[GRANT | REVOKE] [READ,WRITE,ALL] ON <database_name> TO <username>`
+- Сменить пароль пользователю: `SET PASSWORD FOR <username> = '<password>'`
 - Удалить пользователя: `DROP USER <username>`
 
 Подробнее: [Authentication and Authorization: User Management Commands](https://docs.influxdata.com/influxdb/v1.4/query_language/authentication_and_authorization/#user-management-commands)
