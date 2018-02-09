@@ -435,6 +435,9 @@ runlevel – посмотреть текущий runlevel
 
 Источник: http://www.debian.org/releases/stable/mips/release-notes/ch-upgrading.ru.html#package-status
 
+Можно посмотреть, из какого именно источника будет установлен тот или иной пакет:
+
+    sudo apt-cache policy htop
 
 ### Настройка сетевых подключений
 
