@@ -102,7 +102,11 @@
 
     sudo docker config create YOUR-CONFIG-NAME-`date --utc --iso-8601=seconds | sed 's/+00:00/Z/g' | sed 's/-//g' | sed 's/://g'` /data/configs/YOUR/CONFIG/NAME
 
-### List docker swarm nodes with lables
+### Quick secret creation for Docker Swarm
+
+    echo "<YOUR-SECRET-GOES-HERE>" | docker secret create <SECRET-NAME> -
+
+### List docker swarm nodes with labels
 
     sudo docker node ls -q | xargs sudo docker node inspect -f '{{ .ID }} [{{ .Description.Hostname }}]: {{ .Spec.Labels }}'
 
