@@ -190,6 +190,32 @@ w, users, last, vipw, who, finger
 - [Best way to make a shell script daemon?](http://stackoverflow.com/questions/3430330/best-way-to-make-a-shell-script-daemon)
 - [Run bash script as daemon](http://stackoverflow.com/questions/19233529/run-bash-script-as-daemon)
 
+
+## Системные логи текущего и предыдущих сеансов (dmesg)
+
+**Ubuntu 16.04** и любая система с `journalctl`.
+
+- `dmesg`: вывести сообщения ядра (текущий сеанс)
+- `demsg -T`: вывести сообщения ядра с пометкой времени в виде обычной даты/времени
+- `journalctl -o short-precise -k`: текущий сеанс
+- `journalctl -o short-precise -k -b -1`: последняя загрузка
+- `journalctl -o short-precise -k -b -2`: две загрузки назад
+- `journalctl --list-boot`: список сеансов (загрузок), для которых есть логи
+
+Параметры для `journalctl`:
+
+    -k = dmesg
+    -b boot_number = How many reboots ago 0, -1, -1, etc.
+    -o short-precise = dmesg -T
+
+Также есть `-o short` и `-o short-iso` которые выведут время в виде даты и даты-времени в ISO формате, соответственно.
+
+Ссылки:
+
+- [How to read dmesg from previous session? (dmesg.0)](https://unix.stackexchange.com/questions/181067/how-to-read-dmesg-from-previous-session-dmesg-0)
+- [How to find previous boot log after Ubuntu 16.04 restarts?](https://askubuntu.com/questions/765315/how-to-find-previous-boot-log-after-ubuntu-16-04-restarts)
+
+
 ## Копирование с одного сервера на другой
 
 Ключевые слова: `fuse`, `sshfs`, есть монтирование в mc, `scp`
