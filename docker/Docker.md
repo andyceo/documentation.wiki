@@ -8,39 +8,39 @@
 
 1. Создание образа (image) из Dockerfile:
 
-        sudo docker build -t andyceo/your_container_name .
+        sudo docker image build -t andyceo/your_container_name .
 
 1. Если создание образа закончилось неудачно, файловую систему в контейнере можно посмотреть, запустив контейнер на основе последнего удачного образа (docker создает промежуточный образ каждый раз, когда выполняет инструкции в Dockerfile), см. раздел **Манипуляции с файловой системой образа и контейнера**:
 
-        sudo docker run --rm -it <id_of_the_last_success_container> bash -il
+        sudo docker container run --rm -it <id_of_the_last_success_container> bash -il
 
 1. Показать активные контейнеры:
 
-        sudo docker ps
+        sudo docker container ps
 
 1. Показать все контейнеры:
 
-        sudo docker ps -a
+        sudo docker container ps -a
 
 1. Показать все остановленные контейнеры:
 
-        sudo docker ps -a -f status=exited
+        sudo docker container ps -a -f status=exited
 
 1. Показать образы:
 
-        sudo docker images
+        sudo docker image ls
 
 1. Запустить контейнер на основе образа andyceo/your_container_name, пробросить порт 80 в контейнере на порт 8082 на хосте и освободить терминал (-d):
 
-        sudo docker run -d -p 8082:80 -t -i --name dokuwiki andyceo/your_container_name
+        sudo docker container run -d -p 8082:80 -t -i --name dokuwiki andyceo/your_container_name
 
 1. Выполнить команду в работающем контейнере:
 
-        sudo docker exec -ti dokuwiki bash -il
+        sudo docker container exec -ti dokuwiki bash -il
 
 1. Посмотреть внешние томы (volumes) контейнера с именем `example`
 
-        sudo docker inspect --format "{{ .Mounts }}" example
+        sudo docker container inspect --format "{{ .Mounts }}" example
         
     Все volumes для которых не указан путь расположения на хосте (левая часть `/host/path/to/data:/container/to/data`) хранятся в директории `/var/lib/docker/volumes/<хэш volume>/_data/`. Таким образом, можно просто исследовав все директории в `/var/lib/docker/volumes/` и найти необходимый.
 
@@ -56,50 +56,50 @@
 
 1. Остановить контейнер:
 
-        sudo docker stop dokuwiki
+        sudo docker container stop dokuwiki
 
 1. Удалить остановленный контейнер:
 
-        sudo docker rm dokuwiki
+        sudo docker container rm dokuwiki
 
 1. Остановить и удалить контейнер:
 
-        sudo docker rm -f dokuwiki
+        sudo docker container rm -f dokuwiki
         
 1. Посмотреть все остановленные контейнеры
 
-        sudo docker ps -f status=exited
+        sudo docker container ps -f status=exited
 
 1. Удалить все остановленные контейнеры
 
-        sudo docker rm $(sudo docker ps -q -f status=exited)
+        sudo docker container rm $(sudo docker ps -q -f status=exited)
 
 1. Удалить образ:
 
-        sudo docker rmi dokuwiki
+        sudo docker image rm dokuwiki
 
 1. Удалить старые, неиспользуемые образы
 
-        sudo docker rmi -f $(sudo docker images | grep "<none>" | awk "{print \$3}")
+        sudo docker image rm -f $(sudo docker images | grep "<none>" | awk "{print \$3}")
 
-1. Более дружелюбный `docker ps` (без переноса строк)
+1. Более дружелюбный `docker container ps` (без переноса строк)
 
-        sudo docker ps -q | xargs sudo docker inspect --format '{{printf "%.12s\t%s" .Id .Config.Cmd}}'
+        sudo docker container ps -q | xargs sudo docker container inspect --format '{{printf "%.12s\t%s" .Id .Config.Cmd}}'
 
     или
 
-        sudo docker ps | less -S
+        sudo docker container ps | less -S
         
 1. Остановить/удалить все контейнеры:
 
-        sudo docker stop $(sudo docker ps -q)
-        sudo docker rm $(sudo docker ps -q)
+        sudo docker container stop $(sudo docker ps -q)
+        sudo docker container rm $(sudo docker ps -q)
         
     Ключ `–q` или `–quiet` заставляет команду `ps` возвращать только идентификаторы контейнеров
     
     Команда `stop` по умолчанию посылает сигнал **SIGTERM** корневому процессу контейнера (PID=1), и если процесс не завершается по таймауту (10 секунд по умолчанию), посылается сигнал **SIGKILL**. Можно контролировать таймаут:
     
-        sudo docker stop --time=30 foo
+        sudo docker container stop --time=30 foo
         
     Если вы хотите правильно останавливать контейнеры (разные приложения требуют разных сигналов для корректной остановки), можно почитать [Gracefully Stopping Docker Containers](https://www.ctl.io/developers/blog/post/gracefully-stopping-docker-containers/)
     
@@ -115,19 +115,19 @@
 
 1. Посмотреть список процессов в контейнере:
 
-        sudo docker top CONTAINER_NAME
+        sudo docker container top CONTAINER_NAME
 
     Также, можно выяснить, в каком из контейнеров выполняется процесс с id = 21030:
 
-        for i in `sudo docker ps -q`; do echo $i && sudo docker top $i | grep 21030 -C 10 ; done
+        for i in `sudo docker container ps -q`; do echo $i && sudo docker container top $i | grep 21030 -C 10 ; done
 
 1. Поиграться с последним образом системы Alpine в интерактивном режиме, а потом сразу же удалить контейнер:
 
-        docker run --rm -it alpine /bin/sh
+        docker container run --rm -it alpine /bin/sh
 
     Отсоединиться от контейнера, не прекращая его работу: Ctrl-P Ctrl-Q. Для экспериментов с предустановленным Python 3:
 
-        docker run --rm -it python:3.6.0-alpine /bin/sh
+        docker container run --rm -it python:3.6.0-alpine /bin/sh
 
 Хорошая шпаргалка по командам Docker: https://github.com/wsargent/docker-cheat-sheet
 
@@ -136,25 +136,25 @@
 
 1. Если создание образа закончилось неудачно, файловую систему в контейнере можно посмотреть, запустив контейнер на основе последнего удачного образа (docker создает промежуточный образ каждый раз, когда выполняет инструкции в Dockerfile):
 
-        sudo docker run --rm -it <id_of_the_last_success_container> bash -il
+        sudo docker container run --rm -it <id_of_the_last_success_container> bash -il
 
 1. Скопировать файл из контейнера на хост-систему:
 
-        sudo docker cp <containerId>:/file/path/within/container /host/path/target
+        sudo docker container cp <containerId>:/file/path/within/container /host/path/target
         
 1. Скопировать файл из хост-системы в контейнер:
 
-        sudo docker cp /host/path/target <containerId>:/file/path/within/container
+        sudo docker container cp /host/path/target <containerId>:/file/path/within/container
         
 1. Создать из сушествующего контейнера другой контейнер, в котором запустить нужную команду (полезно, когда ваш контейнер постоянно останавливается, и не возможности выполнить `docker attach`):
 
-        sudo docker commit CONTAINER_ID temporary_image
-        sudo docker run -it temporary_image /bin/bash
+        sudo docker container commit CONTAINER_ID temporary_image
+        sudo docker container run -it temporary_image /bin/bash
 
 1. Для дополнительных манипуляций с файловой системой контейнера, которые нужно выполнить ДО его запуска, последовательность действий обычно такая:
 
-    1. Создаем контейнер: `sudo docker create -ti image_name:tag --name container_name /bin/bash`
-    2. Выполним нужные действия над файловой системой контейнера: `sudo docker start container_name /bin/bash`
+    1. Создаем контейнер: `sudo docker container create -ti image_name:tag --name container_name /bin/bash`
+    2. Выполним нужные действия над файловой системой контейнера: `sudo docker container start container_name /bin/bash`
 
 Ссылки:
 
@@ -214,7 +214,7 @@
 
 Быстрый старт:
 
-    docker run -d -p 9000:9000 --privileged -v /var/run/docker.sock:/var/run/docker.sock --name dockerui kevan/dockerui:0.10.1
+    docker container run -d -p 9000:9000 --privileged -v /var/run/docker.sock:/var/run/docker.sock --name dockerui kevan/dockerui:0.10.1
     
 Также, можно настроить прокси веб-сервер, чтобы проксировать запросы с какого-либо поддомена данного сервера на этот контейнер. Т.к. в этом UI нет авторизации вообще, то в целях безопасности нужно настроить nginx на этот хост с **HTTP Basic Auth**, а также в файерволе запретить входящие соединения на порт `9000` со всех ip-адресов, кроме `127.0.0.1`. Вот пример конфигурации для роли [andyceo.nginx](https://galaxy.ansible.com/andyceo/nginx/):
 
