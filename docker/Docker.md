@@ -54,6 +54,24 @@
 
     подробнее про управление данными в контейнере: https://docs.docker.com/engine/userguide/dockervolumes/
 
+1. Посмотреть логи контейнера, последние 10 строк (`--tail 10`) и следить за новыми (`-f`):
+
+        sudo docker container logs -f --tail 10 containername
+
+    Найти файл где хранятся логи:
+
+        sudo docker container inspect --format='{{.LogPath}}' containername
+
+    Записать логи в отдельные два файла (нормальный вывод и вывод ошибок):
+
+        sudo docker container logs containername > /tmp/stdout.log 2>/tmp/stderr.log
+
+    Записать логи контейнера в один файл, без разделения:
+
+        sudo docker container logs containername >& /tmp/stdoutandstderr.log
+
+    См. [how to redirect docker logs to a single file?](https://stackoverflow.com/questions/41144589/how-to-redirect-docker-logs-to-a-single-file)
+
 1. Остановить контейнер:
 
         sudo docker container stop dokuwiki
