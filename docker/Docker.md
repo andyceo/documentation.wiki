@@ -1,8 +1,23 @@
-## Установка на Ubuntu
+## Установка Docker на Ubuntu
 
 Подробно установка описана на официальной странице [Get Docker CE for Ubuntu](https://docs.docker.com/install/linux/docker-ce/ubuntu/).
 
 Также можно установить через Ansible с помощью роли [andyceo.docker](https://github.com/andyceo/ansible-role-docker), которая следует лучшим практикам, описанным в официальной документации.
+
+
+## Удаление Docker полностью
+
+Если нода в кластере Swarm:
+
+    sudo docker swarm leave
+
+Потом удаляем Docker:
+
+    sudo apt purge docker-ce
+
+Подчищаем папки Docker:
+
+    sudo rm -rf /var/lib/docker /etc/docker
 
 ## Основные команды
 
