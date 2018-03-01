@@ -13,3 +13,21 @@
 Полезные ссылки:
 
 - [btrfs | Русскоязычная документация по Ubuntu](http://help.ubuntu.ru/wiki/btrfs)
+
+
+## Работа с subvolumes (на примере папки с Docker)
+
+Удалить все subvolumes в папке `/var/lib/docker/btrfs` (не повторять на рабочей системе!):
+
+    sudo btrfs subvolume list /var/lib/docker/btrfs/subvolumes
+    sudo ls /var/lib/docker/btrfs/subvolumes | xargs -i sudo btrfs subvolume delete /var/lib/docker/btrfs/subvolumes/'{}'
+
+
+## Ошибки и решения
+
+Часто встречается ошибка `BTRFS: could not find root 8` (Ubuntu 16.04). Можно попробовать такое решение:
+
+    btrfs quota enable /
+    reboot
+
+[Источник](https://www.linux.org.ru/forum/general/12450391). Также можно попереходить по ссылкам на этой странице.
