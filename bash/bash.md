@@ -122,3 +122,29 @@
 
 - [Introduction to if](http://tldp.org/LDP/Bash-Beginners-Guide/html/sect_07_01.html)
 - [Check if a directory exists in a shell script](https://stackoverflow.com/questions/59838/check-if-a-directory-exists-in-a-shell-script)
+
+
+## sh операторы в if
+
+Сравнения:
+
+    -eq | equal to
+    -ne | not equal to
+    -lt | less than
+    -le | less than or equal to
+    -gt | greater than
+    -ge | greater than or equal to
+    
+
+Файловые операции 
+
+    -s | file exists and is not empty
+    -f | file exists and is not a directory
+    -d | directory exists
+    -x | file is executable
+    -w | file is writable
+    -r | file is readable
+
+Ссылки:
+
+- [UNIX & Linux Shell Scripting Tutorial](http://www.dreamsyssoft.com/unix-shell-scripting/ifelse-tutorial.php)
