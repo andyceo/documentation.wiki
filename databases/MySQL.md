@@ -222,6 +222,25 @@ PS: Также можно использовать `split` (http://philipp.cuntz
 * http://www.opennet.ru/tips/info/606.shtml
 
 
+### Смена забытого пароля для root когда MySQL запущен в docker-контейнере
+
+В случае, если забыт старый `root`-пароль или его сбросили на неизвестный, и при этом MySQL работает в docker-контейнере, нужно запустить контейнер со следующей командой:
+
+    command: --skip-grant-tables --skip-networking
+
+затем зайти внутрь контейнера с помощью `exec`, вызвать клиент командной строки `mysql` и выполнить там:
+
+    FLUSH PRIVILEGES;
+    ALTER USER 'root'@'localhost' IDENTIFIED BY 'MyNewPass';
+    FLUSH PRIVILEGES;
+
+(в случае необходимости надо заменить `localhost` на `%` или тот хост который нужен, а `MyNewPass` - на новый пароль) и перезапустить контейнер в нормальном режиме, без опций `--skip-grant-tables --skip-networking`. После этого можно будет зайти в MySQL под пользователем `root` с новым паролем.
+
+Ссылки:
+
+- [B.5.3.2 How to Reset the Root Password](https://dev.mysql.com/doc/refman/5.7/en/resetting-permissions.html), искать секцию **B.5.3.2.3 Resetting the Root Password: Generic Instructions**
+
+
 ## Работа с процессами
 
 Показать список текущих соединений и выполняемых запросов:
