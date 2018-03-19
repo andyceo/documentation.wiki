@@ -41,6 +41,12 @@
     sudo umount /myEncryptedVolume
     sudo cryptsetup luksClose myEncryptedVolume
 
+Когда вы в следующий раз сделаете команду
+
+    sudo cryptsetup luksOpen encrypted.img myEncryptedVolume
+
+то Ubuntu Desktop может автоматически примонтировать ваш том `myEncryptedVolume`, о чем будет сигнализировать боковая панель. Скорее всего том замонтируется в папку `/media/USER/Volume-UUID`.
+
 Ссылки:
 
 - [LUKS Encrypted File Container (Disk Image) On Linux](https://willhaley.com/blog/encrypted-file-container-disk-image-in-linux/)
