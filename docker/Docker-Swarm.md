@@ -128,15 +128,15 @@ Again on manager node do:
 
 ### Quick secret creation for Docker Swarm
 
-    echo "<YOUR-SECRET-GOES-HERE>" | docker secret create <SECRET-NAME> -
+    echo -n "<YOUR-SECRET-GOES-HERE>" | docker secret create <SECRET-NAME> -
 
 ### Create debugging service on specific node with specific secret to view it and test swarm connectivity
 
 Following command create and run Docker Swarm service that will be listen connections on 5001 port, so you can `curl` to the container and view logs. Also you can do `docker container exec -ti CONTAINER_ID sh -il` to the running container and view secrets that you pass into service with `cat /run/secrets/YOUR_SECRET_NAME`:
 
-    sudo docker service create --name 'secrets' --secret 'YOUR_SECRET_NAME' --publish 'published=5001,target=5001' --constraint 'node.hostname == YOUR_NODE_ID' --entrypoint='/bin/sh -c' alpine:latest 'while true; do nc -l -p 5001; done'
+    sudo docker service create --name 'secrets' --secret 'YOUR_SECRET_NAME' --network='YOUR_NETWORK' --publish 'published=5001,target=5001' --constraint 'node.hostname == YOUR_NODE_ID' --entrypoint='/bin/sh -c' alpine:latest 'while true; do nc -l -p 5001; done'
 
-Change your secret name, node constraints and used ports. Of course you can use another image instead of `alpine:latest`, too.
+Change your secret name, constraints, network and used ports. Note that ports would be opened in `ingress` network. Of course you can use another image instead of `alpine:latest`, too. You also can change service configuration with `docker update` command after creation with `--secret-rm`, `secret-add` for secrets, `--network-add`, `--network-rm` for networks and `--publish-add`, `--publish-rm` for publishing ports, and `--env-add`, `--env-rm`.
 
 ### List docker swarm nodes with labels
 
