@@ -98,6 +98,30 @@
 
 ## Misc
 
+### Correctly remove node from cluster
+
+On manager node do:
+
+- Demote node to worker
+
+        sudo docker node demote NODE_ID
+
+- Change node availability to Drain
+
+        sudo docker node update --availability drain NODE_ID
+
+On the leaving node:
+
+- Leave node from Swarm
+
+        sudo docker swarm leave
+
+Again on manager node do:
+
+- Remove node from cluster
+
+        sudo docker node rm NODE_ID
+
 ### Quick config creation for Docker Swarm
 
     sudo docker config create YOUR-CONFIG-NAME-`date --utc --iso-8601=seconds | sed 's/+00:00/Z/g' | sed 's/-//g' | sed 's/://g'` /data/configs/YOUR/CONFIG/NAME
@@ -105,6 +129,14 @@
 ### Quick secret creation for Docker Swarm
 
     echo "<YOUR-SECRET-GOES-HERE>" | docker secret create <SECRET-NAME> -
+
+### Create debugging service on specific node with specific secret to view it and test swarm connectivity
+
+Following command create and run Docker Swarm service that will be listen connections on 5001 port, so you can `curl` to the container and view logs. Also you can do `docker container exec -ti CONTAINER_ID sh -il` to the running container and view secrets that you pass into service with `cat /run/secrets/YOUR_SECRET_NAME`:
+
+    sudo docker service create --name 'secrets' --secret 'YOUR_SECRET_NAME' --publish 'published=5001,target=5001' --constraint 'node.hostname == YOUR_NODE_ID' alpine:latest sh -c "while true; do nc -l -p 5001 -e 'echo -e $(date)'; done"
+
+Change your secret name, node constraints and ports.
 
 ### List docker swarm nodes with labels
 
