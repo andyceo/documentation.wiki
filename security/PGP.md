@@ -1,5 +1,3 @@
-## PGP
-
 - Создадим мастер-ключ (ключ, который может только заверять другие ключи):
 
         gpg2 --full-gen-key --expert
@@ -75,7 +73,7 @@
 
     (следуйте их официальной инструкции [Adding a new GPG key to your GitHub account](https://help.github.com/articles/adding-a-new-gpg-key-to-your-github-account/))
 
-- Теперь нужно забекапить куда-нибудь в надежное оффлайн-место получившуюся папку `~/,gnupg` и удалить секретную часть ключей и сертификатов их отзыва. Для подробностей см. ссылки.
+- Теперь нужно забекапить куда-нибудь в надежное оффлайн-место получившуюся папку `~/.gnupg` и удалить секретную часть ключей и сертификатов их отзыва. Для подробностей см. ссылки.
 
 Ссылки:
 
@@ -83,7 +81,7 @@
 - [Protecting Code Integrity with PGP — Part 2: Generating Your Master Key](https://www.linux.com/blog/learn/PGP/2018/2/protecting-code-integrity-pgp-part-2-generating-and-protecting-your-master-pgp-key)
 - [Protecting Code Integrity with PGP — Part 3: Generating PGP Subkeys](https://www.linux.com/blog/learn/pgp/2018/2/protecting-code-integrity-pgp-part-3-generating-pgp-subkeys)
 - [Protecting Code Integrity with PGP — Part 4: Moving Your Master Key to Offline Storage](https://www.linux.com/blog/learn/pgp/2018/3/protecting-code-integrity-pgp-part-4-moving-your-master-key-offline-storage)
+- [GPG Offline Master Key](https://gist.github.com/KenMacD/1269309)
 - [Protecting Code Integrity with PGP — Part 5: Moving Subkeys to a Hardware Device](https://www.linux.com/blog/learn/pgp/2018/3/protecting-code-integrity-pgp-part-5-moving-subkeys-hardware-device)
 - [Instructions for exporting/importing (backup/restore) GPG keys](https://gist.github.com/chrisroos/1205934)
-- [GPG Offline Master Key](https://gist.github.com/KenMacD/1269309)
 - [Paperkey - an OpenPGP key archiver](http://www.jabberwocky.com/software/paperkey/)
