@@ -84,6 +84,13 @@
 - Branches to build: origin/tags/*
 
 
+## Если нужно чтобы задача запускала процесс, котрый жил бы после сборки (демон)
+
+Вкратце - нужно запускать процесс, указав переменную окружения `BUILD_ID=dontKillMe`.
+
+- [Spawning processes from build](https://wiki.jenkins.io/display/JENKINS/Spawning+processes+from+build)
+- [ergocicd.sh](https://github.com/ergoplatform/ansible/blob/master/files/scripts/ergocicd.sh)
+
 ## GitHub + Jenkins
 
 - Ставим [GitHub Plugin](https://wiki.jenkins.io/display/JENKINS/GitHub+plugin)
@@ -114,6 +121,7 @@
 - [SSH Slaves](https://plugins.jenkins.io/ssh-slaves): позволяет запускать сборки на удаленных машинах по SSH
 - [Git Parameter Plugin](https://plugins.jenkins.io/git-parameter): позволяет добавить git тег или sha1 ревизии как параметер в сборки с параметрами
 - [Bitbucket](https://plugins.jenkins.io/bitbucket): интеграция с Bitbucket. Возможно этот плагин лучше: [Bitbucket Branch Source](https://plugins.jenkins.io/cloudbees-bitbucket-branch-source), с ним также интегрируются полезные плагины Bitbucket Aged References SCM Filter Plugin, Bitbucket Branch Source Plugin configuration, Bitbucket Jira Validator SCM Filter Plugin, Bitbucket Commit Skip SCM Behaviour
+- [Node and Label parameter](https://plugins.jenkins.io/nodelabelparameter): предоставляет и позволяет задать параметры NODE и LABEL для параметризованных сборок (т.е. сборок с параметрами), в основном применяется, чтобы собирать задачу на нескольких сборочных slave-нодах, и можно указать, на каких именно (указать либо тэг, которыми помечены сборочные ноды - LABEL, либо сами ноды непосредственно - NODE)
 
 ### Остальные плагины
 
