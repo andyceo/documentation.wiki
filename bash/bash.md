@@ -1,7 +1,3 @@
-## Автозагрузка под системами Ubuntu 8.04, 10.04
-
-    update-rc.d openvpn disable
-
 ## Полезные алиасы команд в bash
 
 Чтобы создать алисасы команд для своего профиля (своего пользователя), нужно создать в своей папке home файл `.bash_profile` и скопировать туда содержимое файла `.profile` (т.к. при наличии `.bash_profile`, `.profile` не читается), а затем дописать в конец файла следующие алиасы:
@@ -148,3 +144,11 @@
 Ссылки:
 
 - [UNIX & Linux Shell Scripting Tutorial](http://www.dreamsyssoft.com/unix-shell-scripting/ifelse-tutorial.php)
+
+
+## Разное
+
+- Как узнать какой shell я использую?
+
+        $ echo $0
+        -bash
