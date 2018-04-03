@@ -190,6 +190,18 @@ w, users, last, vipw, who, finger
 - [Best way to make a shell script daemon?](http://stackoverflow.com/questions/3430330/best-way-to-make-a-shell-script-daemon)
 - [Run bash script as daemon](http://stackoverflow.com/questions/19233529/run-bash-script-as-daemon)
 
+Также интересные разъяснения по поводу того, чем отличаются `nohup`, `command &` и `nohup <command> & disown`:
+
+- [Differences between “<command> & disown” and “nohup <command> & disown”](https://askubuntu.com/questions/611968/differences-between-command-disown-and-nohup-command-disown)
+- [Difference between nohup, disown and &](https://unix.stackexchange.com/questions/3886/difference-between-nohup-disown-and)
+- [What's the difference between nohup and ampersand](https://stackoverflow.com/questions/15595374/whats-the-difference-between-nohup-and-ampersand)
+- [How can I detach a process from a bash script?](https://unix.stackexchange.com/questions/269805/how-can-i-detach-a-process-from-a-bash-script)
+
+И просто о том, как оставить процессы запущенными после окончания SSH-сессии:
+
+- [How to keep processes running after ending ssh session?](https://askubuntu.com/questions/8653/how-to-keep-processes-running-after-ending-ssh-session)
+- [How to execute a command in screen and detach?](https://superuser.com/questions/454907/how-to-execute-a-command-in-screen-and-detach)
+
 
 ## Системные логи текущего и предыдущих сеансов (dmesg)
 

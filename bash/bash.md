@@ -152,3 +152,8 @@
 
         $ echo $0
         -bash
+
+    или
+
+        $ echo $SHELL
+        /bin/bash
