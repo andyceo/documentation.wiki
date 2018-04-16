@@ -1,3 +1,7 @@
+## Проверка файла openapi.yaml
+
+см. [check_openapi_spec.sh](https://github.com/ergoplatform/ansible/blob/master/files/scripts/check_openapi_spec.sh)
+
 ## Полезные ссылки
 
 - [OpenAPI.Tools](http://openapi.tools/)
