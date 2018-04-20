@@ -122,6 +122,7 @@
 - [Git Parameter Plugin](https://plugins.jenkins.io/git-parameter): позволяет добавить git тег или sha1 ревизии как параметер в сборки с параметрами
 - [Bitbucket](https://plugins.jenkins.io/bitbucket): интеграция с Bitbucket. Возможно этот плагин лучше: [Bitbucket Branch Source](https://plugins.jenkins.io/cloudbees-bitbucket-branch-source), с ним также интегрируются полезные плагины Bitbucket Aged References SCM Filter Plugin, Bitbucket Branch Source Plugin configuration, Bitbucket Jira Validator SCM Filter Plugin, Bitbucket Commit Skip SCM Behaviour
 - [Node and Label parameter](https://plugins.jenkins.io/nodelabelparameter): предоставляет и позволяет задать параметры NODE и LABEL для параметризованных сборок (т.е. сборок с параметрами), в основном применяется, чтобы собирать задачу на нескольких сборочных slave-нодах, и можно указать, на каких именно (указать либо тэг, которыми помечены сборочные ноды - LABEL, либо сами ноды непосредственно - NODE)
+- [Parameterized Trigger](https://plugins.jenkins.io/parameterized-trigger): позволяет вызвать другую сборку по окончании текущей, и передать параметры из сборки в последующую (downstream) сборку. Для того, чтобы передача параметров работала, нужно, чтобы нижестоящая сборка была "Сборкой с параметрами". Чтобы задать переменные в последующую сборку, используйте `Predefined Parameters`
 
 ### Остальные плагины
 
