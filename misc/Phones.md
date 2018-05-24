@@ -128,3 +128,17 @@ ZE500KL
 - Now open Developer options
 - Look for Root access setting, and set it Apps and ADB or Apps only orADB only, as per your need.
 
+
+## Разное
+
+Можно перекачивать файлы с телефона на комп через USB без GUI.
+
+Порядок нарушен! Читать сначала тут:
+
+    sudo apt-get install jmtpfs
+    jmtpfs -h
+    sudo mkdir /media/myphone
+    sudo jmtpfs /media/myphone -o uid=1000,gid=1000,allow_other
+    jmtpfs -l
+    sudo umount /media/myphone
+    fusermount -u /media/myphone
