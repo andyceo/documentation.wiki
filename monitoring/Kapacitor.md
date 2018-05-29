@@ -32,11 +32,28 @@ See:
 
 ### Kapacitor HTTP API
 
-Порт: 9092, прокинут в контейнере
+Порт: 9092, прокинут (EXPOSE) в контейнере
 
-Есть HTTP API, по которому можно ставить задачи Капаситору и вообще взаимодействовать с ним. Клиент командной строки использует это API.
+Есть HTTP API, по которому можно ставить задачи Kapacitor и вообще взаимодействовать с ним. Клиент командной строки использует это же API. В качестве параметров для GET-запросов используются параметры запроса (query paramaters), а для не-GET (POST и других) запросов нужно в теле запроса передать json, который бы содержал нужные параметры.
 
-See https://docs.influxdata.com/kapacitor/v1.5/working/api/
+Примеры:
+
+- PING: `curl -X GET -v http://kapacitor:9092/kapacitor/v1/ping`
+- Список задач (tasks): `curl -X GET -v http://kapacitor:9092/kapacitor/v1/tasks`
+- Список шаблонов (templates): `curl -X GET -v http://kapacitor:9092/kapacitor/v1/templates`
+- Список записей (recordings): `curl -X GET -v http://kapacitor:9092/kapacitor/v1/recordings`
+- Список записей (replays): `curl -X GET -v http://kapacitor:9092/kapacitor/v1/replays`
+- Список тем (topics) предупреждений (alerts): `curl -X GET -v http://kapacitor:9092/kapacitor/v1/alerts/topics`
+- Узнать текущую конфигурацию: `curl -X GET -v http://kapacitor:9092/kapacitor/v1/config`
+- Создать storage backup: `curl http://kapacitor:9092/kapacitor/v1/storage/backup > kapacitor.db`
+- Восстановить storage backup: `cp kapacitor.db ~/.kapacitor/kapacitor.db` - т.е. простое копирование файла БД в нужную папку
+- Список сервисов, которые можно протестировать: `curl -X GET -v http://kapacitor:9092/kapacitor/v1/service-tests`
+- Узнаем необходимые параметры для тестирования сервиса Slack: `curl -X GET -v http://kapacitor:9092/kapacitor/v1/service-tests/slack`
+- Протестируем сервис Slack (с параметрами по умолчанию): `curl -X POST -d "{}" -v http://kapacitor:9092/kapacitor/v1/service-tests/slack`
+- Показать Debug vars: `curl -X GET -v http://kapacitor:9092/kapacitor/v1/debug/vars`
+- Показать все пути API (routes): `curl -X GET -v http://kapacitor:9092/kapacitor/v1/:routes`
+
+Источник: [Kapacitor HTTP API](https://docs.influxdata.com/kapacitor/v1.5/working/api/)
 
 
 ### TICKScript
