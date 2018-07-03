@@ -20,48 +20,48 @@
 ## Команды и работа
 
 * **pvcreate** - создание физического тома LVM.
-  
-     Работа с LVM начинается с создания физических томов с помощью команды `pvcreate`: 
-      
-          sudo pvcreate /dev/sda1
+
+    Работа с LVM начинается с создания физических томов с помощью команды `pvcreate`: 
+
+        sudo pvcreate /dev/sda1
 
 * **pvs** - вывести список всех доступных физических томов.
-  
+
 * **vgcreate** - создать группу томов.
 
-          vgcreate -s 32M vg /dev/sda /dev/sdb
+        vgcreate -s 32M vg /dev/sda /dev/sdb
 
-     Опция -s задаёт размер физического блока. По умолчанию он равен 4 MiB, но нет смысла дробить дисковое пространство так мелко.
+    Опция -s задаёт размер физического блока. По умолчанию он равен 4 MiB, но нет смысла дробить дисковое пространство так мелко.
 
 * **lvcreate** - создать логические тома. Теперь можно создать логические тома:
 
-          lvcreate -n first -L 20G vg
-          lvcreate -n second -L 30G vg
+        lvcreate -n first -L 20G vg
+        lvcreate -n second -L 30G vg
 
-     Эти команды создадут устройства `/dev/vg/first` и `/dev/vg/second` размером 20 GiB и 30 GiB соответственно. Список всех логических томов можно увидеть с помощью команды `lvs`.
+    Эти команды создадут устройства `/dev/vg/first` и `/dev/vg/second` размером 20 GiB и 30 GiB соответственно. Список всех логических томов можно увидеть с помощью команды `lvs`.
 
 * **lvs** - список всех логических томов.
 
 * **vgchange** - активация группы томов. После перезагрузки системы или выполнения команды vgchange -an, ваши группы томов и логические тома находятся в неактивном состоянии. Для их активации необходимо выполнить команду
-  
-          vgchange -a y vg
+
+        vgchange -a y vg
 
 * **lvremove** - удалить логический том.
 
-          lvremove vg/first
+        lvremove vg/first
           
     Удалить можно только неиспользующийся том. Если том содержит файловую систему, то сначала её нужно отмонтировать.
 
 * **vgextend** - добавить новый винчестер в группу томов.
-   
-          pvcreate /dev/sdc
-          vgextend vg /dev/sdc
+
+        pvcreate /dev/sdc
+        vgextend vg /dev/sdc
 
 * **pvremove** - убрать из группы томов винчестер
-   
-          pvmove /dev/sda
-          vgreduce vg /dev/sda
-          pvremove /dev/sda
+
+        pvmove /dev/sda
+        vgreduce vg /dev/sda
+        pvremove /dev/sda
 
 * **pvmove** - переносит все используемые физические блоки с указанного физического тома на другие физические тома, имеющие достаточное количество свободных блоков.
   
@@ -69,49 +69,49 @@
    
     Уменьшим логический том vg/second, содержащий ReiserFS, до 20 GiB:
     
-          resize_reiserfs -s 19G /dev/vg/second
-          lvresize -L 20G vg/second
-          resize_reiserfs /dev/vg/second
+        resize_reiserfs -s 19G /dev/vg/second
+        lvresize -L 20G vg/second
+        resize_reiserfs /dev/vg/second
           
     Теперь увеличим тот же том до 40 GiB:
     
-          lvresize -L 40G vg/second
-          resize_reiserfs /dev/vg/second
+        lvresize -L 40G vg/second
+        resize_reiserfs /dev/vg/second
           
     Для файловых систем `ext4` и `btrfs` нужно сначала просто сделать изменение размера логического тома, который ее содержит:
     
-          lvresize -L 40G vg/second
+        lvresize -L 40G vg/second
     
     Теперь нужно изменить размер файловой системы, которая существует на этом логическом диске.
     
     Для `btrfs`:
     
-          sudo btrfs filesystem resize max /var/www
+        sudo btrfs filesystem resize max /var/www
     
     `max` говорит что нужно использовать все свободное на логическом диске место, `/var/www` - это путь до mount-точки этой файловой системы (см. `/etc/fstab`). Убедиться в том, что файловая система изменила размер, можно запустив команду `btrfs filesystem show`, однако там файловые системы идентифицируются не по mount-точке, а `/dev/dm-1`.
     
     Для `ext4`:
     
-          sudo fsadm resize /dev/ssdlvg/lvvarwww
+        sudo fsadm resize /dev/ssdlvg/lvvarwww
           
     без переданного параметра размера - задаст максимальный размер. Иногда эта команда возвращает ошибку `fsadm: Cannot get readlink "/media/data"`, тогда можно попробовать другую:
 
-          sudo resize2fs /dev/hddlvg/lvdata
+        sudo resize2fs /dev/hddlvg/lvdata
           
     Также, можно перед изменением размера, отмонтировать файловую систему, и проверить ее на ошибки:
     
-          sudo umount /dev/hddlvg/lvdata
-          sudo fsck -f /dev/hddlvg/lvdata
+        sudo umount /dev/hddlvg/lvdata
+        sudo fsck -f /dev/hddlvg/lvdata
 
     Создать файловую систему `ext4` без резервных блоков (по умолчанию используется 5% блоков для устранения фрагментации и резерва места для root) можно командой:
 
-          sudo mkfs.ext4 -m 0 /dev/hddlvg/lvdata
+        sudo mkfs.ext4 -m 0 /dev/hddlvg/lvdata
     
 * **lvextend** - почти то же самое, что `lvresize`, но предназначена в основном для расширения логического тома. Вот как можно расширить том на все доступное в группе этого тома пространство:
 
-          sudo lvextend -l +100%FREE /dev/hddlvg/lvdata
-     
-     В данной команде идет добавление (`+`) к тому `/dev/hddlvg/lvdata` всех 100% свободных экстентов, таким образом диск расширяется.
+        sudo lvextend -l +100%FREE /dev/hddlvg/lvdata
+
+В данной команде идет добавление (`+`) к тому `/dev/hddlvg/lvdata` всех 100% свободных экстентов, таким образом диск расширяется.
 
 
 ## Зеркалирование данных
