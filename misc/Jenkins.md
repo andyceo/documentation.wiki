@@ -7,7 +7,7 @@
         --env JAVA_OPTS=-Dhudson.footerURL=http://jenkins.example.com-Djava.awt.headless=true -Dhudson.security.csrf.requestfield=crumb \
         jenkins/jenkins:lts-alpine
 
-Не забудьте пробросить проксирующий nginx на порт 8080.
+Не забудьте пробросить проксирующий nginx на порт 8080. Также, имейте в виду, что порт 50000 нужен для подключения дополнительных сборщиков через JLPN (Java Web Start). Если вы будете подключать их через `SSH Slaves`, то пробрасывать этот порт не нужно.
 
 Также имейте в виду (особенно если вы используете образ на основе Alpine), что переменная `JAVA_OPTS` может называться по-другому в разных дистрибутивах Linux (`JENKINS_JAVA_OPTIONS`, например), а также `JAVA_OPTS` и `JENKINS_JAVA_OPTIONS` могут использоваться совместно, для разных настроек. Например для `jenkins/jenkins:lts-alpine`:
 
@@ -18,14 +18,17 @@
 
 В первый запуск, Jenkins создаст админ-пользователя (по умолчанию `admin`). Jenkins создаст файл с паролем в своей директории `$JENKINS_HOME/secrets/initialAdminPassword`.
 
+
 ## Перезапуск Jenkins
 
 - (jenkins_url)/safeRestart - Завершает запущенные задачи. Новые задачи ставит в очередь и выполнит после перезагрузки.
 - (jenkins_url)/restart - Рестартует, не ожидая завершения задач.
 
+
 ## Включение авторизации по LDAP
 
 @todo
+
 
 ## Настройка SSH-slaves в виде контейнеров
 
@@ -42,7 +45,8 @@
 
 Остальные параметры выберите по своему усмотрению.
 
-## Дергаем задачу (она же билд, таск) удаленно
+
+## Дергаем задачу (она же билд, таск, джоб) удаленно
 
 Чтобы дернуть удаленно, понадобиться сделать POST-запрос с помощью CURL с токеном конкретного пользователя, т.е. задача будет выполняться из-под этого пользователя.
 
@@ -84,12 +88,23 @@
 - Branches to build: origin/tags/*
 
 
+## Передаем переменные из вышестоящей (upstream) сборки в нижестоящую (downstream)
+
+Для этого нижестоящая сборка должна быть настроена как сборка с параметрами.
+
+1. В нижестоящей сборке добавить параметры сборки (`Build parameters`)
+2. В вышестоящей сборке добавить послесборочную операцию (`post build action`) `Trigger parameterized build on other projects`
+3. В вышестоящей сборке в этой послесборочной операции добавить параметры `Add Parameters`, выбрать `Predefined Parameters` и в поле настроить отображение переменных из вышестоящей сборки в нижестоящую, например: `PARENT_JOB_NAME=${JOB_NAME}`. Можно также просто передать в нижестоящую сборку все параметры, выбрав `Current Build parameters`
+4. В нижестоящей сборке можно теперь обращаться к параметрам, заданным из вышестоящей сборки как к обычным переменным.
+
+
 ## Если нужно чтобы задача запускала процесс, котрый жил бы после сборки (демон)
 
 Вкратце - нужно запускать процесс, указав переменную окружения `BUILD_ID=dontKillMe`.
 
 - [Spawning processes from build](https://wiki.jenkins.io/display/JENKINS/Spawning+processes+from+build)
 - [ergocicd.sh](https://github.com/ergoplatform/ansible/blob/master/files/scripts/ergocicd.sh)
+
 
 ## GitHub + Jenkins
 
@@ -123,12 +138,16 @@
 - [Bitbucket](https://plugins.jenkins.io/bitbucket): интеграция с Bitbucket. Возможно этот плагин лучше: [Bitbucket Branch Source](https://plugins.jenkins.io/cloudbees-bitbucket-branch-source), с ним также интегрируются полезные плагины Bitbucket Aged References SCM Filter Plugin, Bitbucket Branch Source Plugin configuration, Bitbucket Jira Validator SCM Filter Plugin, Bitbucket Commit Skip SCM Behaviour
 - [Node and Label parameter](https://plugins.jenkins.io/nodelabelparameter): предоставляет и позволяет задать параметры NODE и LABEL для параметризованных сборок (т.е. сборок с параметрами), в основном применяется, чтобы собирать задачу на нескольких сборочных slave-нодах, и можно указать, на каких именно (указать либо тэг, которыми помечены сборочные ноды - LABEL, либо сами ноды непосредственно - NODE)
 - [Parameterized Trigger](https://plugins.jenkins.io/parameterized-trigger): позволяет вызвать другую сборку по окончании текущей, и передать параметры из сборки в последующую (downstream) сборку. Для того, чтобы передача параметров работала, нужно, чтобы нижестоящая сборка была "Сборкой с параметрами". Чтобы задать переменные в последующую сборку, используйте `Predefined Parameters`
+- [Copy Artifact](https://plugins.jenkins.io/copyartifact) - копирует артефакты и просто файлы из директории сборки проекта в другой проект. В задаче, из которой артефакты копируются, надо настроить параметр `Permission to Copy Artifact` - он должен быть включен, а в выпадающем поле должны быть либо перечислены все задачи, которые будут копировать из этой задачи артефакты, либо поле должно быть пустым (всем задачам разрешено копировать артефакты из данной задачи). Можно вообще не задавать этот параметр, но это зависит от прав на задачу, кто может ее/ее артефакты смотреть, доступна ли она для анонимов. В задаче, которая будет копировать артефакты, в разделе "Сборка" нужно создать шаг сборки `Copy artifacts from another project` и указать необходимые поля. Для копирования файлов из workspace нужно для поля `Which build` выбрать `Copy from WORKSPACE of latest completed build`. В поле `Artifacts to copy` нужно настроить путь до файла(ов), можно использовать маски `*`.
+- [Conditional BuildStep](https://plugins.jenkins.io/conditional-buildstep) - позволяет создать шаг сборки, который будет выполнен при каких-либо условиях, в качестве условий, можно задать shell-скрипт.
 
 ### Остальные плагины
 
 - [InfluxDB](https://plugins.jenkins.io/influxdb): позволяет отсылать метрики Jenkins о сборках в InfluxDB-базу. Нестабильный плагин, требует включения необязательных плагинов, а без них падает с ошибкой. Судя по всему, годен только для Java-based проектов с включенными тестами JUnit и подобными
 - [FindBugs](https://plugins.jenkins.io/findbugs): для Java-проектов - позволяет построить график stability, в зависимости от отчетов утилиты findbugs. Требуется настроить шаг после сборки и указать в нем где лежит файл отчета в формате xml, образовавшийся на шагах сборки.
 - [Static Analysis Collector](https://plugins.jenkins.io/analysis-collector): агрегирует данные многих утилит статического анализа кода наподобие findbugs.
+- [Purge Build Queue](https://plugins.jenkins.io/purge-build-queue-plugin) - предоставляет ссылку для удаления всех сборок в очереди сборок конкретной задачи (т.е. надо зайти на страницу конкретной задачи)
+
 
 ## Работа с артефактами Jenkins
 
