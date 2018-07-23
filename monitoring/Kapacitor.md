@@ -60,10 +60,17 @@ See:
 
 Одинарные и двойные кавычки работают по-разному! Значения надо брать в одинарные кавычки, названия полей - в двойные.
 
+Ссылки:
+
+- [Introducing the TICKscript language](https://docs.influxdata.com/kapacitor/v1.5/tick/introduction/)
+- [TICKscript syntax](https://docs.influxdata.com/kapacitor/v1.5/tick/syntax/)
+- [Примеры в исходниках Kapacitor](https://github.com/influxdata/kapacitor/tree/master/examples)
+- [Примеры в исходниках Kapacitor - tick-скрипты](https://github.com/influxdata/kapacitor/tree/master/examples/nodes/tasks)
+
 
 ### Разное
 
-Для работы Kapacitor потребуется указать админский (рутовый) аккаунт от InfluxDB, для того, чтобы Kapacitor могу управлять подписками и подписываться самостоятельно на новые базы.
+Для работы Kapacitor потребуется указать админский (рутовый) аккаунт от InfluxDB, для того, чтобы Kapacitor мог управлять подписками и подписываться самостоятельно на новые базы.
 
 Можно настроить Kapacitor так, чтобы ему не требовались админские права, но в этом случае придется управлять подписками самостоятельно.
 
