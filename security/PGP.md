@@ -85,3 +85,8 @@
 - [Protecting Code Integrity with PGP — Part 5: Moving Subkeys to a Hardware Device](https://www.linux.com/blog/learn/pgp/2018/3/protecting-code-integrity-pgp-part-5-moving-subkeys-hardware-device)
 - [Instructions for exporting/importing (backup/restore) GPG keys](https://gist.github.com/chrisroos/1205934)
 - [Paperkey - an OpenPGP key archiver](http://www.jabberwocky.com/software/paperkey/)
+
+
+## Разное
+
+Возможно, чтобы работать с менеджером паролей `pass`, нужно будет сделать полное доверие ключу: `gpg --edit-key 11112222`, `trust`, `5`, `save`
