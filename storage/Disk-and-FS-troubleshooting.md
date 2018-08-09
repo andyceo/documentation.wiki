@@ -7,7 +7,7 @@
 Узнаем, замонтирована файловая система или нет, и если да, то куда:
 
     mount
-    
+
 получим примерно такой вывод:
 
     .....
@@ -15,17 +15,17 @@
     /dev/sda1 on /media/your/mounted/path type ext4 (rw,nosuid,nodev,uhelper=udisks2)
     .....
     .....
-    
+
 поэтому, чтобы продолжить, систему надо сначала отмонтировать:
 
     sudo umount /media/your/mounted/path
-    
+
 После этого, можно начать восстановление файловой системы с помощью утилиты `e2fsck`:
-    
+
     sudo e2fsck -cty /dev/sda1
-    
+
 Обратите внимание, что нужно указывать именно раздел (`/dev/sda1`), а не устройство (`/dev/sda`). Указание устройства вмето раздела приведет к подобной ошибке:
-  
+
     e2fsck 1.42.9 (4-Feb-2014)
     ext2fs_open2: Bad magic number in super-block
     e2fsck: Superblock invalid, trying backup blocks...
@@ -38,17 +38,17 @@
       e2fsck -b 8193 <устройство>
     or
       e2fsck -b 32768 <устройство>
-    
+
 также можно указывать устройство lvm (логический диск):
-    
+
     sudo e2fsck -cty /dev/mapper/your-logical-volume
-    
+
 Эта команда просканирует диск с помощью утилиты `badblocks`, и затем попытается исправить ошибку. Утилита `badblocks` просто помечает в существующей файловой системе не заремапленные винчестером bad блоки (либо у винчестера уже закончились резервные сектора, что очень плохо для его дальнейшей жизни, либо система успела наткнутся на bad блок, который винчестер ещё не успел спрятать, что значит что скорее всего такой сектор после ремапа будет нормально читаться и писаться). На не отформатированных разделах не работает. Если раздел переформатировать - то нужно будет заново запускать эту утилиту. Или форматировать сразу с опцией отключающей быстрое форматирование, в этом случае форматирование будет происходить с верификацией и все бэдблоки будут занесены в карту диска, до следующего форматирования. Такая система отметки bad блоков в файловых системах существует со времен появления первых дискет и винчестеров (в те времена винчестеры не умели прятать bad блоки автоматом, да и вообще не умели их прятать).
 
 Также можно запустить более жесткое сканирование на плохие блоки (запись случайных паттернов в блок) с помощью команды:
 
     sudo e2fsck -cc -ty /dev/sda
-    
+
 Опции `-cc` и `-c` определяют режим сканирования на плохие сектора.
 
 ## Починка на уровне самого диска (S.M.A.R.T.)
@@ -72,7 +72,7 @@
 Убедимся, что этот сектор действительно не может быть прочитан:
 
     sudo hdparm --read-sector 1261069669 /dev/sda
-    
+
 Вывод:
 
     /dev/sda: Input/Output error
@@ -84,15 +84,15 @@
     sudo hdparm --write-sector 1261069669 /dev/sda
     
 Вывод:
-    
+
     /dev/sda:
     Use of --write-sector is VERY DANGEROUS.
     You are trying to deliberately overwrite a low-level sector on the media
     This is a BAD idea, and can easily result in total data loss.
     Please supply the --yes-i-know-what-i-am-doing flag if you really want this.
-    
+
     Program aborted.
-    
+
 Нужно предоставить флаг `--yes-i-know-what-i-am-doing`, чтобы команда была действительно выполнена:
 
     sudo hdparm --write-sector 1261069669 –yes-i-know-what-i-am-doing /dev/sda
@@ -100,7 +100,7 @@
 Вывод:
 
     /dev/sda: re-writing sector 1261069669: succeeded
-    
+
 Теперь, можно использовать `hdparm` снова, чтобы проверить доступность перераспределенных секторов:
 
     sudo hdparm --read-sector 1261069669 /dev/sda
@@ -119,7 +119,7 @@
 
     5 Reallocated_Sector_Ct   0x0033   100   100   005    Pre-fail  Always       –       2
     196 Reallocated_Event_Count 0x0032   100   100   000    Old_age   Always       –       2
-    
+
 Эту процедуру нужно повторить для всех сбойных секторов.
 
 ## Диагностика
@@ -134,11 +134,11 @@
 В первом случае, любой из смарт-тестов, закончившийся ошибкой, или не закончившийся из-за ошибки, говорит о проблеме с диском. Ясно, что из-за проблемы с диском может быть проблема с файловой системой, но она может никак себя не проявлять, если проблемное место пока не используется файловой системой. Запустите полный смарт-тест в фоновом режиме, чтобы проверить диск:
 
     sudo smartctl -t long /dev/sda
-    
+
 Можно периодически подсматривать за прогрессом (`-d ata` представляет SATA-диск):
 
     sudo smartctl -d ata -a /dev/sda
-    
+
 или
 
     sudo smartctl -c /dev/sda | grep remain -B 1
@@ -151,7 +151,7 @@
     # 2  Short offline       Completed: read failure       90%     10621         893916872
     # 3  Short offline       Completed: read failure       90%     10621         893916872
     # 4  Extended offline    Completed: read failure       50%     10620         893916872
-    
+
 После этого, надо выяснить, какому разделу (partition) принадлежит этот битый лог, какой файловой системе, и запустить команды из пункта **Починка**.
 
 ### dmesg
@@ -185,7 +185,7 @@
 Посмотреть все найденные плохие сектора за время текущей сессии можно следующей командой:
 
     dmesg | grep "dev sda, sector"
-    
+
 Получите примерно следующий вывод:
 
     [195026.031492] end_request: I/O error, dev sda, sector 962151624
@@ -195,11 +195,11 @@
     [209375.274001] end_request: I/O error, dev sda, sector 893916872
     [209377.180616] end_request: I/O error, dev sda, sector 893918616
     [209379.111782] end_request: I/O error, dev sda, sector 893918616
-    
+
 Можно собрать все подобные сектора в один файл:
 
     dmesg | grep "dev sda, sector" | cut -d " " -f 8 | uniq | sort > badsectors.txt
-    
+
 ## Ссылки
 
 - [Smartmontools Ubuntu Wiki [en]](https://help.ubuntu.com/community/Smartmontools)
@@ -210,3 +210,4 @@
 - [Подробное описание полей S.M.A.R.T.](http://www.ixbt.com/storage/hdd-smart-testing.shtml)
 - [Forcing a hard disk to reallocate bad sectors](http://www.sj-vs.net/forcing-a-hard-disk-to-reallocate-bad-sectors/)
 - [Гальванизация трупа: как удалось оживить битый HDD для хранения чего-нибудь ненужного](http://habrahabr.ru/post/252211/)
+- [Исправление ошибок файловой системы Ubuntu «Файловая система доступна только для чтения»](http://nastroyvse.ru/opersys/lix/oshibka-dostupa-k-fajlam-v-ubutu.html)
