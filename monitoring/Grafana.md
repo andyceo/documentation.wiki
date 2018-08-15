@@ -48,7 +48,7 @@
 Ссылки:
 
 - [Grafana](http://grafana.org/)
-- [Grafana Docker image Github repository](https://github.com/grafana/grafana-docker)
+- [Grafana main Github repository](https://github.com/grafana/grafana) (see Dockerfile and `/packaging` dir for Docker builds details)
 - [The official Grafana docker image](https://hub.docker.com/r/grafana/grafana/)
 - [Grafana Configuration](http://docs.grafana.org/installation/configuration/)
 - [Using InfluxDB + Grafana to Display Network Statistics](http://lkhill.com/using-influxdb-grafana-to-display-network-statistics/)
