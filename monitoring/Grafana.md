@@ -52,3 +52,9 @@
 - [The official Grafana docker image](https://hub.docker.com/r/grafana/grafana/)
 - [Grafana Configuration](http://docs.grafana.org/installation/configuration/)
 - [Using InfluxDB + Grafana to Display Network Statistics](http://lkhill.com/using-influxdb-grafana-to-display-network-statistics/)
+
+
+## Обновление плагинов Grafana в Docker
+
+    sudo docker container exec -ti <CONTAINER-ID> /usr/share/grafana/bin/grafana-cli plugins update-all
+    sudo docker container restart <CONTAINER-ID>
