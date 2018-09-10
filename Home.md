@@ -54,6 +54,7 @@
     * [Redis](Redis)
     * [InfluxDB](InfluxDB)
     * [OrientDB](OrientDB)
+    * [PostgreSQL](PostgreSQL)
 * Системы контроля версий (VCS), Continuous Integration (CI)
     * [Git](Git)
     * [Gitosis](Gitosis)
