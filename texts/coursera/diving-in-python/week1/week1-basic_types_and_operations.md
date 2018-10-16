@@ -608,7 +608,37 @@ Bytes literals are always prefixed with 'b' or 'B'; they produce an instance of 
 
 ## Базовые типы: объект None
 
-[Слайды]()
+[Слайды](https://d3c33hcgiwev3.cloudfront.net/_7ab638d78b9f0a4de4cbd20249a02688_basic_types_none.slides.html?Expires=1539820800&Signature=X6ans4nLY-8PcR4rS24W4BSXSeYbe3c1N~57XOqlnSPeazqIcwZSRe8d5r1LbYqpeRlNNo9sXZx-5hfAW~AVCaFORx56232dXGloxNYpFOOl0mNR1~Y90zqORrcLP8drrDDWGxDYN9hxvPiAJPcfognND6aYz-E0pH00zmeeOZ0_&Key-Pair-Id=APKAJLTNE6QMUY6HBC5A)
+
+    answer = None
+
+По сути None это значение специального типа NoneType, используемое на практике для обозначения отсутствия значения. Если вы знаете C можете рассматривать его как нулевой указатель.
+
+    print(type(None))
+    # <class 'NoneType'>
+
+    bool(None)
+    # False
+
+    answer = None
+    if not answer:
+        print("Ответ не получен")
+    # Ответ не получен
+
+    income = 0
+    if not income:
+        print("Ничего не заработали")
+    # Ничего не заработали
+
+    income = None
+    if income is None:
+        print("Еще не начинали продавать")
+    elif not income:
+        print("Ничего не заработали")
+    # Еще не начинали продавать
+
+Вы часто увидите None в именованных аргументах функций или методах классов как значение по умолчанию - это обычно применяется тогда, когда аргумент является не обязательным - то есть функция или метод могут работать и тогда когда аргумент явным образом не передали при вызове. Также часто этим значением инициализируют атрибуты экземпляров классов, чтобы потом в нужный момент переопределить каким-то значением.
+
 
 ## Конструкции управления потоком
 
