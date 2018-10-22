@@ -1,17 +1,21 @@
+Документация относится к open-source варианту InfluxDB (InfluxDB OSS). В примерах везде используется докер-образ `influxdb:1.6-alpine`, есди нет - не успел обновить.
+
+
 ## Устанавливаем InfluxDB на сервер в Docker-контейенере
 
-Мы будем разворачивать без поддержки SSL, без поддержки кластеров, но с заданным админ-пользователем `ADMIN_USER` и паролем по умолчанию `INFLUXDB_INIT_PWD`, который будет использован для админ-пользователя и пользователей, что будут созданы для баз из параметра `PRE_CREATE_DB`:
+Мы будем разворачивать без поддержки SSL, без поддержки кластеров (кластеры остались только в InfluxDB Enterprise), но с заданным админ-пользователем `INFLUXDB_ADMIN_USER` с паролем `INFLUXDB_ADMIN_PASSWORD`, включив обязательную идентификацию пользователей `INFLUXDB_HTTP_AUTH_ENABLED`, создав базу данных `INFLUXDB_DB` при старте, из официального докер-образа `influxdb`:
 
     sudo docker run -d --name influxdb \
         --restart always \
-        -p 8083:8083 \
         -p 8086:8086 \
         -v /data/influxdb:/data \
-        -e ADMIN_USER="root" \
-        -e INFLUXDB_INIT_PWD="123qwe" \
-        -e PRE_CREATE_DB="grafana;test" \
-        tutum/influxdb:0.10
-        
+        -e INFLUXDB_ADMIN_USER="root" \
+        -e INFLUXDB_ADMIN_PASSWORD="123qwe" \
+        -e INFLUXDB_DB="testdb" \
+        influxdb:1.6-alpine
+
+Список доступных переменных окружения можно посмотреть [тут](https://hub.docker.com/_/influxdb/).
+
 Удалить InfluxDB полностью, включая данные:
 
     sudo docker rm -f influxdb && sudo rm -rf /data/influxdb
@@ -57,22 +61,35 @@
     Connected to http://localhost:8086 version 0.9.2.1
     InfluxDB shell 0.9.2.1
     >
-    
+
 Или:
 
     sudo docker run --rm --net docknet -it influxdb:1.0.0-beta2 influx -host influxdb
-    
+
 Можно взять файл, который будет содержать дефолтные настройки, объединенные с текущими прочитанными из конфигурационного файла настройками:
 
     sudo docker exec -ti influxdb influxd config
 
 Обычно эту команду делают, когда обновляют InfluxDB. Полученный файл можно сохранить в системе контроля версий.
 
+
+## Дисковая утилита influx_inspect
+
+Позволяет:
+
+- посмотреть подробную информацию о дисковых шардах
+- экспортирует данные из шарды в формат line protocol, который затем можно вставить обратно в БД
+- преобразовывает TSM (in-memory) шарды в TSI (disk-based) индексированные шарды
+
+Подробнее: [Influx Inspect disk utility](https://docs.influxdata.com/influxdb/v1.6/tools/influx_inspect/), а также раздел **Обновление с InfluxDB 1.4 до 1.6 с включенной TSI** этой страницы.
+
+
 ## Получить конфиг по умолчанию
 
     sudo docker container run --rm influxdb:alpine influxd config > /tmp/influxdb.conf
 
 Затем можно сравнить с вашим конфигом, используя `diff` или `meld`.
+
 
 ### Краткие полезные команды языка InfluxQL
 
@@ -122,6 +139,7 @@
 
         curl -i -X POST 'http://influxdb:8086/query?pretty=true' -u 'USERNAME:PASSWORD' --data-urlencode "q=CREATE DATABASE mydb; CREATE USER <username> WITH PASSWORD <password>; GRANT ALL ON mydb TO <username>;"
 
+
 ## Пример Ansible-команд для запуска InfluxDB
 
     - name: Run container with InfluxDB
@@ -150,6 +168,32 @@
     - name: Execute some queries to the InfluxDB
       shell: docker exec -ti influxdb /usr/bin/influx -host=127.0.0.1 -port=8086 -username="{{ influxdb.admin_user }}" -password="{{ influxdb.init_pwd }}" -execute="ALTER RETENTION POLICY "default" ON "grafana" DURATION 72h REPLICATION 1 DEFAULT; CREATE USER grafana WITH PASSWORD '{{ influxdb.users.grafana }}'; GRANT READ ON grafana TO grafana"
 
+
+## Обновление с InfluxDB 1.4 до 1.6 с включенной TSI
+
+Запустить над данными:
+
+    sudo docker run --rm -ti -v /data/influxdb:/var/lib/influxdb:rw influxdb:1.6-alpine sh -il
+
+В открывшейся командной строке запустить:
+
+    influx_inspect buildtsi -datadir /var/lib/influxdb/data -waldir /var/lib/influxdb/wal
+
+Дождаться окончания операции.
+
+Поменять в конфиге в секции`[data]`:
+
+    index-version = "inmem"
+
+на
+
+    index-version = "tsi1"
+
+Запустить InfluxDB.
+
+Отсюда: https://docs.influxdata.com/influxdb/v1.6/administration/upgrading/
+
+
 ## Ссылки
 
 - [Time Series, метрики и статистика: знакомство с InfluxDB](https://habrahabr.ru/company/selectel/blog/245515/)
@@ -160,3 +204,4 @@
 - [Database Management](https://docs.influxdata.com/influxdb/v0.10/query_language/database_management/)
 - [PulseDB для временных рядов](http://docslide.us/technology/pulsedb-.html)
 - [Simple data visualization stack with Docker, InfluxDB and Grafana](http://davidanguita.name/articles/simple-data-visualization-stack-with-docker-influxdb-and-grafana/)
+- [TSI](https://docs.influxdata.com/influxdb/v1.6/concepts/time-series-index/)
