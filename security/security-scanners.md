@@ -1,0 +1,3 @@
+- [The OWASP Foundation](https://www.owasp.org)
+- [sqlmap](http://sqlmap.org/)
+- [Web Application Attack and Audit Framework](http://w3af.org/)
