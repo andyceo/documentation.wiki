@@ -1,5 +1,6 @@
 ## Ссылки
 
+
 ### Книги
 
 - [Intermediate Python](https://www.gitbook.com/book/lancelote/intermediate-python/details)
@@ -10,23 +11,28 @@
 * http://toly-blog.ru/programming/python-recepty-druzhim-python-i-mysql/
 * http://python.su/blog/public/2008/09/17/dostup-k-bazam-dannyih-python-and-mysql/
 
+
 ### Скачивание страниц:
 
 * http://python.su/forum/viewtopic.php?id=6907
 * http://whiteglasses.livejournal.com/112996.html
 * http://blenderartists.org/forum/showthread.php?204431-Python-3-URLlib()
 
+
 ### Классы и ООП
 
 * http://www.ibm.com/developerworks/ru/library/l-python_part_6/index.html
+
 
 ### Создание модулей и пакетов (modules and packages)
 
 * [Python 201: Creating Modules and Packages](https://www.blog.pythonlibrary.org/2012/07/08/python-201-creating-modules-and-packages/)
 
+
 ## Портирование PHP на Python
 
 - [Php2Python](http://www.php2python.com/)
+
 
 ### Регулярки:
 
@@ -34,21 +40,25 @@
 * http://docs.python.org/py3k/library/re.html
 * http://www.linux.org.ru/forum/development/3804180
 
+
 ### bpython и python3 по умолчанию
 
 * http://groups.google.com/group/bpython/browse_thread/thread/5dc4d455e8e5287e#
 * http://otvety.google.ru/otvety/thread?tid=220fab22d6f36357&pli=1
+
 
 ### демон или служба на python в windows
 
 * http://xgu.ru/wiki/Python#.D0.9A.D0.B0.D0.BA_.D1.81.D0.BE.D0.B7.D0.B4.D0.B0.D1.82.D1.8C_.D0.BF.D1.80.D0.BE.D0.B3.D1.80.D0.B0.D0.BC.D0.BC.D1.83-.D0.B4.D0.B5.D0.BC.D0.BE.D0.BD.3F
 * http://ru.w3support.net/index.php?db=so&id=32404
 
+
 ### трейдинг на python
 
 * http://pypi.python.org/pypi/marketwizard (оно же http://marketwizard.algomarkets.ru/moin.wsgi/MarketWizard, http://marketwizard.algomarkets.ru/moin.wsgi/%D0%A3%D1%87%D0%B5%D0%B1%D0%BD%D0%B8%D0%BA, также: http://www.ux.ua/a1493/?nt=102, http://www.linuxformat.ru/free-projects/marketwizard.phtml)
 * http://sourceforge.net/projects/itrade/
 * http://ta-lib.org/hdr_lnk.html
+
 
 ### Удаленный блокнот IPython Notebooks
 
@@ -66,6 +76,22 @@
 
 [Remote Access to IPython Notebooks via SSH](https://coderwall.com/p/ohk6cg/remote-access-to-ipython-notebooks-via-ssh)
 
-### Форматирование чисел с плаваяющей запятой
+
+### Форматирование чисел с плавающей запятой
 
 - [Formatting floats to a specific number of significant digits in Python](http://randlet.com/blog/python-significant-figures-format/)
+
+
+### Различные утилиты для работы с Python-кодом
+
+- [Radon](https://pypi.org/project/radon) - подсчитывает множество метрик кода, цикломатическую сложность, легкость поддержки и т.п.
+- [cohesion](https://pypi.org/project/cohesion/) - меряет сцепленность классов
+- [eradicate](https://pypi.org/project/eradicate/) - удаляет закомментированный код из файлов
+- [vulture](https://pypi.org/project/vulture/) - находит мертвый (неиспользуемый) код
+- [isort](https://pypi.org/project/isort/) - красивая, единообразная сортировка операторов `import`
+- [black](https://github.com/ambv/black) - The uncompromising Python code formatter
+- [pydocstyle](https://pypi.org/project/pydocstyle/) - утилита статического анализа на соответствие docstrings соглашениям, принятым в сообществе
+- [bandit](https://pypi.org/project/bandit/) - утилита находит распространенные антипаттерны безопасности в коде
+- [Python One-Time Password Library](https://github.com/pyotp/pyotp) - библиотека для работы с двухфакторной авторизацией
+- [mypy](http://mypy-lang.org/) - статический анализатор
+- [Pyre](https://pyre-check.org/) - статический анализатор
