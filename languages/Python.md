@@ -93,5 +93,7 @@
 - [pydocstyle](https://pypi.org/project/pydocstyle/) - утилита статического анализа на соответствие docstrings соглашениям, принятым в сообществе
 - [bandit](https://pypi.org/project/bandit/) - утилита находит распространенные антипаттерны безопасности в коде
 - [Python One-Time Password Library](https://github.com/pyotp/pyotp) - библиотека для работы с двухфакторной авторизацией
+- [pylint](https://www.pylint.org/) - линтер, самый старый, функциональный и сложный в настройке
+- [flake8](https://pypi.org/project/flake8/) - линтер, новые проекты стоит начинать с ним
 - [mypy](http://mypy-lang.org/) - статический анализатор
 - [Pyre](https://pyre-check.org/) - статический анализатор
