@@ -1,8 +1,37 @@
 ## Elasticsearch
 
-- Проверить ElasticSearch после установки:
+- Проверить Elasticsearch после установки:
 
         curl http://localhost:9200
+
+- Список индексов и их псевдонимов в кратком виде:
+
+        curl http://localhost:9200/_aliases?pretty=true
+
+- В развернутом:
+        
+        curl 'http://localhost:9200/_cat/indices?v&pretty=true'
+
+    Кавычки обязательны, иначе `bash` выдаст ошибку.
+
+- В контексте шардов:
+
+        curl 'http://localhost:9200/_cat/shards?v&pretty=true'
+
+- Проверить здоровье:
+
+        curl 'http://localhost:9200/_cat/health?v&pretty=true'
+
+Вместо `localhost` вставьте имя сервера, где работает Elasticsearch.
+
+Терминология:
+
+- нода - процесс с данными и настройками. Даже одна нода - это кластер
+- документ - это какой-то json-объект
+- индекс - это аналог базы данных. Коллекция документов
+- тип - аналог таблицы в бд. Произвольное имя, описывающее похожие по структуре документы. Документы в индексе можно организовать по типам
+- маппинг - схема документа, которая получается (автоматически) при индексировании документа в Elasticsearch
+- все служебные ключи (поля) начинаются с подчеркивания. ключ `_source` содержит оригинал проиндексированного документа, его сохранение можно отключить, по нему все равно ничего не ищется
 
 Ссылки по теме удаления (чистки) устаревших данных:
 
@@ -10,6 +39,10 @@
 - [Curator Reference [5.5] » Examples » delete_indices](https://www.elastic.co/guide/en/elasticsearch/client/curator/current/ex_delete_indices.html)
 - [Github: Elastic Curator](https://github.com/elastic/curator)
 - [Curator Reference [5.5] » Running Curator » Singleton Command Line Interface](https://www.elastic.co/guide/en/elasticsearch/client/curator/current/singleton-cli.html)
+
+Ссылки:
+
+- [Краткое введение в Elasticsearch](https://dotsandbrackets.com/quick-intro-elasticsearch-ru/)
 
 
 ## Filebeat
@@ -28,6 +61,7 @@ Filebeat работает на основе двух компонентов: с�
 - [Logstash Reference](https://www.elastic.co/guide/en/logstash/current/index.html)
 - [Grok filter plugin](https://www.elastic.co/guide/en/logstash/6.4/plugins-filters-grok.html)
 - [Beats input plugin](https://www.elastic.co/guide/en/logstash/current/plugins-inputs-beats.html)
+- [Configuring Logstash for Docker](https://www.elastic.co/guide/en/logstash/current/docker-config.html)
 
 Logstash используется для сбора данных из разрозненных источников и нормализации данных для принимающей стороны по вашему выбору.
 
@@ -64,3 +98,4 @@ Logstash используется для сбора данных из разро
 - [Учимся работать с Elasticsearch](https://xakep.ru/2015/06/11/elasticsearch-tutorial/)
 - [Docker Logging with the ELK Stack – Part One](https://logz.io/blog/docker-logging/)
 - [LOG Centralization : Using Filebeat and Logstash](https://medium.com/tensult/log-centralization-using-filebeat-and-logstash-11640f77cf70)
+- [Kibana: окно в Elasticsearch](https://dotsandbrackets.com/visualize-kibana-ru/)
