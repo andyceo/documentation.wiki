@@ -22,6 +22,10 @@
 
         curl 'http://localhost:9200/_cat/health?v&pretty=true'
 
+- Проверить состояние кластера:
+
+        curl 'http://localhost:9200/_cluster/state?pretty=true'
+
 Вместо `localhost` вставьте имя сервера, где работает Elasticsearch.
 
 Терминология:
