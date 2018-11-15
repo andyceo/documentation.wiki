@@ -17,6 +17,11 @@ Another one: http://planetjekyll.github.io/showcase/
 
 Showcase for Hugo: https://gohugo.io/showcase/
 
+Useful links:
+
+- [Manage Multiple Authors On A Static Blog Created With Hugo](https://www.thepolyglotdeveloper.com/2018/04/manage-multiple-authors-static-blog-created-hugo/)
+- [Hugo tips: How to create author pages](https://www.netlify.com/blog/2018/07/24/hugo-tips-how-to-create-author-pages/)
+
 
 ### Installation
 
