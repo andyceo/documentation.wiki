@@ -1,7 +1,7 @@
 Документация относится к open-source варианту InfluxDB (InfluxDB OSS). В примерах везде используется докер-образ `influxdb:1.6-alpine`, есди нет - не успел обновить.
 
 
-## Устанавливаем InfluxDB на сервер в Docker-контейенере
+## Устанавливаем InfluxDB на сервер в Docker-контейнере
 
 Мы будем разворачивать без поддержки SSL, без поддержки кластеров (кластеры остались только в InfluxDB Enterprise), но с заданным админ-пользователем `INFLUXDB_ADMIN_USER` с паролем `INFLUXDB_ADMIN_PASSWORD`, включив обязательную идентификацию пользователей `INFLUXDB_HTTP_AUTH_ENABLED`, создав базу данных `INFLUXDB_DB` при старте, из официального докер-образа `influxdb`:
 
@@ -19,7 +19,7 @@
 Удалить InfluxDB полностью, включая данные:
 
     sudo docker rm -f influxdb && sudo rm -rf /data/influxdb
-        
+
 Вот пример файла `init_script.influxql`, что нужен для создания одной базы данных для `grafana`:
 
     mcedit /tmp/init_script.influxql
@@ -29,7 +29,7 @@
     CREATE USER grafana WITH PASSWORD '123qwe'
     GRANT READ ON grafana TO grafana
 
-Если была передана переменная окружения `PRE_CREATE_DB`, то для каждой БД будет создан одноименный пользователь, поэтому нам нужно будет лишь сменить пароль и задать Retention Policy. Для этого, сначала подключимся к командной строке Influx:
+Если была передана переменная окружения `PRE_CREATE_DB`, то для каждой БД будет создан одноименный пользователь, поэтому нам нужно будет лишь сменить пароль и задать Retention Policy. Для этого, сначала подключимся к командной строке InfluxDB:
 
     sudo docker exec -ti influxdb-container-name /usr/bin/influx
     
@@ -39,7 +39,7 @@
     CREATE USER grafana WITH PASSWORD '123qwe'
     GRANT READ ON grafana TO grafana
     SET PASSWORD FOR root = '123qwe'
-    
+
 Либо выполним эти команды одна за одной, через утилиту `influxdb`:
 
     sudo docker exec -ti influxdb-container-name /usr/bin/influx -host=127.0.0.1 -port=8086 -username=root -password="123qwe" -execute="ALTER RETENTION POLICY "default" ON "grafana" DURATION 72h REPLICATION 1 DEFAULT; CREATE USER grafana WITH PASSWORD '123qwe'; GRANT READ ON grafana TO grafana; SET PASSWORD FOR root = '123qwe'"
@@ -91,17 +91,25 @@
 Затем можно сравнить с вашим конфигом, используя `diff` или `meld`.
 
 
-### Краткие полезные команды языка InfluxQL
+### Краткие полезные команды языка InfluxQL (совместно с curl)
 
 #### Управление базами данных
 
 - Показать базы данных: `SHOW DATABASES`
 - Использовать базу данных `mydb` в будущих запросах: `USE mydb`
 - Создать базу данных `mydb`: `CREATE DATABASE mydb`
+- Создание базы данных из командной строки через curl, с аутентификацией:
 
-Создание базы данных из командной строки через curl, с аутентификацией:
+        curl -i -X POST 'http://influxdb:8086/query?pretty=true' -u 'USERNAME:PASSWORD' --data-urlencode 'q=CREATE DATABASE mydb'
+ 
+- Удаление базы данных:
 
-    curl -i -X POST 'http://influxdb:8086/query?pretty=true' -u 'USERNAME:PASSWORD' --data-urlencode 'q=CREATE DATABASE mydb'
+        curl -i -X POST 'http://influxdb:8086/query?pretty=true' -u 'USERNAME:PASSWORD' --data-urlencode 'q=DROP DATABASE mydb'
+
+- Запрос данных из базы данных:
+
+        curl -i -GET 'http://influxdb:8086/query?pretty=true' -u 'USERNAME:PASSWORD' --data-urlencode "db=DATABASE" --data-urlencode "q=SELECT * FROM MEASUREMENT LIMIT 2"
+
 
 #### Управление политиками удержания (RETENTION POLICY)
 
@@ -169,13 +177,17 @@
       shell: docker exec -ti influxdb /usr/bin/influx -host=127.0.0.1 -port=8086 -username="{{ influxdb.admin_user }}" -password="{{ influxdb.init_pwd }}" -execute="ALTER RETENTION POLICY "default" ON "grafana" DURATION 72h REPLICATION 1 DEFAULT; CREATE USER grafana WITH PASSWORD '{{ influxdb.users.grafana }}'; GRANT READ ON grafana TO grafana"
 
 
-## Обновление с InfluxDB 1.4 до 1.6 с включенной TSI
+## Обновление с InfluxDB 1.4 до 1.6 с включенной TSI с помощью Docker
 
-Запустить над данными:
+Сначала, нужно выключить InfluxDB. Если она работает у вас в качестве сервиса Docker Swarm:
+
+    sudo docker service update --replicas=0 databases_influxdb
+
+Запустим контейнер с InfluxDB над над данными (предположим они в папке `/data/influxdb` хост-системы):
 
     sudo docker run --rm -ti -v /data/influxdb:/var/lib/influxdb:rw influxdb:1.6-alpine sh -il
 
-В открывшейся командной строке запустить:
+В открывшейся командной строке (которая запущена внутри контейнера с InfluxDB) запустить:
 
     influx_inspect buildtsi -datadir /var/lib/influxdb/data -waldir /var/lib/influxdb/wal
 
