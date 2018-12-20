@@ -19,6 +19,7 @@
 
     sudo rm -rf /var/lib/docker /etc/docker
 
+
 ## Основные команды
 
 1. Создание образа (image) из Dockerfile:
@@ -225,6 +226,7 @@
 
     gitlab-ctl reconfigure
 
+
 ## Выполняем команды Docker удаленно через сеть (Docker Remote API)
 
 1. Сначала, пробросим сокет по http:
@@ -281,3 +283,16 @@
 
 - [HOWTO Docker with BTRFS on ubuntu](https://gist.github.com/hayderimran7/6b587827e699ac365e58)
 - [Docker and Btrfs in practice](https://docs.docker.com/engine/userguide/storagedriver/btrfs-driver/)
+
+
+## Использование cron в контейнере на базе alpine
+
+Если у вас есть файл с заданиями cron на хост-системе:
+
+    docker run -it --rm -v tasks.cron:/tasks.cron alpine:3.5 sh -c “crontab /tasks.cron && crond -f -L /dev/stdout”
+
+Использование cron полностью в командной строке:
+
+    docker run -it --rm alpine sh -c echo "30 2 */2 * * your_command_goes_here" | crontab - && crond -f -L /dev/stdout
+
+Подробнее см. источник: [Running cron in Docker the Easy Way](https://medium.com/@allanlei/running-cron-in-docker-the-easy-way-4f779bfa9ca7)
