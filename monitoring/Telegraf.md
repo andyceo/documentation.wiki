@@ -86,3 +86,7 @@ Telegraf может фильтровать и роутить метрики на
 Если не задан `data_format` в секции `[[outputs.file]]`, то данные будут выводиться в формате [InfluxDB Line Protocol](https://docs.influxdata.com/influxdb/v1.7/write_protocols/line_protocol_tutorial/) по умолчанию. Доступны многие форматы [ввода]((https://github.com/influxdata/telegraf/blob/master/docs/DATA_FORMATS_INPUT.md)) и [вывода](https://github.com/influxdata/telegraf/blob/master/docs/DATA_FORMATS_OUTPUT.md) данных. Здесь формат ввода не используется, но он используется, например, в плагинах `file` и `tail`.
 
 В данном конфиге `logparser`, отсутствует `name_override` - потому что имя создаваемого измерения (`MEASUREMENT`) уже задано в блоке `[inputs.logparser.grok]`, ключ `measurement`. Если задано и `measurement`, и `name_override`, последний имеет преимущество.
+
+Если файл конфига для отладки находится в `/tmp/telegraf.conf`, то запуск производится так:
+
+    telegraf --config /tmp/telegraf.conf
