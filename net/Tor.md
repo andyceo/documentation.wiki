@@ -33,3 +33,4 @@ Tor должен быть запущен на порту 9051, на которы
 - http://jordan-wright.com/blog/2014/10/06/creating-tor-hidden-services-with-python/
 - [Docker image with Tor, Privoxy and a process manager under 15 MB](https://medium.com/@rdsubhas/docker-image-with-tor-privoxy-and-a-process-manager-under-15-mb-c9e344111b61#.6zl18go0f)
 - [Официальная документация по настройкам Tor](https://www.torproject.org/docs/tor-manual.html.en)
+- [Installing Tor on Debian/Ubuntu](https://www.torproject.org/docs/debian.html.en)
