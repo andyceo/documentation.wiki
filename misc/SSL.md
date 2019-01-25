@@ -181,9 +181,8 @@ certbot будет работать в режиме webroot, т.к. 80 и 443 п
       -v "/data/certbot/lib:/var/lib/letsencrypt:rw" \
       -v "/data/certbot/log:/var/log/letsencrypt:rw" \
       -v "/data/certbot/webroot:/letsencrypt-webroot:rw" \
-      certbot/certbot certonly --no-self-upgrade --agree-tos --text
-      --non-interactive --keep-until-expiring --expand --webroot --email andyceo@yandex.ru \
-      -w /letsencrypt-webroot -d example.com
+        certbot/certbot certonly --no-self-upgrade --agree-tos --text --non-interactive --keep-until-expiring \
+        --expand --webroot --email andyceo@yandex.ru -w /letsencrypt-webroot -d example.com
 
 Не забудьте подменить домен `example.com` на свой, а также прокинуть свои папки и указать свою почту.
 
