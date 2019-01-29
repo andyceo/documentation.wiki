@@ -261,3 +261,34 @@
 - [ГЛАВА 10. АДВОКАТ В УГОЛОВНОМ ПРОЦЕССЕ - Страница 3](http://uristinfo.net/advokatura/58-mb-smolenskij-advokatskaja-dejatelnost/1071-glava-10-advokat-v-ugolovnom-protsesse.html?start=2)
 - [Страсти по ордеру](http://kozyrevy.ru/publikatsii/11-strasti-po-orderu.html)
 - []()
+
+
+2019.01.29 из браузера karella
+
+## пикабу
+
+- https://pikabu.ru/story/kak_ya_poteryala_pochki_6458329
+- https://pikabu.ru/story/kazhetsya_ya_dozrel_do_pokupki_kvartiryi_kak_vyibrat_dom_a_vmeste_s_nim_zastroyshchika__i_ne_ostatsya_ni_s_chem_6454902
+- https://pikabu.ru/story/ya__shumnyiy_sosed_6454843
+- https://pikabu.ru/story/zapiski_yurista_ch406_6455349
+- https://pikabu.ru/story/vosstanovlenie_spravedlivosti_ili_kak_pristavyi_vernuli_nezakonno_uderzhannoe_i_oplatili_sudebnyie_raskhodyi_6456625
+- https://pikabu.ru/story/zapiski_yurista_ch407_6456672
+
+
+## другое
+
+- [Пост лучших книг прочитанных в 2018 году](https://leprosorium.ru/comments/2314697/)
+
+## скачивание
+
+- [CPA-маркетинг (2018)](https://cloud.mail.ru/public/7vP7/x8xQsgetc)
+- [Smm-риэлтор (2018)](https://cloud.mail.ru/public/Mv2j/WXMWXaQDN)
+- [Power BI - анализ и визуализация дан](https://cloud.mail.ru/public/9CtE/Nk7Zfj6VW)
+- [Дорвейная движуха (2018)](https://cloud.mail.ru/public/39a1/WzasMM2Wx)
+- [Как продвинуть сайт в ТОП-10 Яндекса и Гугла (2018)](https://cloud.mail.ru/public/KUBc/MTrvtXHpN)
+- [Большой Анти_Тренинг по ВКонтакте (2018)](https://cloud.mail.ru/public/3SF6/VCwETE1fs)
+- [Основы монтажа видео (2018)](https://yadi.sk/d/e_re__Npp8f94w)
+- [Распродажа курса по товарке и трафику (2018)](https://cloud.mail.ru/public/8KXM/X8dH1wc59/)
+
+
+http://www.damages.ru/articles/dosudebnaya-pretenziya-na-vozvrat-denezhnyh-sredstv
