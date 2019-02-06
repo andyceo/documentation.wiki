@@ -273,7 +273,9 @@
 - https://pikabu.ru/story/zapiski_yurista_ch406_6455349
 - https://pikabu.ru/story/vosstanovlenie_spravedlivosti_ili_kak_pristavyi_vernuli_nezakonno_uderzhannoe_i_oplatili_sudebnyie_raskhodyi_6456625
 - https://pikabu.ru/story/zapiski_yurista_ch407_6456672
-
+- https://pikabu.ru/story/kreditnaya_istoriya_cherez_gosuslugi_6470626
+- https://pikabu.ru/story/kak_ya_khimchistkoy_zanyalsya_6481926
+- https://pikabu.ru/story/kak_ya_otkryil_selskiy_magazin_v_dekabre_2017g_ch3_6468900
 
 ## другое
 
