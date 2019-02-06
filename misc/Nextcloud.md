@@ -26,3 +26,15 @@
 ## Перенос файлов и папки другому владельцу
 
 - https://help.nextcloud.com/t/solved-transfer-ownership-of-individual-folder/24636
+
+
+## Установка через PPA
+
+    sudo add-apt-repository ppa:nextcloud-devs/client
+    sudo apt update
+    sudo apt install nextcloud-client
+
+## Установка через Snap
+
+    sudo apt install snapd
+    sudo snap install nextcloud-client
