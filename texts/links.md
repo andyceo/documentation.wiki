@@ -276,6 +276,8 @@
 - https://pikabu.ru/story/kreditnaya_istoriya_cherez_gosuslugi_6470626
 - https://pikabu.ru/story/kak_ya_khimchistkoy_zanyalsya_6481926
 - https://pikabu.ru/story/kak_ya_otkryil_selskiy_magazin_v_dekabre_2017g_ch3_6468900
+- https://www.yaplakal.com/forum46/topic655903.html
+- http://www.yaplakal.com/forum2/topic1252620.html
 
 ## другое
 
