@@ -278,6 +278,11 @@
 - https://pikabu.ru/story/kak_ya_otkryil_selskiy_magazin_v_dekabre_2017g_ch3_6468900
 - https://www.yaplakal.com/forum46/topic655903.html
 - http://www.yaplakal.com/forum2/topic1252620.html
+- https://pikabu.ru/story/skolko_podkhodov_delat_6507010
+- https://pikabu.ru/story/internetmagazin_na_kolenke_zapusk_6506588
+- https://pikabu.ru/story/zhizn_posle_pokupki_kvartiryi_kak_poluchit_nalogovyiy_vyichet_do_650_tyisyach_i_dosrochno_pogasit_ipoteku_6506041
+- https://pikabu.ru/story/o_gazovyikh_ballonchikakh_plyusyiminusyi_protiv_kogo_mozhno_ispolzovat_protiv_kogo__nelzya_6514407
+- https://pikabu.ru/story/sovetyi_chto_delat_ne_stoit_6515440
 
 ## другое
 
