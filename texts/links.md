@@ -283,6 +283,10 @@
 - https://pikabu.ru/story/zhizn_posle_pokupki_kvartiryi_kak_poluchit_nalogovyiy_vyichet_do_650_tyisyach_i_dosrochno_pogasit_ipoteku_6506041
 - https://pikabu.ru/story/o_gazovyikh_ballonchikakh_plyusyiminusyi_protiv_kogo_mozhno_ispolzovat_protiv_kogo__nelzya_6514407
 - https://pikabu.ru/story/sovetyi_chto_delat_ne_stoit_6515440
+- https://pikabu.ru/story/gosuslugi__osnovnoe_oruzhie_divannogo_voina_6520050
+- https://pikabu.ru/story/ya_sdelal_programmu_kotoraya_analiziruet_istoriyu_soobshcheniy_v_telegram_iili_vk_vot_vizualizatsiya_otnosheniy_na_rasstoyanii_s_moey_devushkoy_6527277
+- https://pikabu.ru/story/kak_luchshe_otzhimatsya_6524233
+- https://pikabu.ru/story/kak_uznat_khod_ispolnitelnogo_proizvodstva_bez_poseshcheniya_pristavov_6518012
 
 ## другое
 
