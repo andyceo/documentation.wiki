@@ -103,3 +103,4 @@ Logstash используется для сбора данных из разро
 - [Docker Logging with the ELK Stack – Part One](https://logz.io/blog/docker-logging/)
 - [LOG Centralization : Using Filebeat and Logstash](https://medium.com/tensult/log-centralization-using-filebeat-and-logstash-11640f77cf70)
 - [Kibana: окно в Elasticsearch](https://dotsandbrackets.com/visualize-kibana-ru/)
+- [Awesome Elasticsearch](https://github.com/dzharii/awesome-elasticsearch)

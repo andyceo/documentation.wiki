@@ -287,6 +287,9 @@
 - https://pikabu.ru/story/ya_sdelal_programmu_kotoraya_analiziruet_istoriyu_soobshcheniy_v_telegram_iili_vk_vot_vizualizatsiya_otnosheniy_na_rasstoyanii_s_moey_devushkoy_6527277
 - https://pikabu.ru/story/kak_luchshe_otzhimatsya_6524233
 - https://pikabu.ru/story/kak_uznat_khod_ispolnitelnogo_proizvodstva_bez_poseshcheniya_pristavov_6518012
+- https://pikabu.ru/story/kak_ya_s_kvartirantami_sudilsya_6563140
+- https://pikabu.ru/story/a_vyi_znaete_novuyu_narodnuyu_zabavu_6564704
+- https://pikabu.ru/story/pautina_v_glazu_6563057
 
 ## другое
 
