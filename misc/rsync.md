@@ -83,6 +83,16 @@ Destination всегда трактуется как папка, независ�
     rsync -ahvz --progress -e "ssh -p 2022" username@remote_host:/source /dest
 
 
+### Работа с большим объемом и количеством файлов
+
+Следующий пример позволит относительно быстро скопировать большой объем данных между файловыми системами:
+
+    sudo rsync -ahz --quiet --delete --delete-during --numeric-ids /path/to/source /path/to/dest
+
+Дело в том, что если использовать флаг `--delete-after` (позволяющий безопасно, после передачи всех файлов, удалить в приемнике отсутствующие в источнике файлы), то `rsync` будет строить список файлов прежде чем что-то передавать, что может очень сильно замедлить работу. Так же он начнет передачу сразу.
+
+См. [Speed up / avoid calculation of rsync file lists](https://unix.stackexchange.com/questions/274243/speed-up-avoid-calculation-of-rsync-file-lists)
+
 ## Ссылки
 
 - http://linux-notes.org/rezervnoe-kopirovanie-s-rsync-v-linux/
