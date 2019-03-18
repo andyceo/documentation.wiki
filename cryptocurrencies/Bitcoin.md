@@ -4,14 +4,25 @@
 - https://blockchain.info/ - посмотреть информацию о транзакции (/tx/номер_транзакции)
 - https://bitref.com/ - посмотреть информацию о кошельке (/номер_кошелька)
 - [Running A Full Node](https://bitcoin.org/en/full-node)
+- [RPC API](https://bitcoin.org/en/developer-reference#remote-procedure-calls-rpcs)
+
 
 ## Docker и установка
 
 - https://hub.docker.com/r/beli/bitcoin/~/dockerfile/
 - https://hub.docker.com/r/bwstitt/bitcoin/~/dockerfile/
 - https://hub.docker.com/r/amacneil/bitcoin/~/dockerfile/
-- https://gist.github.com/nyanloutre/9015e60a00a5dfcc113d1d32386ae382 и обсуждение https://www.reddit.com/r/btc/comments/5oaxi2/dockerfile_for_bitcoin_unlimited/
-- 
+- https://gist.github.com/nyanloutre/9015e60a00a5dfcc113d1d32386ae382 и обсуждение https://www.reddit.com/r/btc/comments/5oaxi2/dockerfile_for_bitcoin_unlimited/ 
+
+
+## Кошелек
+
+Bitcoin Core не поддерживает BIP39, так что получить seed-фразу не получится.
+
+`hdseedid` это то же самое что и `hdmasterkeyid` (последнее остается из-за обратной совместимости, было переименовано в `hdseedid` для большей ясности). Это `HASH160` от HD seed.
+
+Новый кошелек можно получить, просто удалив старый файл `wallet.dat`. Будет создан новый. По необходимости, защитите его с помощью `encryptwallet <passphrase>`.
+
 
 ## Описание консольных команд (использовать как `bitcoin-cli COMMAND`)
 
@@ -23,12 +34,13 @@
 - `listunspent` - посмотреть не потраченное
 - `bitcoin-cli sendtoaddress <bitcoinaddress> $(bitcoin-cli getbalance) "" "" true` - отправить все деньги с кошелька на адрес `<bitcoinaddress>`.
 
-### Защита (шифрование) кошелька wallet.dat
+### Команды защиты (шифрования) кошелька wallet.dat
 
 - `encryptwallet <passphrase>` - зашифровывает кошелек ключом `<passphrase>`
 - `walletlock` - ключ шифрования убирается из памяти, и кошелек запирается. Чтобы сделать любую операцию, требующую незапертый кошелек, нужно будет сначала открыть его с помощью `walletpassphrase`
 - `walletpassphrase <passphrase> <timeout>` - сохраняет ключ щифрования `<passphrase>` на `<timeout>` секунд в памяти
 - `walletpassphrasechange <oldpassphrase> <newpassphrase>` - меняет ключ шифрования кошелька `<oldpassphrase>` на `<newpassphrase>`
+- `dumpwallet /some/filepath/wallet.txt` - записывает незашифрованный кошелек в простом текстовом файле
 
 Ссылки на отличное описание теории:
 
