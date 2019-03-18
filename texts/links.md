@@ -289,6 +289,7 @@
 - https://pikabu.ru/story/kak_uznat_khod_ispolnitelnogo_proizvodstva_bez_poseshcheniya_pristavov_6518012
 - https://pikabu.ru/story/kak_ya_s_kvartirantami_sudilsya_6563140
 - https://pikabu.ru/story/a_vyi_znaete_novuyu_narodnuyu_zabavu_6564704
+- https://pikabu.ru/story/oms_i_dopiski_6567579
 - https://pikabu.ru/story/pautina_v_glazu_6563057
 
 ## другое
