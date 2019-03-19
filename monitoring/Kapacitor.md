@@ -74,6 +74,27 @@ See:
 
 Лучше брать данные из InlfuxDB для Kapacitor через механизм подписок (SUBSCRIBES), чем натравливать Telegraf на Kapacitor и затем из Kapacitor передавать данные для сохранения в InfluxDB (это возможно сделать), потому что Kapacitor плохо работает с out-of-order данными (идущими не по-порядку).
 
+[LogNode](https://docs.influxdata.com/kapacitor/v1.5/nodes/log_node/) непонятно куда пишет логи (никуда не пишет), лучше для отладки использовать `|httpOut('id')`, а потом дернуть `http://kapacitor-host:9092/kapacitor/v1/tasks/<task_id>/<httpOut_id>` чтобы увидеть что проходит через эту ноду.
+
+Также, для целей отладки, можно использовать отладочный `|InfluxDBOut()`
+
+    stream
+    |from()
+        .database('telegraf')
+        .measurement('cpu')
+        .groupBy(*)
+        .where(lambda: "cpu" == 'cpu-total')
+    |eval( lambda: 100.0 - "usage_idle" )
+        .as('usage_util')
+        .keep()
+        .quiet()
+    |InfluxDBOut()
+        .create()
+        .database('debugging')
+
+
 Ссылки:
 
 - [Assorted small tricks for Kapacitor](https://medium.com/opsops/assorted-small-tricks-for-kapacitor-cd31e523c3d8)
+- [How to get debug information when developing tick script for kapacitor?](https://stackoverflow.com/questions/40288087/how-to-get-debug-information-when-developing-tick-script-for-kapacitor)
+- [TL;DR InfluxDB Tech Tips – Kapacitor Performing Queries](https://www.influxdata.com/blog/tldr-influxdb-tech-tips-june-30-2016/)
