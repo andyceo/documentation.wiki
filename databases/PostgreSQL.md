@@ -45,3 +45,11 @@
             WHERE has_database_privilege(u.usename, d.datname, 'CONNECT')) AS allowed_users
         FROM pg_database d
         ORDER BY d.datname;
+
+## Обновление мажорной версии PostgreSQL в Docker-контейнере
+
+    docker exec <postgres-old> pg_dumpall -U postgres | docker exec -i <postgres-new> psql -U postgres
+
+Эта команда сделает дамп из старого PostgreSQL и сразу же импортирует в новый. Не забудьте подменить `<postgres-old>` и `<postgres-new>` на ваши актуальные имена (или id) контейнеров.
+
+Также, лучше сначала сделать `sudo su` т.к. пайп `|` нельзя направить через `sudo` команде после `sudo`.
