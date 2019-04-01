@@ -123,7 +123,7 @@
     или
 
         sudo docker container ps | less -S
-        
+
 1. Остановить/удалить все контейнеры:
 
         sudo docker container stop $(sudo docker ps -q)
@@ -132,9 +132,9 @@
     Ключ `–q` или `–quiet` заставляет команду `ps` возвращать только идентификаторы контейнеров
     
     Команда `stop` по умолчанию посылает сигнал **SIGTERM** корневому процессу контейнера (PID=1), и если процесс не завершается по таймауту (10 секунд по умолчанию), посылается сигнал **SIGKILL**. Можно контролировать таймаут:
-    
+
         sudo docker container stop --time=30 foo
-        
+
     Если вы хотите правильно останавливать контейнеры (разные приложения требуют разных сигналов для корректной остановки), можно почитать [Gracefully Stopping Docker Containers](https://www.ctl.io/developers/blog/post/gracefully-stopping-docker-containers/)
     
 1. Посмотреть логи демона Docker в Ubuntu:
@@ -163,7 +163,11 @@
 
         docker container run --rm -it python:3.6.0-alpine /bin/sh
 
-Хорошая шпаргалка по командам Docker: https://github.com/wsargent/docker-cheat-sheet
+
+Полезные ссылки:
+
+- [Хорошая шпаргалка по командам Docker](https://github.com/wsargent/docker-cheat-sheet)
+- [List containers with name and IP](https://gist.github.com/ipedrazas/2c93f6e74737d1f8a791)
 
 
 ## Манипуляции с файловой системой образа и контейнера
