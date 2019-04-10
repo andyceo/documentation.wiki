@@ -82,6 +82,19 @@
 - [Formatting floats to a specific number of significant digits in Python](http://randlet.com/blog/python-significant-figures-format/)
 
 
+### Простой http-сервер на Python3
+
+    python3 -m http.server 8000
+
+или
+
+    python -m http.server 8000 --bind 127.0.0.1
+
+или
+
+    python3 -m http.server --cgi
+
+
 ### Различные утилиты для работы с Python-кодом
 
 - [Radon](https://pypi.org/project/radon) - подсчитывает множество метрик кода, цикломатическую сложность, легкость поддержки и т.п.
