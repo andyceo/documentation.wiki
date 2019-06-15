@@ -38,6 +38,18 @@ Destination всегда трактуется как папка, независ�
 
     rsync -ahvz --stats --delete-after /source /dest
 
+Или, для простейшего случая переноса папки `source` в `/dest/source`, когда `/dest` полностью пустой:
+
+    rsync -ah --stats /source /dest
+
+А это случай посложнее, когда надо сохранить жесткие ссылки и идентификаторы файлов, приемник пустой (идеально для переноса папки с бекапами от `rsnapshot` в новое место):
+
+    rsync -ah --stats -H --progress --numeric-ids /source /dest
+
+И наконец, случай, когда папка с бекапами `rsnapshot` уже перенесена полностью, но за время переноса источник изменился, и надо синхронизировать папки полностью, один-в-один:
+
+    rsync -ah --stats -H --progress --numeric-ids --delete-after /source /dest
+
 
 ### LOCAL => LOCAL cron
 
