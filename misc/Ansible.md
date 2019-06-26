@@ -2,7 +2,7 @@
 
 Заменить в файле конфигурации ansible:
 
-hash_behaviour = merge
+    hash_behaviour = merge
 
 
 ## Разработка своих модулей
@@ -84,6 +84,34 @@ hash_behaviour = merge
 - [Variables and Vaults](http://docs.ansible.com/ansible/playbooks_best_practices.html#best-practices-for-variables-and-vaults)
 - [Working with ansible-vault](https://gist.github.com/tristanfisher/e5a306144a637dc739e7)
 
+
+## Disable SSH Authentication (usefull for work with many unknown hosts)
+
+### Use environment variable
+
+    export ANSIBLE_HOST_KEY_CHECKING=False
+    ansible-playbook ...
+
+or for one-time usage:
+
+    ANSIBLE_HOST_KEY_CHECKING=False ansible-playbook ...
+
+
+### Use Ansible config file
+
+In `/etc/ansible/ansible.cfg` (global system level) or `~/.ansible.cfg` (user level) or `./ansible.cfg` (repository level) set:
+
+    [defaults]
+    host_key_checking = False
+
+
+### Update known_hosts with hosts info (do not disable host checking, actually)
+
+    - name: Write the new ec2 instance host key to known hosts
+      connection: local
+      shell: "ssh-keyscan -H {{ inventory_hostname }} >> ~/.ssh/known_hosts"
+
+Ссылка: [How to ignore ansible SSH authenticity checking?](https://stackoverflow.com/questions/32297456/how-to-ignore-ansible-ssh-authenticity-checking/32338480)
 
 ## Разное
 
