@@ -17,6 +17,11 @@
     GRANT ALL PRIVILEGES ON DATABASE mydb to myuser;
 
 
+## Обновление пароля для пользователя
+
+    ALTER USER user_name WITH PASSWORD 'new_password';
+
+
 ## Списки пользователей
 
 - Список всех пользователей:
