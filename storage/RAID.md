@@ -1,3 +1,21 @@
+## Просмотр информации о массиве
+
+    sudo mdadm --detail /dev/md0
+
+или
+
+    cat /proc/mdstat
+
+
+## Добавление диска в массив
+
+    sudo mdadm <RAID Device> -a <Device to add into the array>
+
+например:
+
+    sudo mdadm /dev/md0 -a /dev/sda
+
+
 ## Создаем деградированный RAID1 и добавляем потом второй диск
 
 - /dev/sda - пустой диск
