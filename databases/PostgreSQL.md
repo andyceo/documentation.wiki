@@ -51,6 +51,20 @@
         FROM pg_database d
         ORDER BY d.datname;
 
+
+## Статистика и прочее
+
+- подключиться пользователем `postgres` к контейнеру с PostgreSQL: `sudo docker exec -ti <CONTAINER_ID> psql -U postgres`
+- посмотреть текущие процессы (соединения?): `SELECT * FROM pg_stat_activity ;`
+- удалить соединения к базе данных `db`: `SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname='db';`
+- посмотреть сколько соединений используется, сколько зарезервировано для суперпользователя и каков лимит:
+
+        select  * from
+        (select count(*) used from pg_stat_activity) q1,
+        (select setting::int res_for_super from pg_settings where name=$$superuser_reserved_connections$$) q2,
+        (select setting::int max_conn from pg_settings where name=$$max_connections$$) q3;
+
+
 ## Обновление мажорной версии PostgreSQL в Docker-контейнере
 
     docker exec <postgres-old> pg_dumpall -U postgres | docker exec -i <postgres-new> psql -U postgres
