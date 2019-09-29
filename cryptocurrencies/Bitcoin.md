@@ -28,11 +28,15 @@ Bitcoin Core не поддерживает BIP39, так что получить
 
 Можно посмотреть весь список тут: https://en.bitcoin.it/wiki/Original_Bitcoin_client/API_calls_list
 
-- `listreceivedbyaddress` - список адресов
-- `getbalance` - баланс общий по всему кошельку
-- `getnewaddress` - выдает новый адрес для получения биткойнов
-- `listunspent` - посмотреть не потраченное
-- `bitcoin-cli sendtoaddress <bitcoinaddress> $(bitcoin-cli getbalance) "" "" true` - отправить все деньги с кошелька на адрес `<bitcoinaddress>`.
+- `listreceivedbyaddress`: список адресов
+- `getbalance`: баланс общий по всему кошельку
+- `getnewaddress`: выдает новый адрес для получения биткойнов
+- `listunspent`: посмотреть не потраченное
+- `bitcoin-cli sendtoaddress <bitcoinaddress> $(bitcoin-cli getbalance) "" "" true`: отправить все деньги с кошелька на адрес `<bitcoinaddress>`
+- `listunspent`: показать список непотраченных выходов
+- `createrawtransaction '[{"txid":"id","vout":n},...]' '[{"<bitcoinaddress>":amount},,...]'`: создает сырую неподписанную транзакцию в виде последовательности байтов
+- `signrawtransactionwithwallet <hex_rawtransaction>`: подписать с помощью кошелька сырую транзакцию (кошелек надо сначала разблокировать с помощью `walletpassphrase <passphrase> <timeout>`)
+- `sendrawtransaction <hex_signedrawtransaction>`: валидирует и отсылает сырую подписанную транзакцию
 
 ### Команды защиты (шифрования) кошелька wallet.dat
 
