@@ -1,5 +1,7 @@
-### Start data
+## Misc AI topics and links
 
+
+### Start data
 
 - [Копия материалов Сошникова в моем аккаунте](https://notebooks.azure.com/anon-9vin1a/libraries/neuroworkshop)
 - [Сошников - Neuroworkshop на Github](https://github.com/shwars/NeuroWorkshop)
@@ -22,3 +24,12 @@
 ### Misc
 
 - [Nvidia-Docker Github](https://github.com/nvidia/nvidia-docker) - нужен чтобы можно было пользоваться видеокартами из docker-контейнера
+
+
+## CatBoost
+
+- [CatBoost](https://catboost.ai/) - ссылка на основной сайт библиотеки
+
+jupiter notebook --ip=0.0.0.0 --port=8888
+
+#iterations ~= от 10000 тыщ, и подобрать learning rate
