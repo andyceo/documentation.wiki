@@ -72,3 +72,14 @@
 Эта команда сделает дамп из старого PostgreSQL и сразу же импортирует в новый. Не забудьте подменить `<postgres-old>` и `<postgres-new>` на ваши актуальные имена (или id) контейнеров.
 
 Также, лучше сначала сделать `sudo su` т.к. пайп `|` нельзя направить через `sudo` команде после `sudo`.
+
+
+## Обновление мажорной версии PostgreSQL в Docker-контейнере: 2-й способ
+
+Способ заключается в использовании этого образа: https://github.com/tianon/docker-postgres-upgrade, который использует штатное средство [`pg_update`](https://www.postgresql.org/docs/12/pgupgrade.html) для обновления мажорных версий PostgreSQL.
+
+Пример запуска для обновления с версии 11 на 12:
+
+    sudo docker run --rm -v /data/postgres:/var/lib/postgresql tianon/postgres-upgrade:11-to-12
+
+Перед использованием, нужно подготовить директорию `/data/postgres` так, чтобы ее содержимое оказалось в подпапке `/data/postgres/11/data`. После завершения работы, обновленный вариант будет в папке `/data/postgres/12/data`, содержимое которой нужно обратно положить в `/data/postgres`. Также, возможно, перед копированием папки с нужно будет положить файл прошлой версии `/data/postgres/11/data/pg_hba.conf` заместо нового: `/data/postgres/12/data/pg_hba.conf`
