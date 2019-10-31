@@ -16,6 +16,11 @@
     CREATE DATABASE mydb;
     GRANT ALL PRIVILEGES ON DATABASE mydb to myuser;
 
+Потом, нужно залогиниться этим пользователем `myuser` и сделать разрешения на все таблицы:
+
+    GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO myuser;
+    GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO myuser;
+
 
 ## Обновление пароля для пользователя
 
