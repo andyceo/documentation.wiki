@@ -1,4 +1,4 @@
-Документация относится к open-source варианту InfluxDB (InfluxDB OSS). В примерах везде используется докер-образ `influxdb:1.6-alpine`, есди нет - не успел обновить.
+Документация относится к open-source варианту InfluxDB (InfluxDB OSS). В примерах везде используется докер-образ `influxdb:1.7-alpine`, есди нет - не успел обновить.
 
 
 ## Устанавливаем InfluxDB на сервер в Docker-контейнере
@@ -12,13 +12,9 @@
         -e INFLUXDB_ADMIN_USER="root" \
         -e INFLUXDB_ADMIN_PASSWORD="123qwe" \
         -e INFLUXDB_DB="testdb" \
-        influxdb:1.6-alpine
+        influxdb:1.7-alpine
 
 Список доступных переменных окружения можно посмотреть [тут](https://hub.docker.com/_/influxdb/).
-
-Удалить InfluxDB полностью, включая данные:
-
-    sudo docker rm -f influxdb && sudo rm -rf /data/influxdb
 
 Вот пример файла `init_script.influxql`, что нужен для создания одной базы данных для `grafana`:
 
@@ -51,20 +47,24 @@
 
 - **8086**: HTTP API. Основной порт InfluxDB. Можно включить на нем HTTPS, указать сертификат.
 
-См. [Ports](https://docs.influxdata.com/influxdb/v1.4/administration/ports/)
+См. [Ports](https://docs.influxdata.com/influxdb/v1.7/administration/ports/)
 
 
 ## Клиент командной строки InfluxDB
 
-    sudp docker exec -ti influxdb-container-name /opt/influxdb/influx
-
-    Connected to http://localhost:8086 version 0.9.2.1
-    InfluxDB shell 0.9.2.1
+    sudo docker exec -ti <INFLUXDB_CONTAINER_NAME_OR_ID> influx
+    Connected to http://localhost:8086 version 1.7.8
+    InfluxDB shell version: 1.7.8
     >
+
+А лучше использовать `sh -il` для входа в контейнер и затем в контейнере набирать команду `influx` с заданными параметрами доступа:
+
+    sudo docker exec -ti <INFLUXDB_CONTAINER_NAME_OR_ID> sh -il
+    # influx -username=root -password="secret" -database=your_db
 
 Или:
 
-    sudo docker run --rm --net docknet -it influxdb:1.0.0-beta2 influx -host influxdb
+    sudo docker run --rm --net docknet -it influxdb:1.7-alpine influx -host influxdb
 
 Можно взять файл, который будет содержать дефолтные настройки, объединенные с текущими прочитанными из конфигурационного файла настройками:
 
@@ -91,9 +91,9 @@
 Затем можно сравнить с вашим конфигом, используя `diff` или `meld`.
 
 
-### Краткие полезные команды языка InfluxQL (совместно с curl)
+## Краткие полезные команды языка InfluxQL (совместно с curl)
 
-#### Управление базами данных
+### Управление базами данных
 
 - Показать базы данных: `SHOW DATABASES`
 - Использовать базу данных `mydb` в будущих запросах: `USE mydb`
@@ -111,7 +111,7 @@
         curl -i -GET 'http://influxdb:8086/query?pretty=true' -u 'USERNAME:PASSWORD' --data-urlencode "db=DATABASE" --data-urlencode "q=SELECT * FROM MEASUREMENT LIMIT 2"
 
 
-#### Управление политиками удержания (RETENTION POLICY)
+### Управление политиками удержания (RETENTION POLICY)
 
 Показать все политики: `SHOW RETENTION POLICIES`
 
@@ -119,7 +119,7 @@
 
 Подробнее: [Retention Policy Management](https://docs.influxdata.com/influxdb/v1.4/query_language/database_management/#retention-policy-management)
 
-#### Управление пользователями
+### Управление пользователями
 
 - Показать всех пользователей и их привилегии: `SHOW USERS`
 - Создать глобального пользователя-админа: `CREATE USER <username> WITH PASSWORD 'secret_password' WITH ALL PRIVILEGES`
@@ -139,14 +139,23 @@
 
     curl -i -X POST 'http://influxdb:8086/query?pretty=true' -u 'USERNAME:PASSWORD' --data-urlencode "q=GRANT ALL ON mydb TO <username>"
 
-#### Примеры
+### Примеры
 
-- Показать измерения в базе данных `telegraf`, используя `curl`: `curl -GET 'http://influxdb:8086/query?pretty=true' -u '<username>:<password>' --data-urlencode "db=telegraf" --data-urlencode "q=SHOW MEASUREMENTS"`
-- Показать данные измерения `hddtemp` в базе данных `telegraf`: `curl -GET 'http://influxdb:8086/query?pretty=true' -u '<username>:<password>' --data-urlencode "db=telegraf" --data-urlencode "q=SELECT \"temperature\" FROM \"hddtemp\""`
+- Показать измерения в базе данных `telegraf`, используя `curl`:
+
+        curl -GET 'http://influxdb:8086/query?pretty=true' -u '<username>:<password>' --data-urlencode "db=telegraf" --data-urlencode "q=SHOW MEASUREMENTS"
+
+- Показать данные измерения `hddtemp` в базе данных `telegraf`:
+
+        curl -GET 'http://influxdb:8086/query?pretty=true' -u 'USERNAME:PASSWORD' --data-urlencode "db=telegraf" --data-urlencode "q=SELECT \"temperature\" FROM \"hddtemp\""
+
 - Создадим базу данных, пользователя и дадим пользователю все права на эту БД с помощью curl, с аутентификацией:
 
         curl -i -X POST 'http://influxdb:8086/query?pretty=true' -u 'USERNAME:PASSWORD' --data-urlencode "q=CREATE DATABASE mydb; CREATE USER <username> WITH PASSWORD <password>; GRANT ALL ON mydb TO <username>;"
 
+- Удалить точки из измерения (measurement) с именем `metrics` с заданным временем записи `874049400000000000` (что представляет собой таймстэмп с разрешением до миллиардной доли, т.е. на самом деле это `874049400` = `09/12/1997 @ 7:30am (UTC)` умноженное на `1000000000`) (может выполняться долго!):
+
+        curl -GET 'http://localhost:8086/query?pretty=true' -u 'USERNAME:PASSWORD' --data-urlencode "db=telegraf" --data-urlencode "q=DELETE FROM metrics WHERE time=874049400000000000"
 
 ## Пример Ansible-команд для запуска InfluxDB
 
