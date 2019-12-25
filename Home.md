@@ -131,6 +131,9 @@
 * Кластеры
     * [Kubernetes](Kubernetes)
     * [KubernetesArchitecture](Kubernetes Architecture)
+* ОС Windows
+    * [WindowsXP](WindowsXP)
+    * [Windows7](Windows7)
 * Разное
     * [SSL](SSL)
     * [Dropbox](wiki/Dropbox)
@@ -146,8 +149,6 @@
     * [Полезные команды](Linux commands cheat sheet)
     * [Linux - разное](Linux - misc)
     * [Телефоны](Phones)
-    * [WindowsXP](WindowsXP)
-    * [Windows7](Windows7)
     * [Бекапы](Backups)
     * [LDAP](LDAP)
     * [Misc](Misc)
