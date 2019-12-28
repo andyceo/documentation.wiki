@@ -9,7 +9,7 @@
     dd if=/dev/sdb of=/dev/sda bs=4M conv=notrunc,noerror,sync status=progress
 
 
-## Бэкап диска с помощью dd
+## Бэкап всего диска с помощью dd
 
 Источники:
 
@@ -23,15 +23,17 @@
 
 0. Загружаем компьютер, на котором находится диск для бека, в Ubuntu Live (по сети или с помощью флешки). В следующих командах будет использован алиас `host-with-disk-to-backup` для обозначения этого компьютера (можно узнать IP этого компьютера, запустив на нем в терминале `ip a`)
 
-1. Заходим на сервер, на котором будет храниться бекап: `ssh backup-server`. Допустим бэкап будет хранится в папке `/backups/dddiskimages`, создадим ее
+1. Заходим на сервер, на котором будет храниться бекап: `ssh backup-server`. Допустим бэкап будет хранится в папке `/backups/dddisks`, создадим ее
 
 2. Запускаем следующую команду на компьютере `host-with-disk-to-backup`:
 
-        sudo dd if=/dev/sda | gzip -1 - | ssh andyceo@backup-server dd of=/backups/dddiskimages/image-$(date --utc --iso-8601).gz
+        sudo dd if=/dev/sda | gzip -1 - | ssh andyceo@backup-server dd of=/backups/dddisks/image-$(date --utc --iso-8601).gz
 
 
 ### Восстановление диска из бекапа
 
 Чтобы восстановить диск из бекапа, нужно запустить следующую команду на компьютере `host-with-disk-to-backup`:
 
-    ssh user@host-with-disk-to-backup "dd if=/backups/dddiskimages/image.gz | gunzip" | sudo dd of=/dev/sda
+    ssh user@host-with-disk-to-backup "dd if=/backups/dddisks/image.gz | gunzip" | sudo dd of=/dev/sda
+
+Восстановление сжатого образа размером 5,6 Gb для диска объемом 120 Gb со свежей установкой Windows 10 19.09 по сети со скоростью 1 Гб/с занимает порядка 43 минут, для SSD-диска.
