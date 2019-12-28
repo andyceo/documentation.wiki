@@ -1,9 +1,37 @@
+## Разное
 
-dd if=/dev/sda of=/dev/sdb bs=64k
+    dd if=/dev/sda of=/dev/sdb bs=64k
+
+- https://dimitar.me/clone-disk-drives-with-ubuntu/
+- https://unix.stackexchange.com/questions/161859/can-dd-be-used-to-clone-to-a-smaller-hdd-knowing-that-partitions-will-need-ed
 
 
-https://dimitar.me/clone-disk-drives-with-ubuntu/
-https://unix.stackexchange.com/questions/161859/can-dd-be-used-to-clone-to-a-smaller-hdd-knowing-that-partitions-will-need-ed
+    dd if=/dev/sdb of=/dev/sda bs=4M conv=notrunc,noerror,sync status=progress
 
 
-dd if=/dev/sdb of=/dev/sda bs=4M conv=notrunc,noerror,sync status=progress
+## Бэкап диска с помощью dd
+
+Источники:
+
+- [How to dd a remote disk using SSH on local machine and save to a local disk](https://unix.stackexchange.com/questions/132797/how-to-dd-a-remote-disk-using-ssh-on-local-machine-and-save-to-a-local-disk)
+- [How to make a disk image and restore from it later?](https://askubuntu.com/questions/19901/how-to-make-a-disk-image-and-restore-from-it-later)
+
+
+### Создание бекапа
+
+Делаем бекап диска со сжатием файла бекапа по сети.
+
+0. Загружаем компьютер, на котором находится диск для бека, в Ubuntu Live (по сети или с помощью флешки). В следующих командах будет использован алиас `host-with-disk-to-backup` для обозначения этого компьютера (можно узнать IP этого компьютера, запустив на нем в терминале `ip a`)
+
+1. Заходим на сервер, на котором будет храниться бекап: `ssh backup-server`. Допустим бэкап будет хранится в папке `/backups/dddiskimages`, создадим ее
+
+2. Запускаем следующую команду на компьютере `host-with-disk-to-backup`:
+
+        sudo dd if=/dev/sda | gzip -1 - | ssh andyceo@backup-server dd of=/backups/dddiskimages/image-$(date --utc --iso-8601).gz
+
+
+### Восстановление диска из бекапа
+
+Чтобы восстановить диск из бекапа, нужно запустить следующую команду на компьютере `host-with-disk-to-backup`:
+
+    ssh user@host-with-disk-to-backup "dd if=/backups/dddiskimages/image.gz | gunzip" | sudo dd of=/dev/sda
