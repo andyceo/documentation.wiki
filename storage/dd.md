@@ -29,6 +29,8 @@
 
         sudo dd if=/dev/sda | gzip -1 - | ssh andyceo@backup-server dd of=/backups/dddisks/image-$(date --utc --iso-8601).gz
 
+На системе с CPU Intel Pentium G2010 2.8Ghz, бекап SSD объемом 120 Gb, подключенного по SATA 3 (6 Gbps), сетью 1 Гб, создание бекапа свежеустановленной Windows 10 1909 со всеми обновлениями и настройками (без какого-либо стороннего софта), занимает около 15 минут.
+
 
 ### Восстановление диска из бекапа
 
