@@ -10,11 +10,15 @@
         apt update
         apt install sudo
 
+- перед работой с `occ`, надо включить режим обслуживания:
+
+        sudo -u www-data php occ maintenance:mode --on
+
 - потом можно запускать `occ`:
 
         sudo -u www-data php occ
 
-- обновим индексы (можно делать при работающем Nextcloud)
+- обновим индексы (можно делать при работающем Nextcloud) (обычно это все, что требуется при обновлении Nextcloud на следующую версию)
 
         sudo -u www-data php occ db:add-missing-indices
 
@@ -22,19 +26,27 @@
 
         sudo -u www-data php occ db:convert-filecache-bigint
 
+- выключаем режим обслуживания:
+
+        sudo -u www-data php occ maintenance:mode --off
+
 
 ## Перенос файлов и папки другому владельцу
 
 - https://help.nextcloud.com/t/solved-transfer-ownership-of-individual-folder/24636
 
 
-## Установка через PPA
+## Установка клиента Nextcloud на компьютер с Ubuntu
+
+### Установка через PPA (предпочитаемый способ)
 
     sudo add-apt-repository ppa:nextcloud-devs/client
     sudo apt update
     sudo apt install nextcloud-client
 
-## Установка через Snap
+### Установка через Snap
+
+Надо раздать какие-то права, а то Nextcloud не может писать в папки (не разобрался).
 
     sudo apt install snapd
     sudo snap install nextcloud-client
