@@ -70,14 +70,24 @@ https://github.com/ethereum/go-ethereum/wiki/Managing-your-accounts
 
 Можно ознакомиться с полной [справкой по JavaScript-консоли Ethereum](https://github.com/ethereum/go-ethereum/wiki/JavaScript-Console)
 
+- Узнать текущий статус синхронизации (текущую высоту ноды, блокчейна и т.п.):
+
+        eth.syncing
+
+    Если синхронизация завершена, возвращает `false`, если нет - объект.
+
 - Узнать только адреса пиров (основная команда `admin.peers`):
 
-      for (var i = 0; i < admin.peers.length; ++i) { console.log(admin.peers[i].network.remoteAddress); }
+        for (var i = 0; i < admin.peers.length; ++i) { console.log(admin.peers[i].network.remoteAddress); }
 
 - Узнать основной кошелек и баланс на нем:
 
-      primary = eth.accounts[0];
-      balance = web3.fromWei(eth.getBalance(primary), "ether");
+        primary = eth.accounts[0];
+        balance = web3.fromWei(eth.getBalance(primary), "ether");
+
+    или одной строкой:
+
+        web3.fromWei(eth.getBalance(eth.accounts[0]), "ether");
 
 - Переслать эфиры с одного кошелька на другой
 
