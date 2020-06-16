@@ -1,14 +1,54 @@
-## Ссылки
+## Подключиться к ноде внутри Docker-контейнера (Ethereum Javascript Console])
 
-- [Настройка ноды, кошелька и майнинга Эфириума (Ethereum) под Ubuntu x64 14.04.2](https://forum.bits.media/index.php?/blog/150/entry-356-nastroika-nody-koshelka-i-maininga-efiriuma-ethereum/)
-- [Майнинг Ethereum (Эфириум) видеокартой.](http://xalabuda.ru/article/mayning-ethereum-efirium-videokartoy)
-- [Как майнить Ethereum](http://itc.ua/blogs/kak-maynit-ethereum/)
-- [Пошаговая инструкция по майнингу Ethereum для чайников! (с картинками)](https://proxy.crushus.com/forum.bits.media/index.php?/topic/21222-poshagovaia-instruktciia-po-mainingu-ethereum-dlia-chainiko/page-1)
-- http://ethereum.stackexchange.com/questions/111/how-to-mine-ether-on-gnu-linux
-- https://github.com/ethereum/go-ethereum/wiki/mining
-- https://2ch.hk/cc/res/125482.html
-- http://coin-lab.com/ethereum-glava-4-majning/
-- https://ethstats.net/
+    sudo docker container exec -ti <CONTAINER_ID> geth attach
+
+
+## JavaScript Console
+
+Можно ознакомиться с полной [справкой по JavaScript-консоли Ethereum](https://github.com/ethereum/go-ethereum/wiki/JavaScript-Console)
+
+- Узнать текущий статус синхронизации (текущую высоту ноды, блокчейна и т.п.):
+
+        eth.syncing
+
+    Если синхронизация завершена, возвращает `false`, если нет - объект.
+
+- Узнать только адреса пиров (основная команда `admin.peers`):
+
+        for (var i = 0; i < admin.peers.length; ++i) { console.log(admin.peers[i].network.remoteAddress); }
+
+- Список всех аккаунтов (кошельков):
+
+        eth.accounts
+
+- Создать кошелек (аккаунт):
+
+        > personal.NewAccount()
+        ... you will be prompted for a password ...
+
+    или
+
+        > personal.newAccount("passphrase")
+
+- Узнать основной кошелек и баланс на нем:
+
+        primary = eth.accounts[0];
+        balance = web3.fromWei(eth.getBalance(primary), "ether");
+
+    или одной строкой:
+
+        web3.fromWei(eth.getBalance(eth.accounts[0]), "ether");
+
+- Разблокировать кошелек
+
+        personal.unlockAccount(address, "password");
+
+- Переслать эфиры с одного кошелька на другой
+
+      sender = eth.accounts[0];
+      receiver = eth.accounts[1];
+      amount = web3.toWei(0.01, "ether");
+      eth.sendTransaction({from:sender, to:receiver, value: amount});
 
 
 ## Быстрая синхронизация с блокчейном
@@ -62,40 +102,6 @@
 https://github.com/ethereum/homestead-guide/blob/master/source/mining.rst
 
 
-## Узнать баланс
-
-https://github.com/ethereum/go-ethereum/wiki/Managing-your-accounts
-
-## JavaScript Console
-
-Можно ознакомиться с полной [справкой по JavaScript-консоли Ethereum](https://github.com/ethereum/go-ethereum/wiki/JavaScript-Console)
-
-- Узнать текущий статус синхронизации (текущую высоту ноды, блокчейна и т.п.):
-
-        eth.syncing
-
-    Если синхронизация завершена, возвращает `false`, если нет - объект.
-
-- Узнать только адреса пиров (основная команда `admin.peers`):
-
-        for (var i = 0; i < admin.peers.length; ++i) { console.log(admin.peers[i].network.remoteAddress); }
-
-- Узнать основной кошелек и баланс на нем:
-
-        primary = eth.accounts[0];
-        balance = web3.fromWei(eth.getBalance(primary), "ether");
-
-    или одной строкой:
-
-        web3.fromWei(eth.getBalance(eth.accounts[0]), "ether");
-
-- Переслать эфиры с одного кошелька на другой
-
-      sender = eth.accounts[0];
-      receiver = eth.accounts[1];
-      amount = web3.toWei(0.01, "ether")
-      eth.sendTransaction({from:sender, to:receiver, value: amount})
-
 ## Описание команд geth
 
 - `removedb`: удаляет локальную базу блокчейна (папки `.ethereum/geth/chaindata`, `.ethereum/geth/lightchaindata`)
@@ -115,3 +121,17 @@ https://github.com/ethereum/go-ethereum/wiki/Managing-your-accounts
         #command: --cache=1024 --syncmode "full" --verbosity 5 --rpc --nousb
 
 Это нужно для того, чтобы иметь возможность залезть внутрь контейнера с установленным geth и выполнить там команды geth removedb и другие.
+
+
+## Ссылки
+
+- [Управление кошельками](https://github.com/ethereum/go-ethereum/wiki/Managing-your-accounts)
+- [Настройка ноды, кошелька и майнинга Эфириума (Ethereum) под Ubuntu x64 14.04.2](https://forum.bits.media/index.php?/blog/150/entry-356-nastroika-nody-koshelka-i-maininga-efiriuma-ethereum/)
+- [Майнинг Ethereum (Эфириум) видеокартой.](http://xalabuda.ru/article/mayning-ethereum-efirium-videokartoy)
+- [Как майнить Ethereum](http://itc.ua/blogs/kak-maynit-ethereum/)
+- [Пошаговая инструкция по майнингу Ethereum для чайников! (с картинками)](https://proxy.crushus.com/forum.bits.media/index.php?/topic/21222-poshagovaia-instruktciia-po-mainingu-ethereum-dlia-chainiko/page-1)
+- http://ethereum.stackexchange.com/questions/111/how-to-mine-ether-on-gnu-linux
+- https://github.com/ethereum/go-ethereum/wiki/mining
+- https://2ch.hk/cc/res/125482.html
+- http://coin-lab.com/ethereum-glava-4-majning/
+- https://ethstats.net/
