@@ -45,10 +45,14 @@
 
 - Переслать эфиры с одного кошелька на другой
 
-      sender = eth.accounts[0];
-      receiver = eth.accounts[1];
-      amount = web3.toWei(0.01, "ether");
-      eth.sendTransaction({from:sender, to:receiver, value: amount});
+        sender = eth.accounts[0];
+        receiver = eth.accounts[1];
+        amount = web3.toWei(0.01, "ether");
+        eth.sendTransaction({from:sender, to:receiver, value: amount});
+
+    или, одной строкой с основного кошелька на кошелек 0x11..11 сумму в 0.01 эфира:
+
+        eth.sendTransaction({from:eth.accounts[0], to:"0x11..11", value: web3.toWei(0.01, "ether")});
 
 
 ## Быстрая синхронизация с блокчейном
