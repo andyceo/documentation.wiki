@@ -60,6 +60,29 @@
 * http://ta-lib.org/hdr_lnk.html
 
 
+### Виртуальное окружение
+
+1. Войти в папку проекта:
+
+        cd ~/my_python3_project
+
+2. Создать в папке проекта виртуальное окружение с именем `env`:
+
+        python3 -m venv env
+
+3. Активировать окружение `env`:
+
+        source env/bin/activate
+
+Приглашение терминала будет показываться с префиксом `(env)`:
+
+    (env) user@ubuntu:~/my_python3_project$ python
+
+После вышеперечисленного можно ставить пакеты через pip (а не через pip3), пользоваться интерпретатором Python с помощью `python`, а не `python3`.
+
+Источник: [Установка и настройка среды разработки Python 3 в Ubuntu 18.04](https://netpoint-dc.com/blog/python-venv-ubuntu-1804/)
+
+
 ### Удаленный блокнот IPython Notebooks
 
 На удаленной машине:
@@ -74,7 +97,14 @@
 
     http://localhost:8888/
 
-[Remote Access to IPython Notebooks via SSH](https://coderwall.com/p/ohk6cg/remote-access-to-ipython-notebooks-via-ssh)
+- [Basic tutorial: how to use Jupyter Notebooks](https://www.datacamp.com/community/tutorials/tutorial-jupyter-notebook)
+- [Remote Access to IPython Notebooks via SSH](https://coderwall.com/p/ohk6cg/remote-access-to-ipython-notebooks-via-ssh)
+
+Поднять ноутбук с помощью Docker:
+
+    sudo docker run --rm -it -p 8889:8888 -v "$(pwd):/notebooks" jupyter/base-notebook
+
+Также есть ноутбук с уже установленным Tensorflow и другие интересные сборки, см. https://hub.docker.com/u/jupyter
 
 
 ### Форматирование чисел с плавающей запятой

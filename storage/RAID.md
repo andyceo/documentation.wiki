@@ -57,6 +57,7 @@
 
 ## Ссылки
 
+- https://www.dmosk.ru/miniinstruktions.php?mini=mdadm
 - http://www.opennet.ru/tips/2961_linux_mdadm_raid1_disk_hotspare.shtml
 - https://wiki.archlinux.org/index.php/Software_RAID_and_LVM_%28%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9%29
 - https://geektimes.ru/post/78311/
