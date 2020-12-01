@@ -1,4 +1,20 @@
-## Обновление
+## Запуск cron
+
+Чтобы выполнить cron-задачи вручную, на хост-машине выполним (может быть полезно, когда крон-задачи давно не выполнялись, и по аяксу крон упирается в таймаут):
+
+    sudo docker exec --user www-data <CONTAINER_ID> php cron.php
+
+Настроим выполнение крон-задач через AJAX|WebCron|Cron (Cron - не работает в контейнере):
+
+    sudo docker exec --user www-data <CONTAINER_ID> php occ background:<ajax|webcron|cron>
+
+Важные задачи, которые выполняются в cron (это неточно, @todo проверить), и которые можно вызвать вручную:
+
+    sudo docker exec --user www-data <CONTAINER_ID> php occ files:scan --all
+    sudo docker exec --user www-data <CONTAINER_ID> php occ files:scan-app-data
+
+
+## Обновление Nextcloud
 
 - https://docs.nextcloud.com/server/15/admin_manual/maintenance/manual_upgrade.html
 
