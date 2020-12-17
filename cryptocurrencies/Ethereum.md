@@ -43,16 +43,38 @@
 
         personal.unlockAccount(address, "password");
 
+- Цена на газ, в Wei
+
+        eth.gasPrice;
+
+- Посмотреть зависшие транзакции:
+
+        eth.pendingTransactions;
+
+- Посмотреть номер текущего блока:
+
+        eth.blockNumber;
+
 - Переслать эфиры с одного кошелька на другой
 
         sender = eth.accounts[0];
         receiver = eth.accounts[1];
-        amount = web3.toWei(0.01, "ether");
-        eth.sendTransaction({from:sender, to:receiver, value: amount});
+        amount = web3.toWei(0.1, "ether");
+        gasprice = web3.eth.gasPrice;
+        transaction = {from: sender, to: receiver, value: amount, gasPrice: gasprice}
+        eth.sendTransaction(transaction);
 
-    или, одной строкой с основного кошелька на кошелек 0x11..11 сумму в 0.01 эфира:
+    или, одной строкой с основного кошелька на кошелек `0x11..11` сумму в `0.1` эфира, с рассчитанной по умолчанию ценой газа:
 
-        eth.sendTransaction({from:eth.accounts[0], to:"0x11..11", value: web3.toWei(0.01, "ether")});
+        eth.sendTransaction({from:eth.accounts[0], to:"0x11..11", value: web3.toWei(0.1, "ether"), gasPrice:web3.eth.gasPrice});
+
+    а лучше, двумя строками:
+
+        transaction = {from:eth.accounts[0], to:"0x11..11", value:web3.toWei(0.1, "ether"), gasPrice:web3.eth.gasPrice}
+        # !here you can adjust transaction before sending it, for example, set lower gasPrice!
+        eth.sendTransaction(transaction)
+
+    чтобы изменить еще не прошедшую транзакцию, достаточно в объекте `transaction` задать тот же `nonce`, что у застрявшей транзакции (с помощью `eth.pendingTransactions`), и снова отправить ее (с помощью `eth.sendTransaction(transaction)`)
 
 
 ## Быстрая синхронизация с блокчейном
