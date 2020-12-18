@@ -70,8 +70,9 @@
 
     а лучше, двумя строками:
 
-        transaction = {from:eth.accounts[0], to:"0x11..11", value:web3.toWei(0.1, "ether"), gasPrice:web3.eth.gasPrice}
-        # !here you can adjust transaction before sending it, for example, set lower gasPrice!
+        transaction = {from:eth.accounts[0], to:"0x11..11", value:web3.toWei(0.1, "ether"), gasPrice:eth.gasPrice}
+        # !here you can adjust transaction before sending it, for example, set lower gasPrice,
+        # or set nonce=<see etherscan for from account> for replacing existing transaction with same nonce!
         eth.sendTransaction(transaction)
 
     чтобы изменить еще не прошедшую транзакцию, достаточно в объекте `transaction` задать тот же `nonce`, что у застрявшей транзакции (с помощью `eth.pendingTransactions`), и снова отправить ее (с помощью `eth.sendTransaction(transaction)`)
