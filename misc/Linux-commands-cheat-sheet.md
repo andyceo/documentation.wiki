@@ -2,6 +2,7 @@
 
 Вся информация о пользователях и группах храниться в файлах `/etc/passwd`, `/etc/shadow` и `/etc/group`.
 
+
 ### Добавление пользователя
 
 **useradd** - неинтерактивная команда
@@ -48,19 +49,23 @@
         Other []:
         Is the information correct? [y/N] y
 
+
 ### Смена пароля: passwd
 
     sudo passwd <USERNAME>
     
 Подробнее: http://manpages.ubuntu.com/manpages/hardy/ru/man1/passwd.1.html
 
+
 ### Удаление пользователя: deluser; удаление группы: delgroup
 
 http://manpages.ubuntu.com/manpages/hardy/ru/man8/deluser.8.html
 
+
 ### Список пользователей
 
 w, users, last, vipw, who, finger
+
 
 ### Добавление пользователя в администраторы
 
@@ -84,6 +89,7 @@ w, users, last, vipw, who, finger
     sudo chsh -s /bin/bash <username>
 
 Если терминал "шалит", и при нажатии на кнопки-стрелочки "вверх", "вниз" вместо листинга по истории команд, печатаются непонятные символы вроде `^[[A`, `^[[B`, `^[[C` или `^[[D`, нужно сменить его на `bash` (потому что сейчас, скорее всего, он на `sh`). Подробнее см. [Arrow keys, tab-complete not working](https://askubuntu.com/questions/325807/arrow-keys-tab-complete-not-working)    
+
 
 ## Файловая система
 
@@ -205,7 +211,7 @@ w, users, last, vipw, who, finger
 
 ## Системные логи текущего и предыдущих сеансов (dmesg)
 
-**Ubuntu 16.04** и любая система с `journalctl`.
+**Ubuntu 16.04** и выше, а также любая система с `journalctl`.
 
 - `dmesg`: вывести сообщения ядра (текущий сеанс)
 - `demsg -T`: вывести сообщения ядра с пометкой времени в виде обычной даты/времени
@@ -233,56 +239,60 @@ w, users, last, vipw, who, finger
 Ключевые слова: `fuse`, `sshfs`, есть монтирование в mc, `scp`
 
 
-===== Перенос системы с другого сервера ====
-  * <code bash>sudo tar c * | ssh andyceo@178.162.247.30 'cat > ubuntu804running.tar' && echo OK</code>
-  * <code bash>sudo dd if=/dev/hda1 | ssh andyceo@178.162.247.30 'cat > ubuntu804rescuehda1.dd' && echo OK</code>
+## Перенос системы с другого сервера
+
+	sudo tar c * | ssh andyceo@178.162.247.30 'cat > ubuntu804running.tar' && echo OK
+	sudo dd if=/dev/hda1 | ssh andyceo@178.162.247.30 'cat > ubuntu804rescuehda1.dd' && echo OK
 
 
-===== Узнать версию ядра и что за Linux =====
-<code bash>
-$ uname -r
-2.6.31-20-generic
-</code>
+## Удаление старых ядер в Ubuntu
 
-<code bash>
-$ uname -a
-Linux yuriy 2.6.31-20-generic #58-Ubuntu SMP Fri Mar 12 05:23:09 UTC 2010 i686 GNU/Linux
-</code>
+### Посмотреть текущее ядро
 
-**Ссылки:** http://pingvinus.ru/note/ubuntu-kernel-version
+	uname -r
+	uname -a
 
 
-===== Удаление старых ядер в Ubuntu =====
-==== Посмотреть текущее ядро ====
+### Вывод всех ядер
 
-<code bash>uname -r</code>
+	dpkg -l | grep linux-image
 
-==== Вывод всех ядер ====
 
-<code bash>dpkg -l | grep linux-image</code>
+	user@84-16-230-159:~$ dpkg -l | grep linux-image
+	ii  linux-image-2.6.24-16-server          2.6.24-16.30                Linux kernel image for version 2.6.24 on x86
+	ii  linux-image-2.6.24-19-server          2.6.24-19.41                Linux kernel image for version 2.6.24 on x86
+	ii  linux-image-2.6.24-23-server          2.6.24-23.52                Linux kernel image for version 2.6.24 on x86
+	ii  linux-image-2.6.24-24-server          2.6.24-24.57                Linux kernel image for version 2.6.24 on x86
 
-<code bash>
-user@84-16-230-159:~$ dpkg -l | grep linux-image
-ii  linux-image-2.6.24-16-server          2.6.24-16.30                Linux kernel image for version 2.6.24 on x86
-ii  linux-image-2.6.24-19-server          2.6.24-19.41                Linux kernel image for version 2.6.24 on x86
-ii  linux-image-2.6.24-23-server          2.6.24-23.52                Linux kernel image for version 2.6.24 on x86
-ii  linux-image-2.6.24-24-server          2.6.24-24.57                Linux kernel image for version 2.6.24 on x86
-</code>
 
-Получается, надо удалить старое ''linux-image-2.6.24-16-server'' и т.д.
+### Переход на обновленное ядро в Ubuntu LTS
 
-  * :!: Очень полезная справка по выводу команды ''dpkg -l'': [[http://www.it-simple.ru/?p=5554|Коды пакетов при выводе dpkg -l]]
-  * :!: Автоматическое удаление старых ядер: http://habrahabr.ru/blogs/ubuntu/116336/
-==== Удаление ядер ====
+Для отката на базовое ядро следует выполнить команду:
 
-<code bash>sudo su -c 'apt-get remove -f linux-image-2.6.24-16-server&&update-grub'</code>
+    sudo apt install --install-recommends linux-generic
+
+Для установки обновленного ядра в Ubuntu Server следует запустить:
+
+   sudo apt install --install-recommends linux-generic-hwe-20.04
+
+или вместо `linux-generic-hwe-20.04` подставить нужную версию.
+
+
+### Удаление ядер
+
+Из примера выше получается, надо удалить старое `linux-image-2.6.24-16-server` и т.д.
+
+  * **Очень полезная справка по выводу команды `dpkg -l`:** [Коды пакетов при выводе dpkg -l](http://www.it-simple.ru/?p=5554)
+  * **Автоматическое удаление старых ядер:** http://habrahabr.ru/blogs/ubuntu/116336/
+
+	sudo su -c 'apt-get remove -f linux-image-2.6.24-16-server && update-grub'
 
 или же команда 
 
-<code bash>sudo su -c 'apt-get autoremove linux-image-2.6.28-11-generic&&update-grub'</code>
+	sudo su -c 'apt-get autoremove linux-image-2.6.28-11-generic && update-grub'
 
 
-Также можно удалить их через синаптик, набрав в поиске фильтр по названию ''linux-image''
+Также можно удалить их через синаптик, набрав в поиске фильтр по названию `linux-image`
 
 
 После удаления старого ядра, у меня при ''sudo apt-get upgrade'' Ubuntu хотел удалить модули от старого ядра:
@@ -295,12 +305,15 @@ FATAL: Could not open '/boot/System.map-2.6.24-16-server': No such file or direc
 
 Нужно просто создать ему нужные файлы и директории: http://ubuntuforums.org/showthread.php?t=831658
 
-==== Удаление старых ядер одной командой ====
 
-<code bash>sudo aptitude purge ~ilinux-.*-\[0-9\]\(\!`uname -r | sed 's/-generic//'`\)</code>
+### Удаление старых ядер одной командой
 
-===== Как узнать версию установленной библиотеки =====
-<code bash>dpkg -s zlib1g</code>
+	sudo aptitude purge ~ilinux-.*-\[0-9\]\(\!`uname -r | sed 's/-generic//'`\)
+
+
+## Как узнать версию установленной библиотеки
+
+	dpkg -s zlib1g
 
 
 ===== Drupal =====
@@ -367,13 +380,14 @@ password-db = userfile
 Утилита для запуска каких-нибудь программ вместе с системой (автозапуск демонов):
 `sysv-rc-conf`
 
-
-
 Утилита htop - продвинутый top. показывает число ядер
+
 
 ## Узнать версию Linux:
 - `sudo cat /etc/issue.net`
 - `lsb_release -a`
+- `uname -r`
+- `uname -a`
 - источник: [Как узнать версию Ubuntu](http://debianadmin.ru/ubuntu_version.html) 
 
 
@@ -428,55 +442,6 @@ status service – проверить, запущен ли service (Upstart)
 runlevel – посмотреть текущий runlevel
 
 
-### Управление пакетами
-
-- `apt-get update` – обновить базу пакетов
-- `apt-get upgrade` – обновить все пакеты
-- `apt-get dist-upgrade` – обновить версию Ubuntu
-- `apt-get install pkg` – установить pkg
-- `apt-get remove pkg` – удалить pkg
-- `apt-get autoremove` – удалить устаревшие пакеты
-- `apt-get -f install` – попытаться исправить сломаные пакеты(зависимости)
-- `dpkg –configure -a` – попытаться исправить сломаные пакеты(зависимости)
-- `dpkg -i pkg.deb` – установить пакет из файла pkg.deb
-- файл `/etc/apt/sources.list` – список репозиториев APT
-- `grep ^Package: /var/lib/apt/lists/ppa.launchpad.net_*_Packages` - посмотреть список всех пакетов из всех ppa локально
-- Посмотреть все установленные ppa:
-
-        #! /bin/sh 
-        # listppa Script to get all the PPA installed on a system ready to share for reininstall
-        for APT in `find /etc/apt/ -name \*.list`; do
-            grep -o "^deb http://ppa.launchpad.net/[a-z0-9\-]\+/[a-z0-9\-]\+" $APT | while read ENTRY ; do
-                USER=`echo $ENTRY | cut -d/ -f4`
-                PPA=`echo $ENTRY | cut -d/ -f5`
-                echo sudo apt-add-repository ppa:$USER/$PPA
-            done
-        done
-
-### Работа с пакетами - разное
-
-- Как обновить пакет Ubuntu-Debian? (т.е. программу): 
-
-        sudo aptitude upgrage <имя пакета>
-
-- Как зафиксировать пакет Ubuntu-Debian от обновления?
-
-        sudo aptitude hold <имя пакета>
-
-Заметим, что `aptitude` использует отличный от `apt-get` и `dselect` метод регистрации зафиксированных пакетов. Определить, какие пакеты зафиксированы через `aptitude`, можно с помощью:  
-
-    aptitude search "~ahold"
-
-Если вы хотите проверить, какие пакеты зафиксированы через `apt-get`, используйте
-
-    dpkg --get-selections | grep hold
-
-Источник: http://www.debian.org/releases/stable/mips/release-notes/ch-upgrading.ru.html#package-status
-
-Можно посмотреть, из какого именно источника будет установлен тот или иной пакет:
-
-    sudo apt-cache policy htop
-
 ### Настройка сетевых подключений
 
 ifconfig – просмотр сетевой информации
@@ -518,7 +483,7 @@ ufw deny from ip – заблокировать ip адрес
 
 nautilus – файловый менеджер (GNOME)
 dolphin – файловый менеджер (KDE)
-krusader —двухпанельный файловый менеджер
+krusader — двухпанельный файловый менеджер
 konqueror – веб-браузер (KDE)
 kate – текстовый редактор (KDE)
 gedit – текстовый редактор (GNOME)
