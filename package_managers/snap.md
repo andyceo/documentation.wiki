@@ -1,6 +1,6 @@
 ## Ссылки
 
-- [Snapcraft - основной репозиторий snao-пакетов](https://snapcraft.io)
+- [Snapcraft - основной репозиторий snap-пакетов](https://snapcraft.io)
 - [Основные команды и возможности](https://snapcraft.io/docs/getting-started)
 
 

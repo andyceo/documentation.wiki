@@ -83,7 +83,7 @@
 Источник: [Установка и настройка среды разработки Python 3 в Ubuntu 18.04](https://netpoint-dc.com/blog/python-venv-ubuntu-1804/)
 
 
-### Удаленный блокнот IPython Notebooks
+### Удаленный блокнот IPython Notebooks (!устарело, обновить! docker актуален)
 
 На удаленной машине:
 
@@ -102,9 +102,16 @@
 
 Поднять ноутбук с помощью Docker:
 
-    sudo docker run --rm -it -p 8889:8888 -v "$(pwd):/notebooks" jupyter/base-notebook
+    sudo docker run --rm -it -p 8888:8888 -v "$(pwd):/home/jovyan/work" jupyter/base-notebook
+
+
+Это минимальный ноутбук, в котором есть только сам Jupyter. Для запуска варианта, например, с `pandas`, нужно запустить:
+
+	sudo docker run --rm -it -p 8888:8888 -v "$(pwd):/home/jovyan/work" jupyter/scipy-notebook
 
 Также есть ноутбук с уже установленным Tensorflow и другие интересные сборки, см. https://hub.docker.com/u/jupyter
+
+Подробнее можно почитать в справке: https://jupyter-docker-stacks.readthedocs.io/en/latest/index.html
 
 
 ### Форматирование чисел с плавающей запятой
