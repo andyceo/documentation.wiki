@@ -19,7 +19,7 @@
   * [Docker](Docker)
   * [Docker Hub](Docker Hub)
   * [Docker Swarm](Docker Swarm)
-* Языки программмирования
+* Языки программмирования и библиотеки
     * [PHP](wiki/PHP)
         * Отладчики, профилировщики
             * [XHProf](wiki/XHProf)
@@ -32,7 +32,8 @@
         * Разное
             * [Downgrade PHP to 5.2.x on Ubuntu 10.04](wiki/Downgrade-PHP-to-5.2.x-on-Ubuntu-10.04)
             * [PHP GD libraries on Ubuntu 8.04.md](wiki/PHP-GD-libraries-on-Ubuntu-8.04)
-    * [Python](wiki/Python)
+    * [Python](Python/Python)
+        * [pandas](Python/pandas)
 * Веб-серверы
     * apache_standalone: [Apache как единственный веб-сервер](Apache as standalone web server)
     * nginx_standalone: [Nginx как единственный веб-сервер](Nginx as standalone web server)
