@@ -32,8 +32,8 @@
         * Разное
             * [Downgrade PHP to 5.2.x on Ubuntu 10.04](wiki/Downgrade-PHP-to-5.2.x-on-Ubuntu-10.04)
             * [PHP GD libraries on Ubuntu 8.04.md](wiki/PHP-GD-libraries-on-Ubuntu-8.04)
-    * [Python](Python/Python)
-        * [pandas](Python/pandas)
+    * [Python](Python)
+        * [pandas](pandas)
 * Веб-серверы
     * apache_standalone: [Apache как единственный веб-сервер](Apache as standalone web server)
     * nginx_standalone: [Nginx как единственный веб-сервер](Nginx as standalone web server)
