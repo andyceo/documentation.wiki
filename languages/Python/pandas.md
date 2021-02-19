@@ -16,7 +16,7 @@
 
 Начертим график цены закрытия:
 
-    import matplotlib.plot as plt
+    import matplotlib.pyplot as plt
     plt.figure(figsize=(10, 8))
     fb['Close'].loc['2015-01-01':'2015-12-31'].plot(label='Close')
     plt.legend()
