@@ -1,42 +1,30 @@
-## Дистрибутивы ##
-
-Тестировалось под Ubuntu 8.04 LTS, 10.04 LTS, а также работает под любой убунтой версией выше 8.04
-
-
 ## Установка Git ##
 
-Установка Git очень проста:
+Начиная с Ubuntu 12.04, вы можете установить Git так:
 
-```bash
-sudo aptitude install git-core
-```
-
-В более современных дистрибутивах (начиная с Ubuntu 12.04), вы можете установить так:
-
-```bash
-sudo aptitude install git
-```
+    sudo aptitude install git
 
 Подробная статья на Github про установку Git: [Set Up Git](https://help.github.com/articles/set-up-git)
+
 
 ## Настройка Git ##
 
 Имейте в виду, что все настройки Git сохраняет для того пользователя, из-под которого вы запускаете эти команды, т.е. из-под текущего. Допустим, если пользователь - `andyceo`, то вся глобальная (для данного пользователя) конфигурация будет сохраняться в файл `/home/andyceo/.gitconfig`
 
+Глобальная конфигурация (которая применяется по умолчанию для всех новых пользователей на данном хосте) хранится в `/etc/gitconfig`.
 
-### Подпишем GIT под пользователя
+Посмотреть, откуда читается конфигурация Git для данного репозитория: `git config --list --show-origin`
 
-```bash
-git config --global user.name "andyceo"
-git config --global user.email andyceo@yandex.ru
-```
+
+### Подпишем GIT под определенного пользователя (запишем в настройки)
+
+    git config --global user.name "andyceo"
+    git config --global user.email andyceo@yandex.ru
 
 
 ### Настройка цветного вывода
 
-```bash
-git config --global color.ui auto
-```
+    git config --global color.ui auto
 
 
 ### Настройка других параметров
@@ -61,23 +49,26 @@ git config --global color.ui auto
         git clone --depth 1 your_repo_url
         git clone --depth 1 git://phpmyadmin.git.sourceforge.net/gitroot/phpmyadmin/phpmyadmin pma.ruware.com
 
+
 ### Обновление репозитория ###
 
   * Обновить (находясь в папке репозитория): `git pull`
 
+
 ### Переключение между ветками, тегами, коммитами и т.п. ###
 
-  * Извлечь определенную метку: `git checkout имя_метки`
-  * Извлечь из ветки:
-        ```bash
-        git checkout origin/MAINT_3_3_5</code>или:<code bash>
-        git branch --track MAINT_3_3_5 origin/MAINT_3_3_5
-        git checkout MAINT_3_3_5
-        ```
+* Извлечь определенную метку: `git checkout имя_метки`
+* Извлечь из ветки:
+  
+            git checkout origin/MAINT_3_3_5</code>или:<code bash>
+            git branch --track MAINT_3_3_5 origin/MAINT_3_3_5
+            git checkout MAINT_3_3_5
+
 
 ### Работа с логами ###
 
   *  Выводим ASCII-репрезентацию истории коммитов: `git log --graph`
+
 
 ### Отмена незакоммиченных изменений ###
 
@@ -122,8 +113,37 @@ git config --global color.ui auto
         git diff -- `git ls-files | grep -v '.info'`
         ```
 
+### Работа с субмодулями
 
-# Основные команды GIT - продолжение #
+`submodule` позволяет добавлять посторонние репозитории в отдельную папку проекта. Подробности: `git help submodule`.  Недостатки:
+
+1. Команда `git archive` игнорирует подмодули
+2. в рабочей копии после `git checkout` надо выполнять `git submodule update –init`
+
+Добавить подмодуль в текущий репозиторий (выполнять в папке репозитория):
+
+    git submodule add -b master git@github.com:andyceo/ansible-role-letsencrypt.git roles/andyceo.letsencrypt
+
+Затем:
+
+    git submodule init
+
+Скачаем подмодуль:
+
+    git submodule update
+
+Обновим все подмодули:
+
+    git submodule foreach "(git checkout master; git pull; cd ..; git add '$path'; git commit -m 'Submodule Sync')"
+
+Посмотреть все подмодули в репозитории можно несколькими способами:
+
+- `cat .gitmodules` - этот файл читает команда `git submodule init`
+- `git submodule status` - показать список и статус всех субмодулей в репозитории
+- `git submodule status --recursive` - то же самое, но рекурсивно. Упадет с ошибкой, если какой-то подмодуль не был извлечен
+
+
+### Основные команды GIT - продолжение
 
 git init - новый репозиторий git status - состояние: что было редактировано, что добавлено в индекс для коммита
 
@@ -175,32 +195,16 @@ git filter-branch –tree-filter 'rm cgi-bin/MyConfig.pm' HEAD Удалить ф
 
 импорт-экспорт истории: git fast-import </tmp/history git fast-export >/tmp/history
 
-submodule Позволяет добавлять посторонние репозитории в отдельную папку проекта. Подробности git help submodule Недостатки: 1. Команда git archive игнорирует субмодули 2. в рабочей копии после git checkout надо выполнять git submodule update –init
-
-Добавим подмодуль:
-
-git submodule add -b master git@github.com:andyceo/ansible-role-letsencrypt.git roles/andyceo.letsencrypt
-
-Затем:
-
-git submodule init
-
-Скачаем подмодуль:
-
-git submodule update
-
-Обновим все подмодули:
-
-git submodule foreach "(git checkout master; git pull; cd ..; git add '$path'; git commit -m 'Submodule Sync')"
-
 subtree История коммитов из внешнего проекта перенаправляется в подпапку с использованием стандартного механизма работы с внешними ветками. git remote add -f creocms /path/to/creocms git merge -s ours –no-commit creocms/master git read-tree –prefix=creocms/ -u creocms/master git commit -m «Merge creocms» Изменения из creocms вытягиваются командой: git pull -s subtree creocms master В каждой рабочей копии надо выполнять git remote add -f creocmms /path/to/creocms И в каждой новой ветке: git fetch creocms
 
 Источник: http://wiki.hasanov.ru/web-dev/git-help
 Также можно посмотреть: http://help.github.com/git-cheat-sheets/
 
-## Форки, работа с Bitbucket & Github сервисами
+
+## Работа с Bitbucket & Github сервисами и форки
 
 Предполагается, что вы уже форкнули какой-либо репозиторий на Bitbucket или Github, через веб-интерфейс.
+
 
 ### Создание upstream-ветки
 
@@ -215,6 +219,7 @@ subtree История коммитов из внешнего проекта п�
 * Создаем локальную ветку `upstream`, которая будет связана с веткой `master` upstream-репозитория и сразу переключимся на нее:
 
         git checkout -b upstream upstream/master
+
 
 ### Разрешение конфликтов форка с основным репозиторием
 
@@ -236,6 +241,7 @@ subtree История коммитов из внешнего проекта п�
     git add FILE_WITH_RESOLVED_CONFLICT
     git commit
     git push
+
 
 ### Работа с Git при подготовке Pull Request для Bitbucket без истории коммитов
 
@@ -269,6 +275,7 @@ subtree История коммитов из внешнего проекта п�
 
       - синхронизируйте ваш репозиторий с основным
 
+
 ### Порядок работы над задачей (для разработчика)
 
 Исходные данные: у вас должна быть настроена локальная копия для разработки, исходные коды проекта управляются Git, репозиторий лежит на Bitbucket. Для справки по Git-командам для подготовки Pull Request см. [Работа с Git при подготовке Pull Request для Bitbucket без истории коммитов](Git#Работа-с-git-при-подготовке-pull-request-для-bitbucket-без-истории-коммитов)
@@ -287,6 +294,7 @@ subtree История коммитов из внешнего проекта п�
     - кратко написать, что было сделано
     - написать, что осталось сделать, чтобы закрыть задачу. Если задача сделана полностью в рамках этого Pull Request, то написать, что задачу можно закрыть.
     - закрыть задачу (статус *Resolved*)
+
 
 ## Git под Windows
 
@@ -336,6 +344,7 @@ subtree История коммитов из внешнего проекта п�
   * Затем перезагружаем комп
   * Лезем в настройки TorotoiseGIT и настраиваем путь до проекта msysgit
 
+
 ## Разное
 
 Сервисы наподобие [Github](https://github.com/), [Bitbucket](https://bitbucket.org/):
@@ -345,6 +354,7 @@ subtree История коммитов из внешнего проекта п�
 - [Cogs](https://gogs.io/)
 - [GitBucket](https://gitbucket.github.io/gitbucket-news/)
 - gitolite
+
 
 ### Дополнительная информация на русском
 
