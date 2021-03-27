@@ -76,11 +76,17 @@
 
 Приглашение терминала будет показываться с префиксом `(env)`:
 
-    (env) user@ubuntu:~/my_python3_project$ python
+      (env) user@ubuntu:~/my_python3_project$ python
 
 После вышеперечисленного можно ставить пакеты через pip (а не через pip3), пользоваться интерпретатором Python с помощью `python`, а не `python3`.
 
+После окончания работы, нужно деактивировать виртуальное окружение:
+
+      (env) user@ubuntu:~/my_python3_project$ deactivate
+
 Источник: [Установка и настройка среды разработки Python 3 в Ubuntu 18.04](https://netpoint-dc.com/blog/python-venv-ubuntu-1804/)
+
+Также, после установки виртуального окружения, имеет смысл обновить нём же `pip`: `pip install --upgrade pip`
 
 
 ### Удаленный блокнот IPython Notebooks (!устарело, обновить! docker актуален)
