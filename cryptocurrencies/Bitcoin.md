@@ -29,6 +29,17 @@ Bitcoin Core не поддерживает BIP39, так что получить
 
 Можно посмотреть весь список тут: https://en.bitcoin.it/wiki/Original_Bitcoin_client/API_calls_list
 
+@ todo: добавить:
+bitcoin-cli getblockchaininfo
+bitcoin-cli getinfo
+bitcoin-cli getnetworkinfo
+bitcoin-cli getpeerinfo
+bitcoin-cli getunspent
+bitcoin-cli getwalletinfo
+bitcoin-cli getworkinfo
+bitcoin-cli stop
+bitcoin-cli version
+
 - `getbalance`: баланс общий по всему кошельку
 - `listreceivedbyaddress`: список адресов и полученных на них сумм, с указанием транзакций
 - `listaddressgroupings`: сгруппированные адреса c балансами на них
