@@ -29,6 +29,14 @@
 * [Python 201: Creating Modules and Packages](https://www.blog.pythonlibrary.org/2012/07/08/python-201-creating-modules-and-packages/)
 
 
+### Логирование
+
+- [Python Logging – Simplest Guide with Full Code and Examples](https://www.machinelearningplus.com/python/python-logging-guide/) - !!!
+- [Логирование в Python](https://webdevblog.ru/logging-v-python/)
+- [8 продвинутых возможностей модуля logging в Python, которые вы не должны пропустить](https://habr.com/ru/post/513966/)
+- [Logging Cookbook](https://docs.python.org/3/howto/logging-cookbook.html)
+
+
 ## Портирование PHP на Python
 
 - [Php2Python](http://www.php2python.com/)
