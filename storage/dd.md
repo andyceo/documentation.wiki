@@ -8,6 +8,13 @@
 
     dd if=/dev/sdb of=/dev/sda bs=4M conv=notrunc,noerror,sync status=progress
 
+Имея незапакованный незашифрованный образ диска, снятый с помощью `dd` на удаленном компьютере, можно восстановить его через сеть на подключенный локальный диск `/dev/sdc`:
+
+
+   scp remotehost:/path/to/image.iso /dev/stdout | dd of=/dev/sdc
+
+Команда `curl` также поддерживает транспорт через `sftp`, можно использовать ее вместо `scp` (см. [How to pipe a remote file to stdout over scp or sftp?](https://unix.stackexchange.com/questions/147023/how-to-pipe-a-remote-file-to-stdout-over-scp-or-sftp))
+
 
 ## Бэкап всего диска с помощью dd
 
