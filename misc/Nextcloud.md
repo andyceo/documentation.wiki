@@ -54,11 +54,19 @@
 
 ## Установка клиента Nextcloud на компьютер с Ubuntu
 
-### Установка через PPA (предпочитаемый способ)
+### Установка через обычные пакеты (предпочитаемый способ)
+
+Этот метод работает начиная с Ubuntu Focal 20.04:
+
+	sudo apt install nextcloud-desktop
+
+
+### Установка через PPA
 
     sudo add-apt-repository ppa:nextcloud-devs/client
     sudo apt update
     sudo apt install nextcloud-client
+
 
 ### Установка через Snap
 
