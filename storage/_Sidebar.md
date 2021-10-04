@@ -8,4 +8,4 @@
 - [GlusterFS](GlusterFS)
 - [Как отключить шифрование домашней папки, если вы нечаянно включили его при установке](Disable Encryption of the Home Folder)
 - [Проблемы с дисками и фс, починка](Disk-and-FS-troubleshooting)
-- [Разделы диска](Partitions.md)
+- [Разделы диска](Partitions)

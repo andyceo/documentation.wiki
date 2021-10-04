@@ -5,6 +5,7 @@
 	* [apt](apt)
 	* [snap](snap)
 * Файлы, диски, файловые системы
+    * [Разделы диска](Partitions)
     * [LVM](LVM)
     * [btrfs](btrfs)
     * [CEPH](CEPH)
