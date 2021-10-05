@@ -40,10 +40,9 @@
 
 Затем расставим флаги на разделы:
 
-    sudo parted --script /dev/sda \
-        set 1 bios_grub on \
-        set 2 boot on \
-        set 2 esp on
+    sudo parted --script /dev/sda set 1 bios_grub on
+    sudo parted --script /dev/sda set 2 boot on
+    sudo parted --script /dev/sda set 2 esp on
 
 Нумерация разделов в программе `parted` начинается с единицы.
 
@@ -60,6 +59,6 @@
 
 Создадим логический том LVM с названием `root`, на котором впоследствии будет находиться шифрованное блочное устройство с корневой файловой системой:
 
-    sudo lvcreate --size 100%FREE --name vg-ubuntu-system/root --mirrors 1
+    sudo lvcreate -l +100%FREE --name vg-ubuntu-system/root --mirrors 1 --nosync
 
-Создадим LUKS-контейнер на только что созданном виртуальном диске:
+Теперь можно запускать графический установщик Ubuntu.
