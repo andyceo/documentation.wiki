@@ -1,6 +1,12 @@
 ## Разное
 
+Обычный пример использования `dd`:
+
     dd if=/dev/sda of=/dev/sdb bs=64k
+
+[Как скопировать файл с битыми секторами в нем с помощью `dd`](https://serverfault.com/questions/489696/recovering-a-file-with-bad-blocks-in-the-middle):
+
+      dd if=fileWithBadBlocks of=recoveredFile bs=4k conv=noerror,sync
 
 - https://dimitar.me/clone-disk-drives-with-ubuntu/
 - https://unix.stackexchange.com/questions/161859/can-dd-be-used-to-clone-to-a-smaller-hdd-knowing-that-partitions-will-need-ed
