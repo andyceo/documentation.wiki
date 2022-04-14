@@ -38,3 +38,11 @@
 10. Наслаждайтесь
 
 Источник: http://unixforum.org/index.php?showtopic=130145
+
+
+
+@todo вписать в туториал:
+
+ecryptfs-recover-private /media/<UUID>/home/.ecryptfs/<USERNAME>/.Private
+
+https://askubuntu.com/questions/238047/how-do-i-mount-an-encrypted-home-directory-on-another-ubuntu-machine
