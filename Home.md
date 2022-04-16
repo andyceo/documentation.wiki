@@ -2,8 +2,8 @@
     * [PGP](PGP)
     * [pass](pass) - стандартный менеджер паролей в Linux, обертка над PGP
 * Пакетные менеджеры
-	* [apt](apt)
-	* [snap](snap)
+    * [apt](apt)
+    * [snap](snap)
 * Файлы, диски, файловые системы
     * [Разделы диска](Partitions)
     * [LVM](LVM)
@@ -17,9 +17,9 @@
     * [VirtualBox](VirtualBox)
     * [Videocard passthrough](Videocard-passthrough)
 * Контейнерная виртуализация
-  * [Docker](Docker)
-  * [Docker Hub](Docker Hub)
-  * [Docker Swarm](Docker Swarm)
+    * [Docker](Docker)
+    * [Docker Hub](Docker Hub)
+    * [Docker Swarm](Docker Swarm)
 * Языки программмирования и библиотеки
     * [PHP](wiki/PHP)
         * Отладчики, профилировщики
@@ -95,6 +95,7 @@
     * [Grafana](Grafana)
     * [Prometheus](Prometheus)
 * IDEs и редакторы
+    * [PyCharm](PyCharm)
     * [PhpStorm](PhpStorm)
     * [Eclipse](Eclipse)
     * [vi](vi)
