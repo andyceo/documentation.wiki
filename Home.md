@@ -4,15 +4,30 @@
 * Пакетные менеджеры
     * [apt](apt)
     * [snap](snap)
-* Файлы, диски, файловые системы
-    * [Разделы диска](Partitions)
-    * [LVM](LVM)
-    * [btrfs](btrfs)
-    * [CEPH](CEPH)
-    * [GlusterFS](GlusterFS)
-    * [Как отключить шифрование домашней папки, если вы нечаянно включили его при установке](Disable Encryption of the Home Folder)
-    * [tar - шпаргалка](tar)
-    * [Проблемы с дисками и фс, починка](Disk-and-FS-troubleshooting)
+
+* Хранение: физические диски, блочные устройства, файловые системы, файлы, RAID, распределенные и сетевые файловые системы, утилиты, шифрование на уровне блочного устройства
+    * Основы
+      * [Разделы диска](Partitions)
+      * [RAID](RAID)
+      * [LVM](LVM)
+    * Файловые системы
+        * [btrfs](btrfs)
+        * [CEPH](CEPH)
+        * [GlusterFS](GlusterFS)
+    * Шифрование
+        * [encryptfs](encryptfs)
+        * [LUKS](LUKS)
+    * Утилиты
+        * [dd](dd)
+        * [rsync](rsync)
+        * [tar](tar)
+    * Сетевые и облачные хранилища
+        * [Dropbox](wiki/Dropbox)
+        * [Nextcloud](Nextcloud)
+    * Разное
+        * [Проблемы с дисками и фс, починка](troubleshooting)
+        * [ext4 -> LUKS+LVM+ext4](ext4tolvmext4)
+ 
 * Виртуализация
     * [VirtualBox](VirtualBox)
     * [Videocard passthrough](Videocard-passthrough)
@@ -142,7 +157,6 @@
     * [Windows7](Windows7)
 * Разное
     * [SSL](SSL)
-    * [Dropbox](wiki/Dropbox)
     * [etckeeper](wiki/etckeeper)
     * [Роутеры и OpenWRT](OpenWRT)
     * [Ansible](wiki/Ansible)
@@ -160,5 +174,3 @@
     * [Misc](Misc)
     * [Trading](Trading)
     * [DLNA](DLNA)
-    * [rsync](rsync)
-    * [Nextcloud](Nextcloud)
