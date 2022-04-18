@@ -15,7 +15,7 @@
         * [CEPH](CEPH)
         * [GlusterFS](GlusterFS)
     * Шифрование
-        * [encryptfs](encryptfs)
+        * [eCryptfs](eCryptfs)
         * [LUKS](LUKS)
     * Утилиты
         * [dd](dd)
