@@ -142,3 +142,14 @@ ZE500KL
     jmtpfs -l
     sudo umount /media/myphone
     fusermount -u /media/myphone
+
+
+## Android Studio
+
+Устанавливаем из snap
+
+Хранит свои файлы:
+
+- .config/Google/AndroidStudio2021.1
+- .local/share/Google/AndroidStudio2021.1
+- .cache/Google/AndroidStudio2021.1

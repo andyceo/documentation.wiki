@@ -276,6 +276,8 @@
 
         sudo e2fsck -fccky /dev/sdXX
 
+- оптимизация и тонкая настройка `ext4`: https://wiki.archlinux.org/title/ext4
+
 
 ## Ссылки
 
