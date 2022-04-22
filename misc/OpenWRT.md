@@ -2,6 +2,7 @@
 
 Здесь описывается установка OpenWRT версий Backfire, Attitude Adjustment и Barrier Breaker.
 
+
 ### D-Link DIR-615 ###
 
 OpenWRT wiki: [D-Link DIR-615](http://wiki.openwrt.org/toh/d-link/dir-615#installation)
@@ -17,6 +18,7 @@ OpenWRT wiki: [D-Link DIR-615](http://wiki.openwrt.org/toh/d-link/dir-615#instal
 7. После, обновить список пакетов в ssh: `opkg update` или через web-интерфейс.
 8. Настроить беспроводную сеть. Собственно, все...
 
+
 ### TP-Link WDR4300 ###
 
 OpenWRT wiki: [TP-Link TL-WDR4300](http://wiki.openwrt.org/toh/tp-link/tl-wdr4300)
@@ -25,6 +27,7 @@ OpenWRT wiki: [TP-Link TL-WDR4300](http://wiki.openwrt.org/toh/tp-link/tl-wdr430
 
 1. Скачать нужную прошивку
 2. Прошить ее через стандартный заводской интерфейс
+
 
 ## Настройка ##
 
@@ -139,6 +142,7 @@ OpenWRT wiki: [TP-Link TL-WDR4300](http://wiki.openwrt.org/toh/tp-link/tl-wdr430
         1. В разделе `Software` обновить список софта
         2. Поставить пакет `htop`.
 
+
 ### Настройка файерволла ###
 
 * http://wiki.openwrt.org/ru/doc/uci/firewall
@@ -147,6 +151,7 @@ OpenWRT wiki: [TP-Link TL-WDR4300](http://wiki.openwrt.org/toh/tp-link/tl-wdr430
 * https://forum.openwrt.org/viewtopic.php?id=27766 - вроде работает совет, но ничего не логирует: https://forum.openwrt.org/viewtopic.php?pid=131675#p131675
 * https://forum.openwrt.org/viewtopic.php?id=32685
 * https://forum.openwrt.org/viewtopic.php?id=7493
+
 
 ## Настройка USB Storage в Chaos Calmer ##
 
@@ -176,6 +181,7 @@ OpenWRT wiki: [TP-Link TL-WDR4300](http://wiki.openwrt.org/toh/tp-link/tl-wdr430
 - [USB Storage](http://wiki.openwrt.org/doc/howto/usb.storage)
 - [The USB Port: An Overview](http://wiki.openwrt.org/doc/howto/usb.overview)
 
+
 ## Обновление OpenWRT на следующую версию ##
 
 1. Документирование программ и настроек, которые нужно будет установить после обновления
@@ -185,6 +191,7 @@ OpenWRT wiki: [TP-Link TL-WDR4300](http://wiki.openwrt.org/toh/tp-link/tl-wdr430
 2. Выбор правильного образа для обновления
 3. Обновление через веб-интерфейс
 
+
 ## Джентельменский набор утилит на роутере ##
 
 * luci-app-ddns
@@ -192,10 +199,12 @@ OpenWRT wiki: [TP-Link TL-WDR4300](http://wiki.openwrt.org/toh/tp-link/tl-wdr430
 * htop
 * luci-ssl
 
+
 ## Настройка веб-сервера uHTTPd, виртуальных хостов и PHP ##
 
 * http://wiki.openwrt.org/doc/howto/lamp
 * http://wiki.openwrt.org/doc/howto/php
+
 
 ## Ссылки ##
 
@@ -203,6 +212,8 @@ OpenWRT wiki: [TP-Link TL-WDR4300](http://wiki.openwrt.org/toh/tp-link/tl-wdr430
   * http://autohome.org.ua/12-openwrt/14-otkrytie-dostupa-na-openwrt-iz-interneta
   * https://forum.openwrt.org/viewtopic.php?id=35154
   * [TP-Link WDR4300](http://forum.ixbt.com/topic.cgi?id=14:56970:0#0)
+  * [Оптимизация кеша SquashFS на OpenWRT](http://netlab.dhis.org/wiki/software:openwrt:software:openwrt:software:openwrt:software:openwrt:squashfs_cache)
+
 
 ## Неполадки, баги и лечение ##
 
@@ -342,6 +353,7 @@ Package: ppp-mod-pppoe
 - [Extremely slow network transfers in one direction](http://askubuntu.com/questions/328678/extremely-slow-network-transfers-in-one-direction)
 - [VERY slow file copy over network with 14.04](http://ubuntuforums.org/showthread.php?t=2222484)
 - [Why is this network connection so slow?](http://unix.stackexchange.com/questions/612/why-is-this-network-connection-so-slow)
+
 
 ### Ошибки rx_crc_errors
 

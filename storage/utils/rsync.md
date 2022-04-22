@@ -105,6 +105,7 @@ Destination всегда трактуется как папка, независ�
 
 См. [Speed up / avoid calculation of rsync file lists](https://unix.stackexchange.com/questions/274243/speed-up-avoid-calculation-of-rsync-file-lists)
 
+
 ## Ссылки
 
 - http://linux-notes.org/rezervnoe-kopirovanie-s-rsync-v-linux/
