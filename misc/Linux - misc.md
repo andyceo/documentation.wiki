@@ -665,3 +665,18 @@ ssh-keygen -t rsa -C "andyceo@yandex.ru"
           /usr/lib/oracle/11.2/client64/lib
 
 Посмотреть текущий реестр динамических библиотек: `ldconfig -p`
+
+
+## Информация о лог-файлах в Linux
+
+- [Лог файлы Linux по порядку](https://habr.com/ru/post/332502/)
+- [20 Linux Log Files that are Located under /var/log Directory](https://www.thegeekstuff.com/2011/08/linux-var-log-files/)
+
+
+## Создание загрузочного диска Windows/Ubuntu из Ubuntu с помощью WoeUSB
+
+1. Скачать образ винды локально, пусть это будет `Win10_21H2_Russian_x64.iso`
+2. Установить WoeUSB из PPA
+3. Если он меньше версии `5.1.3`, пропатчить в соответствии с https://github.com/WoeUSB/WoeUSB/pull/83/commits/1be22083bcdf42f49cb73bfd024c0f2d2093c669
+4. Вставить флешку. Допустим она определиться как /dev/sdx
+5. Сделать загрузочную флешку командой: `sudo woeusb --target-filesystem NTFS --device Win10_21H2_Russian_x64.iso /dev/sdc`

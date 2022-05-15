@@ -17,8 +17,9 @@
     * Шифрование
         * [eCryptfs](eCryptfs)
         * [LUKS](LUKS)
-    * Утилиты
+    * [Утилиты](storage-utilities)
         * [dd](dd)
+        * [rdfind](rdfind)
         * [rsync](rsync)
         * [tar](tar)
     * Сетевые и облачные хранилища

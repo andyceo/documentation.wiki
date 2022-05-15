@@ -13,6 +13,7 @@
 Полезные ссылки:
 
 - [btrfs | Русскоязычная документация по Ubuntu](http://help.ubuntu.ru/wiki/btrfs)
+- [How do I recover a BTRFS partition that will not mount?](https://askubuntu.com/questions/157917/how-do-i-recover-a-btrfs-partition-that-will-not-mount)
 
 
 ## Работа с subvolumes (на примере папки с Docker)
