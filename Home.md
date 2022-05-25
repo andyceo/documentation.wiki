@@ -10,7 +10,10 @@
       - [RAID](RAID)
       - [LVM](LVM)
     - Файловые системы
+        - [ext2/3/4](extfs)
         - [btrfs](btrfs)
+    - Распределенные (сетевые) блочные устройства и файловые системы
+        - [nfs](nfs)
         - [CEPH](CEPH)
         - [GlusterFS](GlusterFS)
     - Шифрование
