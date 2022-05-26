@@ -9,6 +9,11 @@
 
 ## Различные сценарии
 
+- примонтировать файловую систему:
+
+        sudo mkdir /mnt/myext4fs
+        sudo mount /dev/sda /mnt/myext4fs
+
 - посмотреть список плохих блоков, о которых знает файловая система:
 
         sudo dumpe2fs -b /dev/sda
