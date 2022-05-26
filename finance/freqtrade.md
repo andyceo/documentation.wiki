@@ -29,3 +29,8 @@ Freqtrade
 }
 ```
 `dry_run=true` означает, что бот запустится в режиме симуляции сделок, а `stake_amount: unlimited` означает, что бот делит весь депозит `dry_run_wallet=1000` долларов (`stake_currency=USDT`) между `max_open_trades=10` сделками, с учетом `tradable_balance_ratio=0.99`, то есть уделяет на каждую сделку чуть меньше `1000/10=100` долларов, чего должно быть достаточно для покрытия комиссий.
+
+
+## Ссылки
+
+- [Optimize Trading Strategies Using Freqtrade Crypto Trading Bot](https://www.youtube.com/watch?v=wq3uLSDJxUQ)
