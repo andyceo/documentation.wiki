@@ -174,5 +174,4 @@
     - [Бекапы](Backups)
     - [LDAP](LDAP)
     - [Misc](Misc)
-    - [Trading](Trading)
     - [DLNA](DLNA)
