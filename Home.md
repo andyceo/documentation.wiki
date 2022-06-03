@@ -158,6 +158,7 @@
     - [WindowsXP](WindowsXP)
     - [Windows7](Windows7)
 - Разное
+    - [Technologies](Technologies)
     - [SSL](SSL)
     - [etckeeper](wiki/etckeeper)
     - [Роутеры и OpenWRT](OpenWRT)

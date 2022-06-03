@@ -91,6 +91,10 @@
 
         docker service rm <SERVICE-ID>
 
+- Остановить все экземпляры сервиса, но не удалять его:
+
+        docker service update --replicas=0 <SERVICE-ID>
+
 - Запуск сервиса, объявленного в файле `docker-cloud.yml`:
 
         docker stack deploy --compose-file docker-cloud.yml stack_name
