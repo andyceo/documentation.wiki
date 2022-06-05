@@ -3,9 +3,10 @@
 В этом разделе находится информация об устройствах хранения, файловых системах и утилитах для работы с ними.
 
 - [LVM](LVM)
+- [Ext4](extfs)
 - [btrfs](btrfs)
 - [CEPH](CEPH)
 - [GlusterFS](GlusterFS)
 - [Как отключить шифрование домашней папки, если вы нечаянно включили его при установке](Disable Encryption of the Home Folder)
-- [Проблемы с дисками и фс, починка](Disk-and-FS-troubleshooting)
+- [Проблемы с дисками и фс, починка](troubleshooting)
 - [Разделы диска](Partitions)
