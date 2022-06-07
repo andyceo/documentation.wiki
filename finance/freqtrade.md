@@ -94,7 +94,7 @@ freqtrade-plot:
 
 Создание нового конфига:
 
-    sudo docker-compose run --rm freqtrade new-config --config user_data/config.json
+    ft new-config --config user_data/config.json
 
 Если был создан алиас `alias dcmr='sudo docker-compose run --rm'`:
 

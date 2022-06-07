@@ -6,7 +6,26 @@ LDAP
 Здесь в основном будет описана настройка сервера [OpenLDAP](https://www.openldap.org) и веб-панели [phpLDAPadmin](http://www.phpldapadmin.org).
 
 
+## Основные понятия
+
+```text
+CN      commonName
+L       localityName
+ST      stateOrProvinceName
+O       organizationName
+OU      organizationalUnitName
+C       countryName
+STREET  streetAddress
+DC      domainComponent
+UID     userid
+```
+
+Источник: [RFC2253 (UTF-8 String Representation of Distinguished Names)](http://www.ietf.org/rfc/rfc2253.txt)
+
+
 ## OpenLDAP + phpLDAPadmin
+
+Используются следующие образы:
 
 - [Docker Hub: andyceo/openldap](https://hub.docker.com/r/andyceo/openldap)
 - [Docker Hub: andyceo/phpldapadmin](https://hub.docker.com/r/andyceo/phpldapadmin)
