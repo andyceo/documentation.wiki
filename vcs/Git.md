@@ -142,6 +142,16 @@
 - `git submodule status` - показать список и статус всех субмодулей в репозитории
 - `git submodule status --recursive` - то же самое, но рекурсивно. Упадет с ошибкой, если какой-то подмодуль не был извлечен
 
+Удалить субмодуль:
+
+    git rm <path-to-submodule>
+
+и закоммитить. Однако некоторые настройки субмодуля не удаляются из подпапки `.git`. Убрать их можно командами:
+
+
+    rm -rf .git/modules/<path-to-submodule>
+    git config --remove-section submodule.<path-to-submodule>
+
 
 ### Основные команды GIT - продолжение
 
@@ -369,4 +379,3 @@ subtree История коммитов из внешнего проекта п�
   * [Интересная графическая штука вроде TortoiseSVN для Gnome](http://live.gnome.org/giggle)
   * [Set Up Git](https://help.github.com/articles/set-up-git)
   * [Git HowTo: revert a commit already pushed to a remote repository](http://christoph.ruegg.name/blog/git-howto-revert-a-commit-already-pushed-to-a-remote-reposit.html) - удаление последнего коммита, даже если он был запушен
-
