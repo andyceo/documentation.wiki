@@ -132,6 +132,17 @@
     sudo apt install zram-config
     sudo reboot
 
+
+### zswap
+
+
+	# cat /etc/default/grub
+	
+	#####
+	GRUB_CMDLINE_LINUX_DEFAULT="quiet zswap.enabled=1 zswap.compressor=zstd zswap.max_pool_percent=10 zswap.zpool=zsmalloc"
+	#####
+
+
 --------------------------------
 
 Устанавливаем нужные модули:
