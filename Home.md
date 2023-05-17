@@ -171,7 +171,7 @@
     - [ModernCV](wiki/ModernCV)
     - [Полезные программы и пакеты](Useful programs and packages)
     - [Полезные команды](Linux commands cheat sheet)
-    - [Linux - разное](Linux - misc)
+    - [Linux - разное](Linuxmisc)
     - [Телефоны](Phones)
     - [Бекапы](Backups)
     - [LDAP](LDAP)
