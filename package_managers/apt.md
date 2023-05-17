@@ -57,6 +57,10 @@
 
         apt-show-versions
 
+    Вычистить (purge) удаленные пакеты (со статусом `rc`), чье имя начинается на `linux`: 
+
+        dpkg --list | grep "^rc *linux-" | cut -d " " -f 3 | xargs sudo apt-get -y remove --purge
+
 - Показать количество установленных пакетов:
 
         dpkg --list | wc --lines
