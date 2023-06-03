@@ -364,7 +364,7 @@ print(sbux)
 sbux['return2'] = sbux['close'].pct_change(1)  # calculate returns with internal function .pct_change()
 print(sbux)
 
-# sbux['return'].hist(bins=100)  # histogram of returns - distribution of returns
+# sbux['return'].hist(bins=100)  # histogram of returns - distribution of returns - would be bell-shaped (normal distr.)
 # plt.show()
 
 print(sbux['return'].mean(), sbux['return'].std())
