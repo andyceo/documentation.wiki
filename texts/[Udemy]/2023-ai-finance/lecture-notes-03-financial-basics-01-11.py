@@ -267,11 +267,11 @@ print(close_prices_normalized.max().idxmax())
 # How to calculate? Are there different kinds of returns? We answer these questions in that lecture.
 # Return always defined over some time period: month, day, year or even a minute, assuming there is no dividents
 # Return is a percent: R = (P(final) - P(initial))/P(initial) = P(final) / P(initial) - 1: the definition of net return
-# And usual Net Return call as Return
+# And usual Net Return call as Return or Simple Return
 # R(t) = P(t)/P(t-1) - 1: rewriting net return with t time periods
 # Example. Initial investment: $100. Get back: $120. Net return is: (120-100)/100 = 20/100 = 20%
 # Example. Initial investment: $100. Get back: $80. Net return is: (80-100)/100 = -20/100 = -20%
-# Simple Gross Return: 1 + R(t) = P(t)/P(t-1), where R(t) is a net return. Shows how much our investments increased or
+# Simple Gross Return: 1 + R(t) = P(t)/P(t-1), where R(t) is a Net Return. Shows how much our investments increased or
 # decreased compared to the number one.
 # Example: I invest $100 and get back $120 -> gross return is 1.2 (1.2 times more than number one)
 # Example: I invest $100 and get back $80 -> gross return is 0.8 (0.8 times more than number one)
@@ -295,6 +295,10 @@ print(close_prices_normalized.max().idxmax())
 # Take the log from both sides: 252*log(1+R) = Sum(log(1+Ri), where Sum and i goes from 1 to 252.
 # Solve for r: r = 1/252 * Sum(r(i)), where Sum and i goes from 1 to 252.
 # Avoiding Terminology - just pay attention to the math which is unambiguous.
+# Baseline value (from ChatGPT lecture)
+# Baseline value for Log Returns = 0 (log(Pt/P0) = log(P0/P0) = log 1 = 0)
+# Baseline value for Gross Returns = 1 (no make money, no loose money)
+# Baseline value used for filling NaN returns when strategy do nothing.
 
 # ===== 03.09. Adjusted Close, Stock Splits, and Dividends
 # Adjusted Close column: related to Close column and does some kind of adjustment.
