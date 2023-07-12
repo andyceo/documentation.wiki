@@ -60,16 +60,16 @@ Pandas предоставляет два объекта: `Series` и `Dataframe`
     df.groupby(by="num").std()
 
 
-## Выбор по условию
+## Выбор строк и колонок
 
-Функции `DataFrame.iloc` и `DataFrame.loc`.
+Функции [`DataFrame.iloc`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.iloc.html) и [`DataFrame.loc`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.loc.html).
 
     assets.iloc[0:1500, 0:10]
     assets.loc["2014":"2015"]
     assets.loc[assets["Close DJI30"] > 15000]
 
 
-## Соединение датафреймов
+## Соединение (конкатенация) датафреймов, объединение и дополнение датафреймов
 
     df1 = assets.iloc[:, :3]
     df2 = assets.iloc[:, 3:]
@@ -78,6 +78,9 @@ Pandas предоставляет два объекта: `Series` и `Dataframe`
     df1 = assets.iloc[1500:, :]
     df2 = assets.iloc[:1500, :]
     pd.concat((df1, df2), axis=0)
+
+Метода `append` у Dataframe нет! Его убрали, т.к. сложность метода растет квадратично от кол-ва строк, и его часто использовали в циклах. См. [DataFrame object has no attribute append](https://stackoverflow.com/questions/75956209/dataframe-object-has-no-attribute-append)
+
 
 ## Полезные сниппеты
 

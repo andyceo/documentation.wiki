@@ -51,6 +51,12 @@
 - https://help.nextcloud.com/t/solved-transfer-ownership-of-individual-folder/24636
 
 
+## Тонкая настройка и защита сервера с Nextcloud
+
+- https://docs.nextcloud.com/server/13/admin_manual/configuration_server/harden_server.html
+- https://docs.nextcloud.com/server/13/admin_manual/configuration_server/server_tuning.html
+
+
 ## Установка клиента Nextcloud на компьютер с Ubuntu
 
 ### Установка через обычные пакеты (предпочитаемый способ)

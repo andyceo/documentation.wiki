@@ -161,6 +161,8 @@
 
         pacman -S firefox vlc gparted smartmontools
 
+5. Поправить настройку `faillock`: `/etc/security/faillock.conf`: `deny = 5`, иначе слишком часто блокирует логин пользователя и `sudo`
+
 
 ## Особенности
 

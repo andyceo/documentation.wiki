@@ -25,6 +25,8 @@ freqtrade-plot:
  command: list-strategies
 ```
 
+Вся работа будет вестись в терминале из папки, в которой лежит файл `docker-compose.yml`.
+
 
 ## Настройки
 

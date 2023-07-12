@@ -82,3 +82,4 @@ server 195.2.64.5, stratum 1, offset -0.004825, delay 0.07951
 **Дополнительные источники (получше):**
   * [[http://meandubuntu.ru/2010/07/%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F-%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B8-%D1%87%D0%B5%D1%80%D0%B5%D0%B7-ntp/|Синхронизация времени через NTP]]
   * [[http://system-administrators.info/?p=1359|NTP – атомные часы на каждом столе]] (рассказывает про linux & windows)
+  * [Сравнение с конкурентами chrony, openntpd](https://chrony.tuxfamily.org/comparison.html)
