@@ -39,36 +39,37 @@
 
 4. Partitioning and formatting:
 
-       # create also fat32 uefi partition if not exist
-       fdisk /dev/sda
-       pvcreate
-       vgcreate
-       lvcreate
-       mkfs.btrfs /dev/mapper/<NAME>
+        # create also fat32 uefi partition if not exist
+        fdisk /dev/sda
+        pvcreate
+        vgcreate
+        lvcreate
+        mkfs.btrfs /dev/mapper/<NAME>
 
-5. btrfs subvolumes and mount:
+5. Create btrfs subvolumes and mount them:
 
-       mount /dev/mapper/<NAME> /mnt
-       btrfs su cr /mnt/@
-       btrfs su cr /mnt/@home
-       btrfs su cr /mnt/@var
-       btrfs su cr /mnt/@opt
-       btrfs su cr /mnt/@tmp
-       btrfs su cr /mnt/@.snapshots
-       umount /mnt
+        mount /dev/mapper/<NAME> /mnt
+        btrfs su cr /mnt/@
+        btrfs su cr /mnt/@home
+        btrfs su cr /mnt/@var
+        btrfs su cr /mnt/@opt
+        btrfs su cr /mnt/@tmp
+        btrfs su cr /mnt/@.snapshots
+        umount /mnt
 
-       mount -o commit=120,compress=zstd:15,space_cache=v2,subvol=@ /dev/mapper/<NAME> /mnt
+        # Mount root filesystem (subvolume @)
+        mount -o commit=120,compress=zstd:15,space_cache=v2,subvol=@ /dev/mapper/<NAME> /mnt
 
-       # You need to manually create folder to mount the other subvolumes at
-       mkdir /mnt/{boot,home,var,opt,tmp,.snapshots}
+        # You need to manually create folder to mount the other subvolumes at
+        mkdir /mnt/{boot,home,var,opt,tmp,.snapshots}
 
-       mount -o commit=120,compress=zstd:15,space_cache=v2,subvol=@home /dev/mapper/<NAME> /mnt/home
-       mount -o commit=120,compress=zstd:15,space_cache=v2,subvol=@var /dev/mapper/<NAME> /mnt/var
-       mount -o commit=120,compress=zstd:15,space_cache=v2,subvol=@opt /dev/mapper/<NAME> /mnt/opt
-       mount -o commit=120,compress=zstd:15,space_cache=v2,subvol=@tmp /dev/mapper/<NAME> /mnt/tmp
-       mount -o commit=120,compress=zstd:15,space_cache=v2,subvol=@.snapshots /dev/mapper/<NAME> /mnt/.snapshots
+        mount -o commit=120,compress=zstd:15,space_cache=v2,subvol=@home /dev/mapper/<NAME> /mnt/home
+        mount -o commit=120,compress=zstd:15,space_cache=v2,subvol=@var /dev/mapper/<NAME> /mnt/var
+        mount -o commit=120,compress=zstd:15,space_cache=v2,subvol=@opt /dev/mapper/<NAME> /mnt/opt
+        mount -o commit=120,compress=zstd:15,space_cache=v2,subvol=@tmp /dev/mapper/<NAME> /mnt/tmp
+        mount -o commit=120,compress=zstd:15,space_cache=v2,subvol=@.snapshots /dev/mapper/<NAME> /mnt/.snapshots
 
-       mount /dev/sda1 /mnt/boot
+        mount /dev/sda1 /mnt/boot
 
 6. Installing first packages:
 
@@ -167,6 +168,29 @@
 ## Особенности
 
 На ноутбуке Dell XPS 13 9360 BIOS не увидит UEFI-загрузчик, установленный Arch. Надо создать файл `boot/bootx64.efi` чтобы BIOS увидел жесткий диск как диск, с которого можно загрузить UEFI-систему.
+
+
+## Восстановление системы с USB-флешки
+
+- загрузиться с флешки
+- интернет: `iwctl --passphrase passphrase station <DEVICE> connect <SSID>`
+- подмонтировать корневую файловую систему в `/mnt` и все что необходимо (см. `/etc/fstab`):
+
+        mount -o commit=120,compress=zstd:15,space_cache=v2,subvol=@ /dev/mapper/<NAME> /mnt
+        # примонтировать /boot
+
+- сделать подмонтированную файловую систему основной: `arch-chroot /mnt`
+- заняться восстановлением:
+
+        # обновить и переустановить пакеты что изменились
+        pacman -Syu
+
+        # обновить и переустановить ядро linux (обязательно!)
+        pacman -Syu linux
+
+        # внимательно смотреть на ошибки, которые выдает pacman! 
+        # если используется btrfs, то при исчерпании места файлы при обновлении могут быть нулевой длины!
+
 
 ## Ссылки
 

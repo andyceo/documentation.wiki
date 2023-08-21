@@ -146,6 +146,24 @@
 - [UNIX & Linux Shell Scripting Tutorial](http://www.dreamsyssoft.com/unix-shell-scripting/ifelse-tutorial.php)
 
 
+## Ведение истории (команда history)
+
+Управлять ведением истории можно с помощью файла `~/.bashrc` и специальных переменных окружения. 
+
+    mcedit ~/.bashrc
+
+    HISTCONTROL=ignoreboth:erasedups
+    HISTIGNORE='history:exit:df:df *:cd:cd ..*:ls:ls *:git *:mc:sudo mc:htop:lscpu:ps:pip list'
+    HISTSIZE=1000000
+    HISTFILESIZE=1000000
+
+    source ~/.bashrc
+
+
+Ссылки:
+- [Настраиваем ведение истории команд в Linux](https://blog.programs74.ru/configure-history-in-linux/)
+
+
 ## Разное
 
 - Как узнать какой shell я использую?
