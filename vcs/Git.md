@@ -1,4 +1,10 @@
-## Установка Git ##
+Git
+===
+
+Данная страница посвящена системе управлением версиями [Git](https://git-scm.com/)
+
+
+## Установка Git
 
 Начиная с Ubuntu 12.04, вы можете установить Git так:
 
@@ -68,6 +74,14 @@
 ### Работа с логами ###
 
   *  Выводим ASCII-репрезентацию истории коммитов: `git log --graph`
+
+
+### Отменить последний коммит
+
+- удаляем только коммит (изменения останутся): `git reset HEAD~`
+- удаляем коммит и изменения: `git reset --hard HEAD~`
+- делаем коммит, отменяющий другой коммит (нужно передать хеш коммита, который мы отменяем): `git revert aa600`
+- удаление последнего коммита, даже если он был запушен: [Git HowTo: revert a commit already pushed to a remote repository](http://christoph.ruegg.name/blog/git-howto-revert-a-commit-already-pushed-to-a-remote-reposit.html)
 
 
 ### Отмена незакоммиченных изменений ###
@@ -378,4 +392,3 @@ subtree История коммитов из внешнего проекта п�
   * [Удачная модель ветвления для Git](http://habrahabr.ru/blogs/Git/106912/)
   * [Интересная графическая штука вроде TortoiseSVN для Gnome](http://live.gnome.org/giggle)
   * [Set Up Git](https://help.github.com/articles/set-up-git)
-  * [Git HowTo: revert a commit already pushed to a remote repository](http://christoph.ruegg.name/blog/git-howto-revert-a-commit-already-pushed-to-a-remote-reposit.html) - удаление последнего коммита, даже если он был запушен
