@@ -53,3 +53,4 @@
 ## Ссылки
 
 - http://www.bog.pp.ru/work/btrfs.html
+- [BTRFS для самых маленьких](https://habr.com/ru/companies/veeam/articles/458250/)

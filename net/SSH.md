@@ -1,4 +1,10 @@
-## Настройка сервера
+SSH и другие ssh-related утилиты
+================================
+
+На этой странице описывается установка и настройка OpenSSH и утилит, связанных с SSH.
+
+
+## Настройка сервера OpenSSH
 
 В конфигурацию по умолчанию внести следующие настройки (файл `/etc/ssh/sshd_config`):
 
@@ -28,21 +34,23 @@
 
 ## Настройка рабочей станции
 
-1. Создаем ключ
+1. Создаем ключ:
 
         ssh-keygen
 
-    Если ты ненероком создал ключ с паролем (passphrase), и теперь хочешь отключить пароль, то можно сделать так:
+	По умолчанию создается ключ **RSA**. Опция `-t ed25519` создаст более короткий и защищенный ключ в формате **ed25519**. Опция `-С` задаст метку ключа (может быть любой строкой):
+	
+		ssh-keygen -t ed25519 -C "`whoami`@`hostname`"
+
+    Если был создан ключ с паролем (passphrase), то отключить пароль можно так:
 
         ssh-keygen -p [-P old_passphrase] [-N new_passphrase] [-f keyfile]
 
     Или просто напечатать `ssh-keygen -p` в терминале, и пройти процесс смены (отключения) пароля интерактивно. См. [How do I remove the passphrase for the SSH key without having to create a new key?](http://stackoverflow.com/questions/112396/how-do-i-remove-the-passphrase-for-the-ssh-key-without-having-to-create-a-new-ke)
 
-    На github.com рекомендуется использовать следующую команду:
+    [Github рекомендует](https://docs.github.com/ru/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) использовать **ed25519** для новых ключей, а в качестве legacy **RSA**:
 
-        ssh-keygen -t rsa -b 4096 -C "you@servername"
-
-    Опция `-С` задает метку ключа и может быть любой строкой.
+        ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 
 2. В случае каких-то особенных настроек подключения к удаленным хостам, например, использования другого ключа и/или порта, можно создать алиас хоста со всеми нужными настройками в файле `~/.ssh/config` (права на файл должны быть `0644`):
 
