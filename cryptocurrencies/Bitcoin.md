@@ -1,3 +1,40 @@
+Bitcoin
+=======
+
+## Установка
+
+## Запуск
+
+Следующие команды нужно выполнять из папки с бинарниками (если биткойн установлен не через пакеты)
+
+- `./bitcoind`: запускает демон биткойна
+- `./bitcoin-qt`: запускает биткойн со стандартным графическим интерфейсом
+
+
+## Опции командной строки
+
+Данные опции командной строки могут быть применены к `./bitcoind` или `./bitcoin-qt`. Подробнее можно посмотреть на [странице документации](https://en.bitcoinwiki.org/wiki/Running_Bitcoind#Command-line_arguments).
+
+- `-?`: печатает помощь и выходит
+- `-version`: печатает версию и выходит
+- `-daemon`: запускается в фоне и принимает команды
+- `-printtoconsole`: отправлять отладочную информацию в консоль (`stdout`). По умолчанию: 1 если нет опции `-daemon`.Чтобы выключить логирование в файл, установите опцию `-nodebuglogfile`
+- `-nodebuglogfile`: отключает ведение лога отладки
+- `-debuglogfile`: местоположение лога отладки. По умолчанию: `debug.log`
+- `-reindex`: перестраивает стейт и индекс блоков из файлов `blk*.dat` на диске. Подробнее:
+  - очищает стейт (UTXO)
+  - очищает индекс блоков (базу данных с информацией о том, где каждый блок находится на диске)
+  - перестраивает индекс блоков (проходит все файлы `blk*.dat` и находит все похожее на блоки)
+  - перестраивает стейт (перевалидирует все блоки), основываясь на индексе блоков
+- `-reindex-chainstate`: перестраивает стейт из текущего индекса блоков
+  - очищает стейт
+  - перестраивает стейт, основываясь на том индексе блоков, который уже есть
+- `-settings=<file>`: местоположение файла динамических настроек. Не предназначен для изменения пользователем (используйте файл `bitcoin.conf` для настроек). По умолчанию: `settings.json`
+- `-conf=<file>`: Местоположения файла конфигурации (файл только для чтения). По умолчанию: `bitcoin.conf`
+- `-datadir=<dir>`: Задает местоположение папки с данными
+- `-dbcache=<n>`: Максимальный размер кеша базы данных, в MiB (может быть в диапазоне от 4 до 16384, по умолчанию: 450). В дополнение, неиспользованная память мемпула будет задействована для этого кеша (см. `-maxmempool`)
+
+
 ## Ссылки
 
 - https://blockchain.info - самый распространенный кошелек. Не дает скачать приватный ключ!
@@ -13,7 +50,7 @@
 - https://hub.docker.com/r/beli/bitcoin/~/dockerfile/
 - https://hub.docker.com/r/bwstitt/bitcoin/~/dockerfile/
 - https://hub.docker.com/r/amacneil/bitcoin/~/dockerfile/
-- https://gist.github.com/nyanloutre/9015e60a00a5dfcc113d1d32386ae382 и обсуждение https://www.reddit.com/r/btc/comments/5oaxi2/dockerfile_for_bitcoin_unlimited/ 
+- https://gist.github.com/nyanloutre/9015e60a00a5dfcc113d1d32386ae382 и обсуждение https://www.reddit.com/r/btc/comments/5oaxi2/dockerfile_for_bitcoin_unlimited/
 
 
 ## Кошелек
@@ -29,37 +66,54 @@ Bitcoin Core не поддерживает BIP39, так что получить
 
 Можно посмотреть весь список тут: https://en.bitcoin.it/wiki/Original_Bitcoin_client/API_calls_list
 
-@ todo: добавить:
-bitcoin-cli getblockchaininfo
-bitcoin-cli getinfo
-bitcoin-cli getnetworkinfo
-bitcoin-cli getpeerinfo
-bitcoin-cli getunspent
-bitcoin-cli getwalletinfo
-bitcoin-cli getworkinfo
-bitcoin-cli stop
-bitcoin-cli version
+А также сайт со списком команд в интересной форме: https://chainquery.com/bitcoin-cli
 
+Разные команды:
+
+- `--version`: печатает версию и выходит. Команды `version` нет!
+- `uptime`: выводит количество секунд с момента запуска
+- `getblockchaininfo`:
+- `getnetworkinfo`:
+- `getpeerinfo`:
+- `getpeerinfo`:
+- `getwalletinfo`: 
 - `getbalance`: баланс общий по всему кошельку
 - `listreceivedbyaddress`: список адресов и полученных на них сумм, с указанием транзакций
 - `listaddressgroupings`: сгруппированные адреса c балансами на них
 - `getnewaddress`: выдает новый адрес для получения биткойнов
 - `sendtoaddress <bitcoinaddress> $(bitcoin-cli getbalance) "" "" true`: отправить все деньги с кошелька на адрес `<bitcoinaddress>`
-- `listunspent`: показать список непотраченных выходов транзакций
+- `listunspent`: показать список не потраченных выходов транзакций (unspent transactions outputs, UTXO)
 - `createrawtransaction '[{"txid":"id","vout":n},...]' '[{"<bitcoinaddress>":amount},,...]'`: создает сырую неподписанную транзакцию в виде последовательности байтов, первый параметр - входы транзакций, второй - адреса куда и сколько перевести средств, все балансы указываются в биткойнах и его долях
 - `signrawtransactionwithwallet <hex_rawtransaction>`: подписать с помощью кошелька сырую транзакцию (кошелек надо сначала разблокировать с помощью `walletpassphrase <passphrase> <timeout>`)
 - `sendrawtransaction <hex_signedrawtransaction>`: валидирует и отсылает сырую подписанную транзакцию
-- `getrawmempool` - выдает список транзакций в мемпуле
-- `getrawtransaction txid 1` - Представляет JSON транзакции по ее `txid`, если последний параметр равен 1. Если не задан - то отдает ее сериализованное представление
+- `getrawmempool`: выдает список транзакций в мемпуле
+- `getrawtransaction txid 1`: представляет JSON транзакции по ее `txid`, если последний параметр равен 1. Если не задан - то отдает ее сериализованное представление
+- `reconsiderblock <hash>`: скрытая команда. Удаляет статус "невалидный" у блока и последующих от него блоков, пересматривает их для активации. Может использоваться для отмены операции `invalidateblock`. Аргумент: хеш блока, который нужно пересмотреть. Ничего не выводит в ответ
+- `invalidateblock <hash>`: скрытая команда. Навсегда помечает блок как "невалидный", как будто он не подходит правилам консенсуса. Аргумент: хеш блока, который нужно пометить невалидным. Ничего не выводит в ответ.
 
 
-### Команды защиты (шифрования) кошелька wallet.dat
+Команды защиты (шифрования) кошелька `wallet.dat`:
 
 - `encryptwallet <passphrase>` - зашифровывает кошелек ключом `<passphrase>`
 - `walletlock` - ключ шифрования убирается из памяти, и кошелек запирается. Чтобы сделать любую операцию, требующую незапертый кошелек, нужно будет сначала открыть его с помощью `walletpassphrase`
 - `walletpassphrase <passphrase> <timeout>` - разблокировать кошелек с помощью пароля `<passphrase>` на `<timeout>` секунд, иными словами, сохраняет ключ шифрования `<passphrase>` на `<timeout>` секунд в памяти
 - `walletpassphrasechange <oldpassphrase> <newpassphrase>` - меняет ключ шифрования кошелька `<oldpassphrase>` на `<newpassphrase>`
 - `dumpwallet /some/filepath/wallet.txt` - записывает незашифрованный кошелек в простом текстовом файле
+
+
+## RPC API
+
+Классная страница с описанием вызовов API: [A Map of the Bitcoin Core RPC API across Versions](https://masonicboom.github.io/btcrpcapi/)
+
+Пример соответствия консольной команды и API:
+
+Команда CLI:
+
+    bitcoin-cli reconsiderblock "blockhash"
+
+Вызов API:
+
+    curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "reconsiderblock", "params": ["blockhash"] }' -H 'content-type: text/plain;' http://127.0.0.1:8332/
 
 
 ## Как создать свою транзакцию
