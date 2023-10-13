@@ -56,14 +56,13 @@
 	os-prober: yes
 - Fix /etc/fstab:
 - Reboot
-- **Install first utilities**: sudo apt install htop mc. After installation: htop: 17 tasks 1 thr 118 kthr 1 running
+- **Install first utilities**: `sudo apt install htop mc git`. After installation: htop: 17 tasks 1 thr 118 kthr 1 running
+- Установка базовых пакетов для Python: `sudo apt install python-is-python3 python3.11-venv`
 - Настройка сети в единообразном стиле (пакет ifupdown, Network Manager, systemd. см. https://www.debian.org/doc/manuals/debian-reference/ch05.en.html)
 - Установка и настройка SSH
-- Установка и настройка Gnome: sudo tasksel и выбрать Gnome
-- Gnome: Отключить Suspend, сделать русский язык по умолчанию (в конечном итоге помогла только: export LANGUAGE=ru_RU.UTF-8 в ~/.profile)
-- Установить Telegram: sudo apt install telegram-desktop
-- Gnome: настроить показ иконок в трее
-- Gnome: настроить переключатель языков на Alt+Shift
+- Установка и настройка Gnome: `sudo tasksel` и выбрать Gnome. Настроить как написано здесь: [Gnome](Gnome)
+- Установить Telegram: `sudo apt install telegram-desktop`
+
 
 
 Ссылки:
