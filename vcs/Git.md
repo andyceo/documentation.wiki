@@ -162,30 +162,67 @@ Git
 
 и закоммитить. Однако некоторые настройки субмодуля не удаляются из подпапки `.git`. Убрать их можно командами:
 
-
     rm -rf .git/modules/<path-to-submodule>
     git config --remove-section submodule.<path-to-submodule>
+
+Обновить заданный субмодуль с перезаписью всех изменений внутри:
+
+    git submodule update --init --force --remote <module-name>
+
+
+### Работа с несколькими удаленными серверами (git remote) в одном репозитории
+
+Добавим новый удаленный сервер и отправим туда все ветки, коммиты и теги:
+
+    git remote add ANOTHER_REMOTE ssh://git@NEW.REMOTE.COM:10022/user/project.git
+    git push ANOTHER_REMOTE --all
+    git push ANOTHER_REMOTE --tags
+
+Не использовать опцию `--mirror`, а то она переподключит все локальные ветки к новому репозиторию.
+
+А также можно сделать через опцию `--mirror`:
+
+    git clone --mirror <URL to my OLD repo location>
+    cd <New directory where your OLD repo was cloned>
+    git remote set-url origin <URL to my NEW repo location>
+    git push --mirror origin
 
 
 ### Основные команды GIT - продолжение
 
-git init - новый репозиторий git status - состояние: что было редактировано, что добавлено в индекс для коммита
-
-git add . - добавить в индекс все изменения git add file.txt - добавить содержимое файла в индекс git add -i - интерактивное добавление позволяет выбирать файлы, которые надо добавить. Для каждого файоа можно добавить некоторые изменения, другие оставить для следующего коммита. git add -p - про каждое изменение в файле спрашивает, добавить его в индекс или нет -p==patch
-
-git commit -m «initial commit» - первый commit (некоторые команды криво работают, пока не сделать первый коммит) git commit -am «comment» - add + commit, но новые файлы не будут добавлены git commit –amend - докоммитить предыдущий коммит. если что еще надо в него добавить или изменить текст коммита: git commit –amend -m «new comment» git commit –amend -C HEAD - не менять текст коммита. Вместо HEAD может быть любая ссылка на коммит, например: - HEAD - последний коммит текущей ветки - sha1_hash коммита - имя ветки - имя_ветки~2 - два коммита назад от HEAD'a ветки - тег - HEAD^2 - два коммита назад от HEAD - HEAD~1 - тоже два коммита назад от HEAD
-
-git log - логи коммитов git log –all - все ветки git log –graph –all –oneline - все ветки, показать связь между ветками. информация об одном коммите должна влезать на одну строку git log -p - патчи
-
-git branch - список веток git branch newfeature - создать ветку newfeature git checkout newfeature или тоже самое одной командой: git checkout -b newfeature …редактирование (программирование фичи) git commit -am «new feature done» - ее commit git checkout master - переход в ветку master git merge newfeature - объединение ветки newfeature с master теперь в master работает новая фича. Если при слиянии возникли конфликты, то посмотреть на них можно: git status edit Press.pm - поправить git add Press.pm git commit - завершает процесс слияния Если надоело разрешать конфликты, то можно вернуть обе ветки в исходное состояние: git reset –hard HEAD А если commit завершен, то вернуть обратно можно так: git reset –hard ORIG_HEAD
-
-git checkout -f - отметить незакоммиченные изменения
-
-git checkout – file.txt - вынимает версию файла, подготовленную к коммиту (после git add file.txt) git checkout <commit> file.txt - из указанного коммита
-
-git tag v4.2 - простой тег git tag -a v4.2 -m «stable v4.2» - аннотированный тег (более подробный, вроде commit'a) git tag -d v4.2 - удалить git tag - список тегов git tag -l <pattern> - поиск по шаблону git log v4.2 - все коммиты, начиная с тега v4.2 git log v4.2 Press.pm - все коммиты, начиная с тега v4.2, в включающие изменения файла Press.pm git branch –contains v4.2 - ветки с этой меткой git show v4.2 - на какой commit указывает тег, когда и кем был сделан. git describe - показывает сколько коммитов было с последнего тега: v4.2-g[хэш последнего коммита]
-
-git reset - undo git reset –hard <commit> - отменить самым радикальным и не поправимым образом все, что было сделано и закоммичено после коммита <commit>. Рабочая папка тоже будет содержать проект из этого коммита. git reset –soft <commit> - делает <commit> последним коммитом (HEAD'ом). Рабочая папка остается не тронутой.
+- `git init`: новый репозиторий 
+- `git status`: состояние: что было редактировано, что добавлено в индекс для коммита
+- `git add .`: добавить в индекс все изменения. `git add file.txt` - добавить содержимое файла в индекс `git add -i` - интерактивное добавление, позволяет выбирать файлы, которые надо добавить. Для каждого файоа можно добавить некоторые изменения, другие оставить для следующего коммита. `git add -p` - про каждое изменение в файле спрашивает, добавить его в индекс или нет `-p==patch`
+- `git commit -m «Initial commit»`: сделать первый commit (некоторые команды криво работают, пока не сделать первый коммит) 
+- `git commit -am «comment»`: `add` + `commit`, но новые файлы не будут добавлены 
+- `git commit –amend` - докоммитить предыдущий коммит. если что еще надо в него добавить или изменить текст коммита: `git commit –amend -m «new comment»` `git commit –amend -C HEAD` - не менять текст коммита. Вместо HEAD может быть любая ссылка на коммит, например: - HEAD - последний коммит текущей ветки - sha1_hash коммита - имя ветки - имя_ветки~2 - два коммита назад от HEAD'a ветки - тег - HEAD^2 - два коммита назад от HEAD - HEAD~1 - тоже два коммита назад от HEAD
+- `git log`: логи коммитов 
+- `git log –all`: лог со всех веток 
+- `git log –graph –all –oneline`: все ветки, показать связь между ветками. информация об одном коммите должна влезать на одну строку 
+- `git log -p` - патчи
+- `git branch`: список веток 
+- `git branch newfeature`: создать ветку `newfeature`
+- `git checkout newfeature` или тоже самое одной командой: `git checkout -b newfeature` …редактирование (программирование фичи)
+- `git commit -am «new feature done»`: ее commit 
+- `git checkout master`: переход в ветку master 
+- `git merge newfeature`: объединение ветки newfeature с master теперь в master работает новая фича. Если при слиянии возникли конфликты, то посмотреть на них можно: 
+- `git status edit Press.pm`: поправить `git add Press.pm` `git commit` - завершает процесс слияния Если надоело разрешать конфликты, то можно вернуть обе ветки в исходное состояние: `git reset –hard HEAD` А если commit завершен, то вернуть обратно можно так: `git reset –hard ORIG_HEAD`
+- `git checkout -f`: откатить незакоммиченные изменения
+- `git checkout – file.txt`: вынимает версию файла, подготовленную к коммиту (после `git add file.txt`)
+- `git checkout <commit> file.txt`: из указанного коммита
+- `git tag v4.2`: простой тег
+- `git tag -a v4.2 -m «stable v4.2»`: аннотированный тег (более подробный, вроде commit'a) 
+- `git tag -d v4.2`: удалить тег
+- `git tag` - список тегов 
+- `git tag -l <pattern>`: поиск по шаблону 
+- `git log v4.2`: показать все коммиты, начиная с тега `v4.2`
+- `git log v4.2 Press.pm` - все коммиты, начиная с тега `v4.2`, включающие изменения файла `Press.pm`
+- `git branch –contains v4.2`: ветки с данным тегом
+- `git show v4.2`: на какой commit указывает тег, когда и кем был сделан
+- `git describe`: показывает сколько коммитов было с последнего тега: v4.2-g[хэш последнего коммита]
+- `git reset`: undo
+- `git reset –hard <commit>`: отменить самым радикальным и не поправимым образом все, что было сделано и закоммичено после коммита <commit>. Рабочая папка тоже будет содержать проект из этого коммита.
+- `git reset –soft <commit>` - делает <commit> последним коммитом (HEAD'ом). Рабочая папка остается не тронутой.
 
 git giu - оконный интерфейс в windows gitk - оконный интерфейс в linux gitk –all - все ветки
 
@@ -325,26 +362,26 @@ subtree История коммитов из внешнего проекта п�
 ### Установка и настройка Git в Windows
 
 1. Скачать дистрибутив Git для Windows: https://git-scm.com/download/win
-1. Сгенерировать SSH-ключ: https://help.github.com/articles/generating-ssh-keys/#platform-windows
-1. В Git Bash, запустиь `ssh-agent`:
+2. Сгенерировать SSH-ключ: https://help.github.com/articles/generating-ssh-keys/#platform-windows
+3. В Git Bash, запустиь `ssh-agent`:
 
         eval `ssh-agent -s`
 
-1. Добавить ключ в `ssh-agent`:
+4. Добавить ключ в `ssh-agent`:
 
         ssh-add ~/.ssh/id_rsa
 
-1. Скопировать ключ на все машины, куда с этой виндовой машины планируется заходить:
+5. Скопировать ключ на все машины, куда с этой виндовой машины планируется заходить:
 
         ssh-copy-id your_login_on_example_com@example.com
 
-1. По необходимости, настроить `~/.ssh/config`:
+6. По необходимости, настроить `~/.ssh/config`:
 
         Host example
         Hostname example.com
         User your_login_on_example_com
 
-1. После этого, можно будет логиниться на сервера: `ssh example`. Также, PhpStorm под виндой сможет выкачивать проекты, соединяясь по sftp по ключу.
+7. После этого, можно будет логиниться на сервера: `ssh example`. Также, PhpStorm под виндой сможет выкачивать проекты, соединяясь по sftp по ключу.
 
 Под Windows трудно проставить кооректные права на выполнение файлу. Обходной путь:
 
