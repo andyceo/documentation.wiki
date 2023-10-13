@@ -39,18 +39,18 @@
     - [Docker Hub](Docker Hub)
     - [Docker Swarm](Docker Swarm)
 - Языки программмирования и библиотеки
-    - [PHP](wiki/PHP)
+    - [PHP](PHP)
         - Отладчики, профилировщики
-            - [XHProf](wiki/XHProf)
-            - [XDebug](wiki/XDebug)
-            - [Pinba](wiki/Pinba)
+            - [XHProf](XHProf)
+            - [XDebug](XDebug)
+            - [Pinba](Pinba)
         - Опкодеры (opcode), акселераторы PHP
-            - [APC](wiki/APC)
-            - [eaccelerator](wiki/eaccelerator)
-            - [Zend Optimiser+](wiki/Zend-Optimiser+)
+            - [APC](APC)
+            - [eaccelerator](eaccelerator)
+            - [Zend Optimiser+](Zend-Optimiser+)
         - Разное
-            - [Downgrade PHP to 5.2.x on Ubuntu 10.04](wiki/Downgrade-PHP-to-5.2.x-on-Ubuntu-10.04)
-            - [PHP GD libraries on Ubuntu 8.04.md](wiki/PHP-GD-libraries-on-Ubuntu-8.04)
+            - [Downgrade PHP to 5.2.x on Ubuntu 10.04](Downgrade-PHP-to-5.2.x-on-Ubuntu-10.04)
+            - [PHP GD libraries on Ubuntu 8.04.md](PHP-GD-libraries-on-Ubuntu-8.04)
     - [Python](Python)
         - [pandas](pandas)
 - Веб-серверы
