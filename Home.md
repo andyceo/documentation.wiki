@@ -43,7 +43,6 @@
         - Отладчики, профилировщики
             - [XHProf](XHProf)
             - [XDebug](XDebug)
-            - [Pinba](Pinba)
         - Опкодеры (opcode), акселераторы PHP
             - [APC](APC)
             - [eaccelerator](eaccelerator)
@@ -177,3 +176,4 @@
     - [LDAP](LDAP)
     - [Misc](Misc)
     - [DLNA](DLNA)
+    - [Pinba](Pinba)
