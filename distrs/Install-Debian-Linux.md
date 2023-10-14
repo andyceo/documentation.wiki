@@ -77,9 +77,9 @@
 
 - **Установка основных утилит**: `sudo apt install htop mc git neofetch btrfs-compsize`. После этого утилиты показывают:
   - `htop`: 16 tasks 1 thr 87 kthr 1 running
-  - `neofetch`: 456 (dpkg) installed
+  - `neofetch`: 457 (dpkg) installed
   - `df -hT`: 782 Mb used (root filesystem)
-  - memory used: 100 Mb
+  - memory used: 93 Mb
 - Установка базовых пакетов для Python: `sudo apt install python-is-python3 python3.11-venv`
 - Настройка сети в единообразном стиле (пакет ifupdown, Network Manager, systemd. см. https://www.debian.org/doc/manuals/debian-reference/ch05.en.html)
 - [Установка и настройка SSH](SSH): создать ключ, скопировать публичный ключ к репозиториям и на другие машины

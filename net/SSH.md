@@ -72,6 +72,8 @@ SSH и другие ssh-related утилиты
 
         ssh-copy-id REMOTE_USER@REMOTE_SERVER
 
+   Можно использовать ключ `-i ~/.ssh/id_ed25519.pub` чтобы скопировать какой-то определенный ключ (их может быть несколько)
+
 4. Копируем в аккаунты Github, Bitbucket
 
 Проблемы?
