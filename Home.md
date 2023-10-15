@@ -138,6 +138,7 @@
     - [Azure](Azure)
 - Терминалы, bash
     - [bash](bash)
+    - [screen](screen)
     - [tmux](tmux)
 - VoIP
     - [Asterisk](Asterisk)
