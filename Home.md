@@ -1,7 +1,7 @@
 - Безопасность, криптография, шифрование, менеджеры паролей
     - [PGP](PGP)
     - [pass](pass) - стандартный менеджер паролей в Linux, обертка над PGP
-- Пакетные менеджеры
+- Пакетные менеджеры операционных систем Linux
     - [apt](apt)
     - [snap](snap)
     - [pacman](pacman)
@@ -51,6 +51,7 @@
             - [Downgrade PHP to 5.2.x on Ubuntu 10.04](Downgrade-PHP-to-5.2.x-on-Ubuntu-10.04)
             - [PHP GD libraries on Ubuntu 8.04.md](PHP-GD-libraries-on-Ubuntu-8.04)
     - [Python](Python)
+        - [Jupyter](Jupyter)
         - [pandas](pandas)
 - Веб-серверы
     - apache_standalone: [Apache как единственный веб-сервер](Apache as standalone web server)
