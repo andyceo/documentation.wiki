@@ -45,7 +45,7 @@ So if you did do that the next thing we need is `numpy`. What `Python` allows us
 So obviously, you know, if you've got like a Mac or something or if you're on like a Linux distribution something like that you can get in whatever but in the end just make sure you've got `Python 2.7`, `matplotlib` and `numpy`. When you're all done and you've installed all of these things you should be able to go to your _Start bar_ and pull up the python command line. It'll probably be black and not like this but you can customize it so that's just why mine's white. Anyway you should be able to type these following things:
 
     import matplotlib
-    import numpy 
+    import numpy
 
 If you can't do those two things like if you go import and you actually spell a `numpy` right but this and you get this something has gone wrong so if you're having any trouble installing or you've got some sort of error going on feel free to post a comment below and I'll try to help you guys out.
 
@@ -71,7 +71,7 @@ _Don't know what pip is or how to install modules?_
 **Pip** is probably the easiest way to install packages. Once you install Python, you should be able to open your command prompt, like cmd.exe on windows, or bash on linux, and type:
 
     pip install numpy
-    pip install matplotlib	
+    pip install matplotlib
 
 Having trouble still? No problem, there's a tutorial for that: [pip install Python modules tutorial](https://pythonprogramming.net/using-pip-install-for-python-modules/).
 
@@ -132,7 +132,7 @@ Now we're going to do a function is going to be `graphRawFX()` and under here we
 
 This is going to load up any text file you have. It can also do arrays even though it is called `loadtxt()` and the text we want to load up is going to be `GBPUSD1d.txt`. So if you got those files that I got or you got you can download from `sentdex.com`. If you take the zip, unzip it and there's two there should be two text files in there, one is `GBPUSD` one day and one is `GBPUSD` one month. Make sure both of those text files are in the same directory as this script. So not to folder the both text files. So if you just have the folder it's not going to find it, so you would need to put the folder in front. so just keep that in mind. I'm going to say `unpack=True`, and the delimiter of this file is a comma, and the converters (this is so we can convert a datestamp to plotting dates) and that's going to be the zeroth element, so the first element in there, and so let me just pull up the file real quick. This is our gbp/usd one day text file so you've got the datestamp and then bid-ask and here we can see year and then `05` is the month, `01` is the day and then hours minutes seconds. So we come back over here and our converters is going to be the zeroth element, wow do we want to convert this? use `mdates` and then we're going to use `strpdate2num` so strip date to num, and then in parentheses you give it the format that this is in, and you do it with percent and then a character that denotes whatever that is. So first we'll do `%Y` that's for a full year, then we do `%m%d`, so: month, day in number format; then `%H` for hours, `%M%S`. That's the whole thing. If you've had dashes or something in a date you would also put those in there, but again, we don't really have that it's just a straight stamp. So that's the conversion that we must make.
 
-And come down here.. now the next thing we want to do is plot this: so we're going to define the figure that we're going to plot on and our figsize will be ten by seven: 
+And come down here.. now the next thing we want to do is plot this: so we're going to define the figure that we're going to plot on and our figsize will be ten by seven:
 
     fig = plt.figure(figsize(10,7))
 
@@ -180,7 +180,55 @@ So anyways that's going to include the second video in the third video let's we'
 Thanks for watching thanks for all the support and subscriptions and until next!
 
 
-## Lecture 03
+## Lecture 03. Machine Learning and Pattern Recognition for Stocks and Forex Part 3
+
+In this video, we are briefly taking a closer look into the bid-ask spread before diving into pattern recognition.
+
+Source: [Machine Learning and Pattern Recognition for Stocks and Forex Part 3](https://youtu.be/cExOVprMlQg?list=PLQVvvaa0QuDe6ZBtkCNWNUbdaBo2vA4RO&index=1)
+
+Tutorial page: [Basics](https://pythonprogramming.net/forex-algo-pattern-rec-basics/?completed=/pattern-recognition-dataset/)
+
+What's going on guys?! Welcome to part three of machine learning and pattern recognition for use with stock in forex trading, where we left off and we're just graphing up our data. There's a few ugly parts to the data so we're gonna fix those things, and then one more thing I'm going to show you is just another representation of that **spread** because, again, I feel guilty because I'm pretty sure we're gonna leave spread out of this entire series so just want to point out spread to you before we end up going down this really really long path that probably won't ever get back to spreads, so anyway let's go ahead and do some stuff with this plot and then we'll be on our way.
+
+So the first thing that we did really only change we made to just the raw plot, right? I guess, we changed the figure size, and then we did the dates, but we haven't really done anything else. So there's a couple other things that we probably ought to do and just for displaying this kind of tick data, the first thing that we're gonna do is once we've arranged this date. The next thing that I think we ought to do is kind of curve or angle the date so we can go:
+
+    for label in ax1.xaxis.get_ticklabels()
+        label.set_rotation(45)  # 45 degrees
+
+Next thing that we really want to do is fix member on the y-axis. How it was like, I don't know, the numbers right? it was doing like a `+1.whatever` we kind of want that to go away since that just looks ugly there's no reason before what we kind of want to see these decimals. So because it does that for us for a good reason, so most of the time you don't really care about really long decimals, but in this case this is one of those times where we do care. So what we're gonna do is do:
+
+
+    plt.gca().get_yaxis().get_major_formatter().set_useOffset(False)  # turn that to false so it doesn't do that to us
+
+So now let's just see where we are real quick and make sure we didn't do anything wrong or typo. It's highly likely that I type typos it's hard to type and talk. Sure enough I did: I put a comma right here so you'd dot if you were actually following me make sure you put that dot there and I get this stupid air I did that. Now let's try again see if we've got any other errors... Yeah, we didn't! okay so here's what we got right now obviously the dates kind of thing go out there, but again this is really just one day where the data, so doesn't matter too much. Plus if you see down in the bottom right where you cover you can see the time and the value so it's not a huge deal, but I'll show you guys how to fix that just in case you care. So anyway we close out of that that's looking good for now. Let me hit this gonna give me an error... okay so to make space for the bottom what we can do is use this `subplots_adjust()`:
+
+    plt.subplots_adjust(bottom=.23)
+
+Again, that's another thing that's covered pretty well in that other video so it's pretty much all of this stuff so if you want to know more about formatting charts, you can check that out. But again, that's not really the focus of this tutorial since I've already covered it, so I don't want to cover the same stuff especially for the people who have already watched those other videos.
+
+So the last thing I really want to do is show you guys a representation of that spread and so if you did watch the other video, it'll be a lot like how we did volume, right? So what we're gonna do is we're gonna say:
+
+    ax1_2 = ax1.twinx()
+    ax1_2.fill_between(date, 0, (ask-bid), facecolor='g', alpha=.3)
+
+And what I wanna fill between? Date first then zero, that's like the minimum that it will fill under and then ask - bid. (Ask price) - (bid price) - otherwise known as the spread.
+    
+    ax1_2.plot(date, (ask-bid))
+    ax1_2.set_ylim(0, 3 * ask.max())
+
+Then we'll just give it a face color of green and an alpha of `0.3`. And that should be it. We show a pretty decent looking chart at this point so save that and run it.
+
+Obviously if you're not totally new to Python to run the function. You gotta type in you know `graphRawFX()` and enter.
+
+Anyways now you can actually see this down here is the spread size basically so you can see some cool stuff with that spread size but anyway just something I wanted to show you guys since we did have bid ask tick data here that you can do with that data.
+
+So anyway we're going to close out of this out. That's going to conclude the third video in the machine learning for Forex and stock trading.
+
+In the next video we're going to start building up our pattern finder, so we're going to go through the text file and start looking for patterns.
+
+As always thanks for watching and thanks for your support of subscriptions and until next.
+
+
 ## Lecture 04
 ## Lecture 05
 ## Lecture 06
