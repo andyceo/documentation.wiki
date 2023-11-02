@@ -7,7 +7,8 @@ This is the lecture notes for the [YouTube playlist](https://www.youtube.com/pla
 ## Lecture 01. Machine Learning and Pattern Recognition for Algorithmic Forex and Stock Trading: Intro
 
 Source: [Machine Learning and Pattern Recognition for Algorithmic Forex and Stock Trading: Intro](https://www.youtube.com/watch?v=v_L9jR8P-54&list=PLQVvvaa0QuDe6ZBtkCNWNUbdaBo2vA4RO&index=1)
-Link in description: [Machine Learning and Pattern Recognition for Algorithmic Forex and Stock Trading](https://pythonprogramming.net/machine-learning-pattern-recognition-algorithmic-forex-stock-trading/)
+
+Link in video's description: [Machine Learning and Pattern Recognition for Algorithmic Forex and Stock Trading](https://pythonprogramming.net/machine-learning-pattern-recognition-algorithmic-forex-stock-trading/)
 
 Hello and welcome to my tutorial on machine learning and programming for the use of Forex or stock trading and analysis with the programming.
 
@@ -91,7 +92,94 @@ This series will not end with you having any sort of get-rich-quick algorithm. T
 The next tutorial: [Quick look at our data](https://pythonprogramming.net/pattern-recognition-dataset/?completed=/machine-learning-pattern-recognition-algorithmic-forex-stock-trading/)
 
 
-## Lecture 02
+## Lecture 02. Quick look at our Data: Machine learning for Stocks and Forex Technical Analysis
+
+In this video, we are looking at and displaying the data that we are working with, and matplotlib.
+
+Source: [Machine Learning and Pattern Recognition for Algorithmic Forex and Stock Trading: Intro](https://youtu.be/cExOVprMlQg?list=PLQVvvaa0QuDe6ZBtkCNWNUbdaBo2vA4RO&index=1)
+
+Tutorial page: [Quick Look at our Data](https://pythonprogramming.net/pattern-recognition-dataset/?completed=/machine-learning-pattern-recognition-algorithmic-forex-stock-trading/)
+
+Hello and welcome to part two of machine learning and pattern recognition for use with stocks and forex trading. Now you might not realize it, but you've actually just made a huge accomplishment already, and that's that you're viewing part two.
+
+You look at a lot of series on the internet especially tougher ones. It's usually at least a 25-40 percent drop off between part 1 and part 2, right, so you've already taken the initiative and you're already ahead and probably what's going to turn out to be of at least 25% of everyone else. So congratulations on being serious! If you continue devoting some time, soon you'll be in that top 1 to 5% and you'll have some cool new skills. 
+
+Also to give you a bit of a teaser: you're only just a few videos away from coding pattern recognition. They'd find something like this: this blue line is the patterning question and all these other lines are historical patterns that followed a closed pattern to this one and then what we'll end up doing is predicting the future results based on these past pattern results. Definitely something to be looking forward to, that's really only a few videos away.
+
+The first thing that we really want to do is going to plot out the data that we have, so we can actually see what we're working with and see what our goals are.
+
+Also be useful just to get comfortable with `matplotlib` we're going to be using at. So what we're going to run through is: opening up this data and looking at the data that we have first.
+
+So we're going to need a few imports and that's going to be:
+
+    import matplotlib
+
+and then we're going to go ahead and import some other stuff even though we've imported the
+full `matplotlib` we also want to import various things as specific things, so we're also going to do:
+
+    import matplotlib.pyplot as plt
+    import matplotlib.ticker as mticker
+    import matplotlib dates as mdates
+
+Finally we're going to 
+
+    import numpy as np
+
+Now we're going to do a function is going to be `graphRawFX()` and under here we're going to have a numpy open up this text file and create numpy array for us. So we're going to say:
+
+    date, bid, ask = np.loadtxt('GBPUSD1d.txt', unpack=True, delimiter=','
+                                converters={0: mdates.strpdate2num('%Y%m%d%H%M%S')})
+
+This is going to load up any text file you have. It can also do arrays even though it is called `loadtxt()` and the text we want to load up is going to be `GBPUSD1d.txt`. So if you got those files that I got or you got you can download from `sentdex.com`. If you take the zip, unzip it and there's two there should be two text files in there, one is `GBPUSD` one day and one is `GBPUSD` one month. Make sure both of those text files are in the same directory as this script. So not to folder the both text files. So if you just have the folder it's not going to find it, so you would need to put the folder in front. so just keep that in mind. I'm going to say `unpack=True`, and the delimiter of this file is a comma, and the converters (this is so we can convert a datestamp to plotting dates) and that's going to be the zeroth element, so the first element in there, and so let me just pull up the file real quick. This is our gbp/usd one day text file so you've got the datestamp and then bid-ask and here we can see year and then `05` is the month, `01` is the day and then hours minutes seconds. So we come back over here and our converters is going to be the zeroth element, wow do we want to convert this? use `mdates` and then we're going to use `strpdate2num` so strip date to num, and then in parentheses you give it the format that this is in, and you do it with percent and then a character that denotes whatever that is. So first we'll do `%Y` that's for a full year, then we do `%m%d`, so: month, day in number format; then `%H` for hours, `%M%S`. That's the whole thing. If you've had dashes or something in a date you would also put those in there, but again, we don't really have that it's just a straight stamp. So that's the conversion that we must make.
+
+And come down here.. now the next thing we want to do is plot this: so we're going to define the figure that we're going to plot on and our figsize will be ten by seven: 
+
+    fig = plt.figure(figsize(10,7))
+
+Next, we're going to do a `ax1` equals `plt.subplot2grid()`, and within here the grid we'll make is just a forty, forty, size we'll start the plot at the zero, zero, rawspan for 40, and colspan also equal forty:
+
+    ax1 = plt.subplot2grid((40, 40), (0, 0), rowspan=40, colspan=40)
+
+If I'm going too fast at this point for you guys as far as defining how to make this chart then I highly suggest you check out the Python charting tutorial. I've got a whole series on all this stuff and it goes and way further depth than this. So if you do feel like you're lost, I highly suggest watch that, otherwise just kind of copy what I'm doing because honestly this part is not the main part of this series. We are just trying to display the data and we will continue displaying data. But this isn't really integral to the entire understanding of machine learning.
+
+The next thing we want to do is to plot a date and bid:
+
+    ax1.plot(date, bid)
+
+Then also we want to plot the date, ask:
+
+    ax1.plot(date, ask)
+
+Then what we want to do is format the x-axis so it's in like date format, right? So:
+
+    ax1.xaxis.set_major_formatter(mdates.DateFormatter('%Y-%m-%d %H:%M:%S'))
+
+
+Date format: now you can choose anything you want so let's make this date a little bit prettier than it wasn't on the first time around, so: `%Y-%m-%d %H:%M:%S`.
+
+Next the other thing we're going to do is:
+
+    plt.grid(True)
+
+and
+
+    plt.show()
+
+It's going to be kind of an ugly looking x- and y-axes ticks but you'll get what I'm saying in a minute so let's just bring this up and so run it, after you've saved of course.
+
+It should pop up for you guys now and here is the data. There's a couple of things that are just kind of ugly about this data, right? You've got the date stamps are kind of running over each other, and the values over here are kind of being like converted because they have a lot of zeros and stick data and this data goes way past a pip, right? I think it goes to places past a typical pip.
+
+Anyway this is our data, this is a one day of bid-ask tick data. The only really thing I wanted you guys to see is that it's, you know, we've got a fairly volatile day and overall at least on this day the data is rising but I believe in overall, true overall, we could bring up that data and I believe overall and for the month of May it was actually falling.
+
+I got this error because it never we misspelled date formatter... Anyway that's the basic chart, that's the basic data that we're going to be dealing with and one of the interesting things about bid-ask... let me bring it back up again real quick... as you can see, the **gap** or this what's known as a **spread** and you can almost see pretty much every time the spread gets wide right it's either going to fall or go up right? Volatility is pretty much attracted to that spread which makes sense.
+
+If more people like less people are willing to sell and that gap starts why not well it's probably the case that the stuff is going to go up or down same thing when it's crunches up right like here you've got scrunch up and like there's really no gap here because everyone's like chasing it, right? So there's also some pretty cool stuff that you can do with spread. However, we're not really going to be dealing with spread at least in the initial videos, we're going to be dealing with price change but the option is there for spread. In the next video I'm going to show you one more thing about spread and then we're actually going to continue on moving away from spread or at least moving without spread. But spread is definitely something you'll want to consider in the future if you do decide to go down this quant trading route.
+
+So anyways that's going to include the second video in the third video let's we're going to at least show you a few more things about charting and we'll put up an interesting graph with spread and then from there we'll begin working on some patterns, setting up those and then the machine recognition of those patterns definitely some cool stuff to look forward to. If you're not subscribed I highly suggest you subscribe. Not going to release the series all at once so they'll just be coming out as I end up making the videos so if you're subscribed you should get something in your email or something that tells you that "hey I've got another video" or you can just keep checking back. Anyway that's going to include the video as always.
+
+Thanks for watching thanks for all the support and subscriptions and until next!
+
+
 ## Lecture 03
 ## Lecture 04
 ## Lecture 05
