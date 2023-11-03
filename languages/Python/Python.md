@@ -63,6 +63,7 @@ Python
 @todo добавить примеры!
 
 - [Formatting floats to a specific number of significant digits in Python](http://randlet.com/blog/python-significant-figures-format/)
+- https://note.nkmk.me/en/python-format-zero-hex/
 
 
 ## Различные ссылки (несортировано)

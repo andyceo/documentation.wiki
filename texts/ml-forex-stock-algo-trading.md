@@ -30,15 +30,15 @@ The true test is the **forward test**, the test on unseen and unaccounted for da
 
 So, now that we've swallowed that pill, let's go ahead and get all the tools and things that we'll need to do this. So first we are on `sentdex.com`, which is my website, and all we're here for mostly is a file. I do suggest you guys take a peek around, but that's not what we're here for, I'm not trying to sell you all anything.
 
-What we're going to look for is the zip file. I've got two files located within that zip file and to find that you're gonna go to `sentdex.com/GBPUSD.zip`, hit enter and that should download a zip file and that zip file is going to contain two files within it. And these are the two files that you'll find: the first files `GBPUSD` Forex ratio for one day (`GBPUSD1d.txt`), and the other file the `GBPUSD` ratio for one month (`GBPUSD1m.txt`). Obviously you are need to extract this. Once you've extracted it you can open up either of these, so, open this one, and you'll find yourself looking at one day is worth a forex data. I didn't cheat you guys or give you guys nothing to work with. This is actually, as you can see, 62Mb of data. It's bid-ask tick data for this Forex ratio, so it's pretty good data to train on to start with. The next file is a one month of the month May, so you've got a now, you've got a month's worth which is, actually, just over one point one point six million lines here so a lot of lines to work with and a lot of data to work with. So it should be pretty fun to use them. The reason why I split them up is every time we're trying to work with, at least, develop this program using only you know hundred thousand lines versus one million lines is gonna make a sizable difference so that's why we're gonna do it that way.
+What we're going to look for is the zip file. I've got two files located within that zip file and to find that you're gonna go to `sentdex.com/GBPUSD.zip`, hit enter and that should download a zip file and that zip file is going to contain two files within it. And these are the two files that you'll find: the first files `GBPUSD` Forex ratio for one day (`GBPUSD1d.txt`), and the other file the `GBPUSD` ratio for one month (`GBPUSD1m.txt`). Obviously you are need to extract this. Once you've extracted it you can open up either of these, so, open this one, and you'll find yourself looking at one day is worth a forex data. I didn't cheat you guys or give you guys nothing to work with. This is actually, as you can see, 62Mb of data. It's bid-ask tick data for this Forex ratio, so it's pretty good data to train on to start with. The next file is a one month of the month May, so you've got a now, you've got a month's worth which is, actually, just over one point one point six million lines here so a lot of lines to work with and a lot of data to work with. So it should be pretty fun to use them. The reason why I split them up is every time we're trying to work with, at least, develop this program using only you know hundred thousand lines versus one million lines is gonna make a sizable difference so that's why we're going to do it that way.
 
 Now back to all the other things that we need. We're going to need a few more things just besides this Forex data, of course. And I also want to stress that even though we are using Forex data, you can do these principles that we're going to go through, can be used obviously for stocks as well. So don't feel like if you're looking to do this with stocks that this isn't going to work out for you.
 
 Now the next most important thing are quite possibly more important than even the tick data is that we go ahead and get `Python` and we're going to be looking for the `Python 2.7`. So to get `Python` go to `python.org`, then go to download and what you're want to download is not `3.3`, you want `2.7.5` and depending on what operating system you have is going to be what you download. If you do have a 64-bit operating system I highly suggest that you download the 64-bit version of `Python`. 
 
-Next we have `matplotlib`. It is also... well first you get there with `matplotlib.org` then you will go well it used to be up here but I guess they've moved it on me right here downloads, and then here you get the downloader and again you're gonna want to match the download of what version of `Python` you downloaded or your `Windows`. Again, I recommend 64-bit if you have a 64-bit system on. If you did download a 64-bit `Python` you **must**.
+Next we have `matplotlib`. It is also... well first you get there with `matplotlib.org` then you will go well it used to be up here but I guess they've moved it on me right here downloads, and then here you get the downloader and again you're going to want to match the download of what version of `Python` you downloaded or your `Windows`. Again, I recommend 64-bit if you have a 64-bit system on. If you did download a 64-bit `Python` you **must**.
 
-Subsequently, you're also going to need `numpy`. Now if you followed my rules and you've got a 64-bit version of `Python` maybe you're wondering why you get a 64-bit version of `Python` I've said this quite a few and/or quite a few times in most of my videos. The reason you get 64-bit verses 32-bit is because 64-bit has no memory limit... well, it has one but it's huge. 32-bit programs and applications are limited to 2gb of RAM usage maximum. So naturally if you have a relatively large file sizes you're gonna max out that 2Gb of RAM pretty easily. That's why I recommend 64. But you'll be able to get through this entire tutorial series and you'll even be able to do some pretty cool stuff even with that two gigabyte limit so don't run away if that's you.
+Subsequently, you're also going to need `numpy`. Now if you followed my rules and you've got a 64-bit version of `Python` maybe you're wondering why you get a 64-bit version of `Python` I've said this quite a few and/or quite a few times in most of my videos. The reason you get 64-bit verses 32-bit is because 64-bit has no memory limit... well, it has one but it's huge. 32-bit programs and applications are limited to 2gb of RAM usage maximum. So naturally if you have a relatively large file sizes you're going to max out that 2Gb of RAM pretty easily. That's why I recommend 64. But you'll be able to get through this entire tutorial series and you'll even be able to do some pretty cool stuff even with that two gigabyte limit so don't run away if that's you.
 
 So if you did do that the next thing we need is `numpy`. What `Python` allows us to do is program. `matplotlib` is a package that works with `Python` that allows us to do graphing. And `numpy` is a helpful little tool for doing mathematical calculations. To get `numpy` if you followed everything up to this point and you do have 64-bit, you're going to need to go to this link here. I'll put all these links in the description especially this one, so it's harder to find or at least read (`http://www.lfd.uci.net/~gohike/pythonlibs`, not working now). What we want here and what this website is is it's a bunch of 64 that's a bunch of installers and it just includes 64-bit versions of a lot of packages that don't naturally or natively offer 64-bit installers so a good example of this is `numpy` which find here I use a `Ctrl-F` and type out `numpy` it's about halfway down the page, and again there is the installers here. If you do have only windows like a 32-bit you can also use the install link here or you can go to like `sourceforge.net`, I believe, and you can get the other `numpy` source code or the Installer depending on what kind of computer you're on.
 
@@ -51,6 +51,7 @@ If you can't do those two things like if you go import and you actually spell a 
 
 So that's going to conclude the introduction to what we're going to be getting into and hopefully you guys are excited and as always thanks for watching thanks for your support your subscriptions and it's all next time.
 
+@TODO: read youtube comments for that video. All others comments are read already.
 
 ### From pythonprogramming.net tutorial start page
 
@@ -190,7 +191,7 @@ Tutorial page: [Basics](https://pythonprogramming.net/forex-algo-pattern-rec-bas
 
 What's going on guys?! Welcome to part three of machine learning and pattern recognition for use with stock in forex trading, where we left off and we're just graphing up our data. There's a few ugly parts to the data so we're gonna fix those things, and then one more thing I'm going to show you is just another representation of that **spread** because, again, I feel guilty because I'm pretty sure we're gonna leave spread out of this entire series so just want to point out spread to you before we end up going down this really really long path that probably won't ever get back to spreads, so anyway let's go ahead and do some stuff with this plot and then we'll be on our way.
 
-So the first thing that we did really only change we made to just the raw plot, right? I guess, we changed the figure size, and then we did the dates, but we haven't really done anything else. So there's a couple other things that we probably ought to do and just for displaying this kind of tick data, the first thing that we're gonna do is once we've arranged this date. The next thing that I think we ought to do is kind of curve or angle the date so we can go:
+So the first thing that we did really only change we made to just the raw plot, right? I guess, we changed the figure size, and then we did the dates, but we haven't really done anything else. So there's a couple other things that we probably ought to do and just for displaying this kind of tick data, the first thing that we're going to do is once we've arranged this date. The next thing that I think we ought to do is kind of curve or angle the date so we can go:
 
     for label in ax1.xaxis.get_ticklabels()
         label.set_rotation(45)  # 45 degrees
@@ -333,7 +334,7 @@ Source: [Finding Patterns: Machine Learning for Automated Trading in Forex and S
 
 Tutorial page: [Finding Patterns](https://pythonprogramming.net/finding-forex-algo-patterns/?completed=/percent-change-python/)
 
-Hello and welcome to part 5 of machine learning for the use of algorithmic trading, where we left off from a this percent change function. We haven't actually tested this percent change function. One of the main issues with this is going to be that it's not gonna be willing to work with whole numbers and give us a decent output so for example let me just show you:
+Hello and welcome to part 5 of machine learning for the use of algorithmic trading, where we left off from a this percent change function. We haven't actually tested this percent change function. One of the main issues with this is going to be that it's not going to be willing to work with whole numbers and give us a decent output so for example let me just show you:
 
     percentChange()
 
@@ -352,7 +353,7 @@ This is just going to average bid and ask, so to give us perfectly the middle sp
 
 Next, we're going to look for patterns in here and then, as we look for all these patterns, the next thing we want to do is: for every pattern we find we want to know what the outcome of that pattern is.
 
-So with that we're gonna to say: `x = len(avgLine)`. After we find that pattern, we're gonna look 20 to 30 patterns into the future, we're gonna look for the range of between 20 and 30 and we're gonna average the outcome, like between 20 and 30 what's the average price. So from there we'll get the average outcome between 20 and 30 and this is the average number in the future that we can kind of hope to achieve.
+So with that we're gonna to say: `x = len(avgLine)`. After we find that pattern, we're gonna look 20 to 30 patterns into the future, we're going to look for the range of between 20 and 30 and we're gonna average the outcome, like between 20 and 30 what's the average price. So from there we'll get the average outcome between 20 and 30 and this is the average number in the future that we can kind of hope to achieve.
 
 If it only hits like this number for split second, we won't want to call that the outcome. So, instead, we're gonna take a range of numbers, average them and say: "okay, this is the outcome". Because of that, we're gonna look also 30 digits in the future and we're gonna use `x` as like a counter so I guess before I do what I was going to do I'll show you why.
 
@@ -378,8 +379,6 @@ It's basically adds everything together so for every `x` and `y` it's just gonna
 
 Next, print `currentPoint`, little spacer and then print `p1`, `p2`, `p3`, `p4`, `p5`, `p6`, `p7`, `p8`, `p9`, and `p10`. And finally do we have `sleep`? No. So go up to the top and `import time`. If you're gonna copy me: I'm just gonna make something that pauses with `sleep`, so we'll do `time.sleep(whatever)`.
 
-but at the end of this function
-
 This is basically the storage of one pattern. If we leave this like this `y` will always be less than `x` and we will just get a bunch of the same pattern. So what we need to do at the end of this function, and I shall put it before the `sleep`, just put `y += 1`. This just is a shorthand way to add one to the variable `y`.
 
 Let's go ahead and save this and let's run `patternFinder()` and see if everything is worked. It should take a second to load on start because it's loading up `GBPUSD1d.txt` into your RAM and creating these arrays. So that's being loaded into your memory, so every time you load it's going to take some time, and that's why we `global` this variable because otherwise if you put it like, maybe, down here, it would be doing that a lot.
@@ -394,7 +393,61 @@ Now what we're gonna want to do is begin a whole storage of all of these pattern
 As always thanks for watching thanks for all the support and subscriptions and until next time!
 
 
-## Lecture 06
+## Lecture 06. Pattern Finding and Storing: Machine Learning for Algorithmic Trading in Forex and Stocks Part 6
+
+In this video, we are finding and storing patterns to be later used in the pattern recognition.
+
+Source: [Pattern Finding and Storing: Machine Learning for Algorithmic Trading in Forex and Stocks Part 6](https://www.youtube.com/watch?v=vEu9OvHj8QE&list=PLQVvvaa0QuDe6ZBtkCNWNUbdaBo2vA4RO&index=6)
+
+Tutorial page: [Storing Patterns](https://pythonprogramming.net/storing-found-patterns/?completed=/finding-forex-algo-patterns/)
+
+Hello and welcome to these sixth part in the tutorial series of machine learning applied to stocks and Forex! Where we left off? We were making this `patternFinder()` basically and we printed it out. We're not actually saving the pattern or anything, so now what we actually want to do is begin saving this pattern. So what we want to do is: come up here and create an empty global array, actually 2 empty global arrays. First one we want is `patternAr = []` for pattern array. That'll be empty for now. What this is going to do is as we run `patternFinder()`, every pattern will get stored into the pattern array.
+
+Subsequently the next thing we're gonna do is create a performance array `performanceAr = []` where we store the outcome which was an average of in the future in the next twenty to thirty points what was the average price at the time, so we're calling that the **outcome**, so we're also going to store that to that performance array and in these two arrays each value in the array will have the same index number as its partner.
+
+Now you might think well why aren't we making a dictionary out of this? And it would have been nice to make a dictionary or you can make like a multi-dimensional array or something otherwise known as a dictionary, usually... But the issue with the dictionary is what we really needed was the **key** to be the pattern array, because what we're gonna do is: when we find a pattern, we find a similar pattern and then we wanted to compare that pattern and see what the outcomes were. But the issue was you can't have an array as the key. If you have no idea what a dictionary is, don't worry about it, I guess, but for anybody that does know what a dictionary is probably wondering why we're not doing that. So, you can have an array as the key to the dictionary, it would have to be the performance value, but you can't, this is the kicker! You can't have an identical key in the dictionary. You can have identical values, you could have different keys equal the same thing but you can't have identical keys. So you stick, when you go to define that key you would overwrite the most like the other key, and the problem with this is you would be overriding possibly better results like a more accurate pattern might end up getting more overwritten. Anyway it would be a huge mistake to do it, so we're not going to do that, we're just going to make two arrays.
+
+So change the name `patternFinder()` to `patternStorage()`, because actually soon we'll actually make a pattern finder and that'll make more sense to call **it** pattern finder. That's what it doing, it's storing patterns.
+
+Usually in something like machine learning type of script or a script that's doing a lot of calculations you want to have processing time: `patStartTime = time.time()`, so that will store whatever time it is currently and then, at the very end of this script: `patEndTime = time.time()` And then at the end we'll subtract the two. Thus you can find out how long took the storage of patterns, so this way you can start to find inefficiencies in your script.
+
+...then, create avgOutcome in try / except block...
+
+Reason why we do this is with doing a percent change of a percent change and so this can give us especially... well I won't get into the maths, but well you can wind up with a negative infinity percent change. So in case of exceptions, just in case, we've type out something and then also if this does happen, we'll just say the `avgOutcome=0`.
+
+Remember how this basically the average outcome created: a number with the digit of that outcome was. That's no good, we need it to actually be a percent change as well. Again, we need to normalize everything. Probably this is the most accurate representation of using percent change or a logarithm: `futureOutcome = percentChange(currentPoint, avgOutcome)`. Keep in mind the average outcome can be zero, so that gives us a possibility of a division by zero and also all kinds of interesting stuff.
+
+...change the `percentChange()` to correctly calculate the cases from negative startPoint to positive startPoint. Examples: `percentChange(-10, 20)=300`, `percentChange(10, -20)=-300`...
+
+You need those absolute value bars (`abs()` in this case) but it's basically what absolute value bars does and written that. We need that there as well because we will have `percentChange()` using a negative numbers when we compare... not only future outcome can have it but then also when we're start comparing formula or comparing patterns we're going to see in a lot.
+
+We need to append the pattern to this `patternAr`, also we need something that's like pattern. So `while y < x:` we start with an empty pattern, and then do `pattern.append()` and we need to start appending all this pattern, obviously need to append it in the order. Now we've got a pattern appended one to ten, so it made an array, so this pattern is now an array of percent changes and now, we need to do `patternAr.append(pattern)` Subsequently, `performanceAr.append(futureOutcome)`.
+
+Just to make sure we've done everything these lengths ought to be the same. so we'll print the length of `patternAr`, print the length of `performanceAr` and then also we want to print the time it took to store these patterns: `print('Pattern storage took:', patEndTime - patStartTime, 'seconds')`. Save that and run this and make sure we are indeed storing patterns and it will only store all the patterns found in one day, but, I believe, that was already like... I forget how long that this file is, but it's a pretty long file, so should have quite a few patterns.
+
+So we found `61971` patterns, `61971` outcomes to those patterns and the storage of all of those patterns, the time it took to run through this entire file took `2.12` seconds so if you were to use fresh data and run through the month, that would be 30 days we take about a minute, in theory, to do it all, probably, a little bit less, we can talk about that later.
+
+Sure enough looks like we've stored all of these patterns. We've done it successfully, so our pattern storage works. Actually we could test this and say: `patternAr[5]`, and see pattern of percent change in array, 5 and then our `performanceAr[5]` print the outcome of that array and it's a positive.
+
+Conclude this video on the pattern storage function here. In the next video what we're going to do is creating our pattern recognition. We're going to: store all the patterns, find the most recent pattern and then find previous patterns that are very similar to the current pattern. I'm going to make another function, and it's going to be our actual pattern recognition function. Hopefully that sounds interesting to you guys.
+
+As always, thanks for watching, thanks for the support, the subscriptions and until next!
+
+
+### From youtube comments
+
+**Question**: I have a question that I must have missed watching the videos. On line outcomeRange = avgLine[y+20:y+30], why did you choose 20 and 30. Our first pattern is avgline[1:10], and the performance or avgOutcome is the percent change of our currentPoint or avgLine[10] to the average of avgLine[30:40].  Why do we compare so far into the future?  Or why wouldnt we check for percentage change of the next 10 elements?
+**Answers**: You're free to choose what you want. The reason I chose it:  It's y, which is the last point, plus 20 points out, to 30 points out. Then we average this to find the average "outcome" price. The idea to compare it to the average of where price ended up after our pattern, in a time frame where a trade could plausibly be executed. It's possible somewhere along the lines I chose bad numbers. I literally programmed this series as I went, which is discussed in the end a bit more in detail. Feel free to change things as you see fit, there are a lot of variables to play with in this series, and I just arbitrarily picked values. Hope that helps.
+
+**Question**: So length of the pattern and how far in the future can be adjusted to find the best possible combination.  Thanks a lot, it is a great tutorial.
+**Answer**: To name a few, yep. In the end quite a few of the variables are discussed. Glad you are enjoying the tutorial! Was a lot of fun making it and worked out better than expected.
+
+Authors' CPU is i7 3930k.
+
+**Question**: Is the stored patterns same as features in ML jargon?
+**Answer**: The stored patterns are more like featuresets, and each % change is a feature.
+
+
 ## Lecture 07
 ## Lecture 08
 ## Lecture 09
