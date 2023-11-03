@@ -228,9 +228,106 @@ In the next video we're going to start building up our pattern finder, so we're 
 
 As always thanks for watching and thanks for your support of subscriptions and until next.
 
+NOTE: local graph is not the same as in the video: local version have no some kind of histogram effect for the spread.
 
-## Lecture 04
-## Lecture 05
+
+## Lecture 04. Percent Change: Machine Learning for Automated Trading in Forex and Stocks Part 4
+
+This video has us beginning to build our comparison ability, which will be used in pattern recognition. This part could be done in a logarithmic fashion, but we're going to try to keep things as simple as possible!
+
+Source: [Percent Change: Machine Learning for Automated Trading in Forex and Stocks Part 4](https://www.youtube.com/watch?v=fL4lGl5CoTM&list=PLQVvvaa0QuDe6ZBtkCNWNUbdaBo2vA4RO&index=4)
+
+Tutorial page: [Percent Change](https://pythonprogramming.net/percent-change-python/?completed=/forex-algo-pattern-rec-basics/)
+
+Hello everybody and welcome to part 4 of machine learning for Forex and stock trading analysis! Now that we've seen our data let's actually talk about our goals, what we want to do here. Generally with machine learning everything is going to boil down to actually machine classification. So with quant analysis gentlemen the first few things that you're taught are these quote-unquote "patterns": head shoulders teacup whatever else silly names that they've got... There's tons of these patterns, so what's a theory **behind** these patterns?
+
+Well, the idea is that prices of stocks or forex ratios are a direct reflection of psychology of the people trading. So the traders, either people or computers (I guess you wouldn't want to call it totally "psychology" but maybe the variables that built up to make that pattern), so the people or computers they're making decisions based on a bunch of these variables and the theory is when the same variables present themselves again you'll get a similar pattern. So you'll get a repeat of actions that create that similar pattern and then the outcome as well is likely to be very similar. The further we move away from that pattern, the higher likelihood of similarity of the outcome changing, but you don't have to move too far away from the pattern, really, you just need to move far away enough for you to actually execute a trade and that's all you really need. And, really, with quant analysis, algorithmic trading or on automatic trading that really doesn't need to be too far out since the computer can actually execute the trade pretty quick faster than you will be able to. At least our initial goals are:
+
+1. Create a machine learned batch of what will end up being quite possibly millions of algorithms and the results, which is going to be used to predict future outcomes compared to the outcomes in the past of these exact same algorithms. Now obviously as time goes on we can cut out some old algorithms if you don't want to use the same algorithm from years ago, or you might not want to or maybe you want to weight it differently. But as you're going to find out as we get through this, there's a whole bunch of options that we can do. So we're going to kind of put them on the table. We won't get too in-depth, otherwise, we would never make progress, but, you can imagine.
+
+2. Actually test this basic theory. So the beauty of machine learning is this notion of what's called data snooping. Data snooping is basically like making new inferences after looking at your data, so with machine learning data snooping is actually built-in. On the other side, if you don't really look too in-depth into what machine learning is actually doing, you might actually accuse it of: "Well, that's just machine learning and that's no good", right? But what you're missing is that data snooping is not only built-in, but it's actually **accounted for**. It's really great. 
+
+So our whole system here is really built on the inference of pattern recognition, not the algorithms itself, so if patterns changed in new data, that's actually already built in and is done by programming, that's done before we've even seen the results. This allows researchers to actually get the best of both worlds, while avoiding some of the pitfalls of data snooping.
+
+So what this is gonna let us do is it allows backtesting to actually serve a really truthful and accurate purpose. If our machine learned live algorithm passes the backtest in every sense of the word: using historical data and only using historical patterns is it still accurate as we move forward? 
+
+If the answer to that is actually "yes", then it's highly likely to continue performing well in the future as well, because it's actually the machine learned patterns that are paying out, not the exact pattern as it were profitable at the time. So really it's confirming **the hypothesis**. We have an actual reason why we think this might work: we're going to put it in action and if it does confirm, that it actually confirms the hypothesis.
+
+That's what we're really looking for, unlike finding like some sort of mathematical equation for no reason. You just kind of kept flipping around variables until you found one and backtesting it and: "Holy moley we got great results! This is going to make me bank!" No, that's unlikely.
+
+What we're going to do is take a range of data in succession. To start, we keep it really simple and so simple that it literally will be stupid, but we're going to do it. We create a pattern with that data. The sense of the reason why I say it's stupid is we're going to use a range of 10. Don't forget we're using tick data, so a range of 10 in this tick data is really under most likely to be less than 10 seconds of a timeframe.
+
+Most people aren't going to have bid-ask tick data, they're going to have more like bar data: open, high, low, close data and it might be for one minute open, high, low, close, something like that, but not everyone is going to have this bid-ask tick data, but if you pay for it, you can actually get that data stream, anyway, beside the point there bright chance be too short of a range, but luckily, something like this, same thing with percent similarity which we'll find out way later on, and even the time length, all of this stuff can be machine learned to find the best of everything at the time.
+
+And again, it's not data snooping, it's just built in the machine, there's no new programming that will take effect, it will just continue and continuously not only find the best patterns, but it will find the best lengths of pattern to care about, how long of a timeframe do we care and how similar will we require these patterns.
+
+Not in this video, otherwise we would literally not do anything in this video, probably a few more videos away we'll get it in a little bit more detail about why that matters and why we want to find out how close. Wouldn't we want like a 100% match of patterns and all this stuff. And no the answer really is quite firmly "no".
+
+We going to take this range of data in succession and create a pattern with it, and the way that we're going to do it is with **percent change**. We want to normalize the data as best as we can, so that we can use it everywhere, even if the price has changed that pattern. So if you just had a pattern of let's say $100, on $1, on $3, on $2 that pattern if you required it to be like that: when it matched the, $10 and $10 and twenty cents or whatever that pattern once I just said, it wouldn't match even though it graphically it would be identical.
+
+So we want to normalize that data. The preferred method properly normalize data is to do it logarithmically, but what we're going to do is to use percent changes to keep it as simple as possible. And the next thing to consider is how we're going to do this percent change now? The way that we're going to do it is a **forward percent change** from starting point. This means the longer that the pattern is, the more likely **the end** is to be **less similar** than the **beginning**, but the actual direction in movements of the pattern will be very similar. So this can be useful since some patterns might take more time to react to a movement than others and we want to build up, in my opinion, to be most accurate. 
+
+But what we actually want is for the end to predict the future, and so if you wanted the end to be more accurate you would do a **reverse percent change**. So from the last point, what is the percent change the point #9 to point #8, 7, 6 point, whatever. Or you could do a point to point percent change and really make some stuff pretty stringent. If you do point to point percent change you run the risk of that pattern doing some pretty wild, like it can be very different visually even though you might not think, so it can wind up going in a completely different direction. So I don't think we want to do that.
+
+Now, anyway, like I said before, all this stuff can be changed there's already a lot of variables and trust me, when it comes to variables we're going to be very very busy. Some of them, luckily, can be machine learned very easily, the other ones can be machine learned very difficult.
+
+Forward starting point: this means that first we need to store a bunch of patterns in the percent change format. In reality and in our backtest, that will actually mimic this, your patterns can only obviously come from the past, so when we do backtest it we won't be able to be like: "Well this pattern from May, 1 looks a lot like this pattern on May 8th!" Hey, you can't do that! So then what we do is compare the current pattern to similar patterns in the past using this percent change, and, again, this can be done logarithmically, but it might be better that way, the goal here is to keep things as simple as possible. And then what we can do is if when we find similar patterns, we can look at what was the outcome of those similar patterns in the past.
+
+So let's actually code something now. The first thing we need a code is a percent change function. We could do this by hand every time but we're going to be doing a lot of percent change so it would just make sense to go ahead and shorthand this for ourselves, so we'll want to do this.
+
+So we're going to define `percentChange()` and in the parameters we want a start point and a current point, from what to what are we going to do percent change to:
+
+    def percentChange(startPoint, currentPoint):
+        return ((currentPoint - startPoint) / startPoint) * 100
+
+  Percent change is: ((new - the old) / the old) times 100. I see people do a different form of percent change and it really bothers me and there's good reason for it sometimes but not now.
+  
+The next thing that we want to do is actually program a function that is going to use percent change and just go through everything and make all these percent change patterns. That's what we're gonna be doing in the next video so you're welcome for a percentage change and a bunch of talking! Anyway, hopefully that sounds interesting to you guys hope you guys are excitied for the future videos.
+
+As always, thanks for watching!
+
+
+### From pythonprogramming.net tutorial page
+
+Welcome to part 4 of machine learning for forex and stock trading and analysis.
+
+Now that we've seen our data, let's talk about our goals.
+
+Generally, with machine learning, everything boils down to actually: Machine Classification.
+
+With quant analysis, generally the first few things you are taught are "patterns" Head and shoulders, teacup, and whatever else.
+
+So what is the theory behind these patterns? The idea is that the prices of stocks or various forex ratios are a direct reflection of the psychology of the people trading, ie: the traders (either people or computers) are making decisions, based on a bunch of variables. The theory is that, when those same variables present themselves again, we get a repeat of actions that creates a similar "pattern," then the outcome as well is likely to be similar, because the variables are almost the same.
+
+So what we're going to do here is
+
+1. Create a machine learned batch of what will end up being millions of patterns with their results, which can be used to predict future outcomes.
+
+2. Test this.
+
+You may have learned a few simple patterns, but everyone knows these. What if you could know every pattern in history? Pretty hard for you to remember them all, but not too hard for a computer.
+
+Our entire system is really built on the inference of pattern recognition, so if patterns change due to new data, that's really built in and is done by programming that was done before results.
+
+This allows backtesting to actually serve a very truthful and accurate purpose. If a machine learned live algo passes the back test, it is highly likely to continue performing well in the future, not because it passed a back test, but because our hypothesis and entire model passed the backtest... unlike finding the best algo at the time and backtesting for great results.
+
+With that, what we will do is take a range of data in succession, and create a pattern with it. How we're going to do this is going to be with % change.
+
+We want to have the data normalized as best we can, so it can be used no matter what the price was. We're just going to use a succession of % change for it.
+
+To start, we'll do forward percent change, from starting point. This means, the longer the pattern, the more likely the END is to be less similar, but the actual direction of the pattern will be more similar. This can be useful, since some patterns might take more time to react than others, and we want the build up to be most accurate, but we might actually prefer the end to be more accurate in the future, so we could do reverse percent change. We can also do a point-to-point percent change as well. Trust me, when it comes to variables, we're gonna be very busy.
+
+Now what that means is first we just need to store a bunch of patterns, in their percent change format.
+
+Then, what we'll do to compare patterns is how similar the % changes are.
+
+    def percentChange(startPoint,currentPoint):
+        return ((currentPoint-startPoint)/startPoint)*100.00
+
+
+## Lecture 05. Finding Patterns: Machine Learning for Automated Trading in Forex and Stocks Part 5
+
+
 ## Lecture 06
 ## Lecture 07
 ## Lecture 08
