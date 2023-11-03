@@ -333,6 +333,66 @@ Source: [Finding Patterns: Machine Learning for Automated Trading in Forex and S
 
 Tutorial page: [Finding Patterns](https://pythonprogramming.net/finding-forex-algo-patterns/?completed=/percent-change-python/)
 
+Hello and welcome to part 5 of machine learning for the use of algorithmic trading, where we left off from a this percent change function. We haven't actually tested this percent change function. One of the main issues with this is going to be that it's not gonna be willing to work with whole numbers and give us a decent output so for example let me just show you:
+
+    percentChange()
+
+...talking about Python's 2.7 integer division, `import division` or add decimal point...
+... fixing `percentChange()` function with float and adding decimal point...
+
+Now the next thing that we want to do is actually make this pattern finder so what we're gonna call it is actually a `patternFinder()` I know you can see that name coming I try to choose really weird names.
+
+Now the first thing that we need to do is where are we going to look for these patterns. Well probably the best place to look will be in the file so let's just go ahead and: put `date, bid, ask = ...` to global variables.
+
+Also keep in mind now that we've moved this if we decided to manipulate these variables at all down here we would need to `global <variable>`. Just keep it in mind. As long as you don't manipulate the variables themselves it'll be fun.
+
+So, `patternFinder()`. First thing we want to do is let's simplify this, because as you probably starting to see weird. As we go on, there's gonna be a lot of variables here. And as long as we continue on with bid-ask kind of prices, it's going to get really really messy and we might not ever actually finish this series. So the best thing for us to do is to just make it a simple average of the average line. To do that we do: `avgLine = (bid+ask) / 2`.
+
+This is just going to average bid and ask, so to give us perfectly the middle spot of between bid and ask. Now you can see we've thrown away spread and why I just wanted to point it out to you guys initially, because we're not going to be touching spread for quite a while if at all.
+
+Next, we're going to look for patterns in here and then, as we look for all these patterns, the next thing we want to do is: for every pattern we find we want to know what the outcome of that pattern is.
+
+So with that we're gonna to say: `x = len(avgLine)`. After we find that pattern, we're gonna look 20 to 30 patterns into the future, we're gonna look for the range of between 20 and 30 and we're gonna average the outcome, like between 20 and 30 what's the average price. So from there we'll get the average outcome between 20 and 30 and this is the average number in the future that we can kind of hope to achieve.
+
+If it only hits like this number for split second, we won't want to call that the outcome. So, instead, we're gonna take a range of numbers, average them and say: "okay, this is the outcome". Because of that, we're gonna look also 30 digits in the future and we're gonna use `x` as like a counter so I guess before I do what I was going to do I'll show you why.
+
+Next thing I want to do is: `y` is going to be the starting points that we use. So `y=11`. Even though I really think it ought to be `10`, I will just call it `11` just to be safe and just ignore the first point. Next: `while y < x:`.  The reason why we're going to add a while loop is we're going to make it into a counter, every pattern will do plus one and log that pattern, while `y` is greater than `x`. Now you can understand why: because we're going to make this into a counter, eventually, we're gonna hit the length of average line and then when we go to look for what happened in the future, it's not going to be available. That's why we need to throw in a minus 30 here: `x = len(avgLine) - 30`.
+
+Make sure you do that: `x` equals the length of average line minus 30, so it will stop at the minus thirtieth `x` basically. That way we can still look into the future.
+
+In the loop we want to say: `p1 = percentChange(avgLine[y-10], avgLine[y-9])`. Starting point is `avgLine[y-10]`, end point is `avgLine[y-9]`.
+
+So for every point (along this way like `p1` will just be literally point 1 in this pattern), so for every point along the way the starting point will remain the same (as I said we could change this but for now we will not) and so this `y-10` will always be the same. But, we're gonna change the ending part. The easiest way to do this is, since we have 10 points and a lot of this will be the same, we'll just paste. ...copy and paste p1, editing p index and end point in `percentChange()`... Now so that's point 1, 2, 3 etc.
+
+The next thing we want to do is we want to say what is the outcome range.
+
+And that's going to be average line and the range of outcomes is `y+20` all the way to `y+30` so basically the the 10 numbers between, whatever `y` is at the time, plus 20 all the way to y plus 30, so this produces an array of 10 points: `outcomeRange = avgLine[y + 20:y + 30]`
+
+Then what we want to do is what's our `currentPoint = averageLine[y]`. Not really need this in the future but we'll use that for now and just for printing out function.
+
+Now we want to average the outcome of this, so for now we'll just print that out, an we're going to use `lambda` to do this. If you don't quite follow I do have a tutorial on `lambda`. Otherwise, just copy what I do, it's just a really quick way for us to average:
+
+    print(reduce(lambda x, y: x + y, outcomeRange) / len(outcomeRange))
+
+It's basically adds everything together so for every `x` and `y` it's just gonna add them together within `outcomeRange` and then divide it by the length of the `outcomeRange`, otherwise known as average.
+
+Next, print `currentPoint`, little spacer and then print `p1`, `p2`, `p3`, `p4`, `p5`, `p6`, `p7`, `p8`, `p9`, and `p10`. And finally do we have `sleep`? No. So go up to the top and `import time`. If you're gonna copy me: I'm just gonna make something that pauses with `sleep`, so we'll do `time.sleep(whatever)`.
+
+but at the end of this function
+
+This is basically the storage of one pattern. If we leave this like this `y` will always be less than `x` and we will just get a bunch of the same pattern. So what we need to do at the end of this function, and I shall put it before the `sleep`, just put `y += 1`. This just is a shorthand way to add one to the variable `y`.
+
+Let's go ahead and save this and let's run `patternFinder()` and see if everything is worked. It should take a second to load on start because it's loading up `GBPUSD1d.txt` into your RAM and creating these arrays. So that's being loaded into your memory, so every time you load it's going to take some time, and that's why we `global` this variable because otherwise if you put it like, maybe, down here, it would be doing that a lot.
+
+Anyway, more on that later, excites another thing that we'll run into in a little bit, so we want to run is `patternFinder()`, enter. And sure enough, basically, what we've done is
+we've printed the outcome first so the outcome you can actually see the outcome is slightly higher than the current point that we're on. Even though this is just really it's a pattern. In theory this pattern is a pattern of profit for in the tone of... not even a full pip, like a half a pip.
+
+Anyway we can see here: minus a tiny percent, minus a tiny percent, minus, minus, minus... might actually a lot of minus percentage. But anyway in the future we can see that after all of these little minus percentage and if you plot this up, it would make a pattern of some sort. We can see in the future it does produce a half a pip, or a little bit less, but basically you have a pip and so a little bit of money, but, anyway that's one pattern.
+
+Now what we're gonna want to do is begin a whole storage of all of these patterns and then we can start to compare against patterns. Anyway, that's the storage of a single pattern, and in the next video we'll continue building of this.
+
+As always thanks for watching thanks for all the support and subscriptions and until next time!
+
 
 ## Lecture 06
 ## Lecture 07
