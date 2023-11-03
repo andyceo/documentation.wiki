@@ -22,7 +22,7 @@ One, I'm gonna do my best to keep things purposely pretty basic, both mathematic
 
 Two, we're going to be doing most of these things by hand. The idea here is to help you all grow in all of those fields mentioned above. There's plenty of pre-made packages for things like support vector machines and neural networks. The problem here, in my opinion, is this doesn't actually teach you anything and it leaves no room for innovation.
 
-Now, using basic machine learning principles to find the algorithm, that's going to be our first step, and that's usually the step most people finish on whether or not they use machine learning. The next question is **not only to backtest** the algorithm you've found, what's actually gonna end up happening is we're gonna wind up with a quote-unquote "live trading algorithm", which basically means it's going to **change over time**, it will be a **dynamic algorithm**.
+Now, using basic machine learning principles to find the algorithm, that's going to be our first step, and that's usually the step most people finish on whether or not they use machine learning. The next question is **not only to backtest** the algorithm you've found, what's actually going to end up happening is: we're going to wind up with a quote-unquote "live trading algorithm", which basically means it's going to **change over time**, it will be a **dynamic algorithm**.
 
 We're also going to do the next, in my opinion, very important step. That's **the backtest** that method that was **used to find that algorithm**. So what I mean by this is the following. It's with statistical certainty that if you look at a data set that you can find the best fit line, right? That's nothing special. We see this all the time when someone said: "hey look what I found! You know, here's this back tested strategy and it makes X amount of money!" That's no good, right?
 
@@ -34,7 +34,7 @@ What we're going to look for is the zip file. I've got two files located within 
 
 Now back to all the other things that we need. We're going to need a few more things just besides this Forex data, of course. And I also want to stress that even though we are using Forex data, you can do these principles that we're going to go through, can be used obviously for stocks as well. So don't feel like if you're looking to do this with stocks that this isn't going to work out for you.
 
-Now the next most important thing are quite possibly more important than even the tick data is that we go ahead and get `Python` and we're gonna be looking for the `Python 2.7`. So to get `Python` go to `python.org`, then go to download and what you're gonna want to download is not `3.3`, you want `2.7.5` and depending on what operating system you have is gonna be what you download. If you do have a 64-bit operating system I highly suggest that you download the 64-bit version of `Python`. 
+Now the next most important thing are quite possibly more important than even the tick data is that we go ahead and get `Python` and we're going to be looking for the `Python 2.7`. So to get `Python` go to `python.org`, then go to download and what you're want to download is not `3.3`, you want `2.7.5` and depending on what operating system you have is going to be what you download. If you do have a 64-bit operating system I highly suggest that you download the 64-bit version of `Python`. 
 
 Next we have `matplotlib`. It is also... well first you get there with `matplotlib.org` then you will go well it used to be up here but I guess they've moved it on me right here downloads, and then here you get the downloader and again you're gonna want to match the download of what version of `Python` you downloaded or your `Windows`. Again, I recommend 64-bit if you have a 64-bit system on. If you did download a 64-bit `Python` you **must**.
 
@@ -132,11 +132,11 @@ Now we're going to do a function is going to be `graphRawFX()` and under here we
 
 This is going to load up any text file you have. It can also do arrays even though it is called `loadtxt()` and the text we want to load up is going to be `GBPUSD1d.txt`. So if you got those files that I got or you got you can download from `sentdex.com`. If you take the zip, unzip it and there's two there should be two text files in there, one is `GBPUSD` one day and one is `GBPUSD` one month. Make sure both of those text files are in the same directory as this script. So not to folder the both text files. So if you just have the folder it's not going to find it, so you would need to put the folder in front. so just keep that in mind. I'm going to say `unpack=True`, and the delimiter of this file is a comma, and the converters (this is so we can convert a datestamp to plotting dates) and that's going to be the zeroth element, so the first element in there, and so let me just pull up the file real quick. This is our gbp/usd one day text file so you've got the datestamp and then bid-ask and here we can see year and then `05` is the month, `01` is the day and then hours minutes seconds. So we come back over here and our converters is going to be the zeroth element, wow do we want to convert this? use `mdates` and then we're going to use `strpdate2num` so strip date to num, and then in parentheses you give it the format that this is in, and you do it with percent and then a character that denotes whatever that is. So first we'll do `%Y` that's for a full year, then we do `%m%d`, so: month, day in number format; then `%H` for hours, `%M%S`. That's the whole thing. If you've had dashes or something in a date you would also put those in there, but again, we don't really have that it's just a straight stamp. So that's the conversion that we must make.
 
-And come down here.. now the next thing we want to do is plot this: so we're going to define the figure that we're going to plot on and our figsize will be ten by seven:
+And come down here.. now the next thing we want to do is plot this: so we're going to define the figure that we're going to plot on and our `figsize` will be ten by seven:
 
     fig = plt.figure(figsize(10,7))
 
-Next, we're going to do a `ax1` equals `plt.subplot2grid()`, and within here the grid we'll make is just a forty, forty, size we'll start the plot at the zero, zero, rawspan for 40, and colspan also equal forty:
+Next, we're going to do a `ax1` equals `plt.subplot2grid()`, and within here the grid we'll make is just a forty, forty, size we'll start the plot at the zero, zero, `rawspan` for 40, and `colspan` also equal forty:
 
     ax1 = plt.subplot2grid((40, 40), (0, 0), rowspan=40, colspan=40)
 
@@ -204,9 +204,9 @@ So now let's just see where we are real quick and make sure we didn't do anythin
 
     plt.subplots_adjust(bottom=.23)
 
-Again, that's another thing that's covered pretty well in that other video so it's pretty much all of this stuff so if you want to know more about formatting charts, you can check that out. But again, that's not really the focus of this tutorial since I've already covered it, so I don't want to cover the same stuff especially for the people who have already watched those other videos.
+Again, that's another thing that's covered pretty well in that other video. It's pretty much all of this stuff. If you want to know more about formatting charts, you can check that out. But again, that's not really the focus of this tutorial since I've already covered it, so I don't want to cover the same stuff especially for the people who have already watched those other videos.
 
-So the last thing I really want to do is show you guys a representation of that spread and so if you did watch the other video, it'll be a lot like how we did volume, right? So what we're gonna do is we're gonna say:
+So the last thing I really want to do is show you guys a representation of that spread and so if you did watch the other video, it'll be a lot like how we did volume, right? So what we're going to do is we're gonna say:
 
     ax1_2 = ax1.twinx()
     ax1_2.fill_between(date, 0, (ask-bid), facecolor='g', alpha=.3)
@@ -220,7 +220,7 @@ Then we'll just give it a face color of green and an alpha of `0.3`. And that sh
 
 Obviously if you're not totally new to Python to run the function. You gotta type in you know `graphRawFX()` and enter.
 
-Anyways now you can actually see this down here is the spread size basically so you can see some cool stuff with that spread size but anyway just something I wanted to show you guys since we did have bid ask tick data here that you can do with that data.
+You can actually see this down here is the spread size basically. You can see some cool stuff with that spread size. Anyway, just something I wanted to show you guys since we did have bid-ask tick data here that you can do with that data.
 
 So anyway we're going to close out of this out. That's going to conclude the third video in the machine learning for Forex and stock trading.
 
@@ -249,7 +249,7 @@ Well, the idea is that prices of stocks or forex ratios are a direct reflection 
 
 So our whole system here is really built on the inference of pattern recognition, not the algorithms itself, so if patterns changed in new data, that's actually already built in and is done by programming, that's done before we've even seen the results. This allows researchers to actually get the best of both worlds, while avoiding some of the pitfalls of data snooping.
 
-So what this is gonna let us do is it allows backtesting to actually serve a really truthful and accurate purpose. If our machine learned live algorithm passes the backtest in every sense of the word: using historical data and only using historical patterns is it still accurate as we move forward? 
+So what this is going to let us do is it allows backtesting to actually serve a really truthful and accurate purpose. If our machine learned live algorithm passes the backtest in every sense of the word: using historical data and only using historical patterns is it still accurate as we move forward? 
 
 If the answer to that is actually "yes", then it's highly likely to continue performing well in the future as well, because it's actually the machine learned patterns that are paying out, not the exact pattern as it were profitable at the time. So really it's confirming **the hypothesis**. We have an actual reason why we think this might work: we're going to put it in action and if it does confirm, that it actually confirms the hypothesis.
 
@@ -261,19 +261,19 @@ Most people aren't going to have bid-ask tick data, they're going to have more l
 
 And again, it's not data snooping, it's just built in the machine, there's no new programming that will take effect, it will just continue and continuously not only find the best patterns, but it will find the best lengths of pattern to care about, how long of a timeframe do we care and how similar will we require these patterns.
 
-Not in this video, otherwise we would literally not do anything in this video, probably a few more videos away we'll get it in a little bit more detail about why that matters and why we want to find out how close. Wouldn't we want like a 100% match of patterns and all this stuff. And no the answer really is quite firmly "no".
+Not in this video, otherwise we would literally not do anything in this video, probably a few more videos away we'll get it in a little bit more detail about why that matters and why we want to find out how close. Wouldn't we want like a 100% match of patterns and all this stuff? And, no, the answer really is quite firmly "no".
 
-We going to take this range of data in succession and create a pattern with it, and the way that we're going to do it is with **percent change**. We want to normalize the data as best as we can, so that we can use it everywhere, even if the price has changed that pattern. So if you just had a pattern of let's say $100, on $1, on $3, on $2 that pattern if you required it to be like that: when it matched the, $10 and $10 and twenty cents or whatever that pattern once I just said, it wouldn't match even though it graphically it would be identical.
+We're going to take this range of data in succession and create a pattern with it, and the way that we're going to do it is with **percent change**. We want to normalize the data as best as we can, so that we can use it everywhere, even if the price has changed that pattern. So if you just had a pattern of let's say $100, on $1, on $3, on $2 that pattern if you required it to be like that: when it matched the $10 and $10 and twenty cents or whatever that pattern once I just said, it wouldn't match even though it graphically it would be identical.
 
 So we want to normalize that data. The preferred method properly normalize data is to do it logarithmically, but what we're going to do is to use percent changes to keep it as simple as possible. And the next thing to consider is how we're going to do this percent change now? The way that we're going to do it is a **forward percent change** from starting point. This means the longer that the pattern is, the more likely **the end** is to be **less similar** than the **beginning**, but the actual direction in movements of the pattern will be very similar. So this can be useful since some patterns might take more time to react to a movement than others and we want to build up, in my opinion, to be most accurate. 
 
 But what we actually want is for the end to predict the future, and so if you wanted the end to be more accurate you would do a **reverse percent change**. So from the last point, what is the percent change the point #9 to point #8, 7, 6 point, whatever. Or you could do a point to point percent change and really make some stuff pretty stringent. If you do point to point percent change you run the risk of that pattern doing some pretty wild, like it can be very different visually even though you might not think, so it can wind up going in a completely different direction. So I don't think we want to do that.
 
-Now, anyway, like I said before, all this stuff can be changed there's already a lot of variables and trust me, when it comes to variables we're going to be very very busy. Some of them, luckily, can be machine learned very easily, the other ones can be machine learned very difficult.
+Now, anyway, like I said before, all this stuff can be changed there's already a lot of variables and trust me, when it comes to variables we're going to be very, very busy. Some of them, luckily, can be machine learned very easily, the other ones can be machine learned very difficult.
 
 Forward starting point: this means that first we need to store a bunch of patterns in the percent change format. In reality and in our backtest, that will actually mimic this, your patterns can only obviously come from the past, so when we do backtest it we won't be able to be like: "Well this pattern from May, 1 looks a lot like this pattern on May 8th!" Hey, you can't do that! So then what we do is compare the current pattern to similar patterns in the past using this percent change, and, again, this can be done logarithmically, but it might be better that way, the goal here is to keep things as simple as possible. And then what we can do is if when we find similar patterns, we can look at what was the outcome of those similar patterns in the past.
 
-So let's actually code something now. The first thing we need a code is a percent change function. We could do this by hand every time but we're going to be doing a lot of percent change so it would just make sense to go ahead and shorthand this for ourselves, so we'll want to do this.
+So let's actually code something now. The first thing we need a code is a percent change function. We could do this by hand every time, but we're going to be doing a lot of percent change, so it would just make sense to go ahead and shorthand this for ourselves, so we'll want to do this.
 
 So we're going to define `percentChange()` and in the parameters we want a start point and a current point, from what to what are we going to do percent change to:
 
@@ -282,7 +282,7 @@ So we're going to define `percentChange()` and in the parameters we want a start
 
   Percent change is: ((new - the old) / the old) times 100. I see people do a different form of percent change and it really bothers me and there's good reason for it sometimes but not now.
   
-The next thing that we want to do is actually program a function that is going to use percent change and just go through everything and make all these percent change patterns. That's what we're gonna be doing in the next video so you're welcome for a percentage change and a bunch of talking! Anyway, hopefully that sounds interesting to you guys hope you guys are excitied for the future videos.
+The next thing that we want to do is actually program a function that is going to use percent change and just go through everything and make all these percent change patterns. That's what we're going to be doing in the next video so you're welcome for a percentage change and a bunch of talking! Anyway, hopefully that sounds interesting to you guys hope you guys are excited for the future videos.
 
 As always, thanks for watching!
 
@@ -315,7 +315,7 @@ With that, what we will do is take a range of data in succession, and create a p
 
 We want to have the data normalized as best we can, so it can be used no matter what the price was. We're just going to use a succession of % change for it.
 
-To start, we'll do forward percent change, from starting point. This means, the longer the pattern, the more likely the END is to be less similar, but the actual direction of the pattern will be more similar. This can be useful, since some patterns might take more time to react than others, and we want the build up to be most accurate, but we might actually prefer the end to be more accurate in the future, so we could do reverse percent change. We can also do a point-to-point percent change as well. Trust me, when it comes to variables, we're gonna be very busy.
+To start, we'll do forward percent change, from starting point. This means, the longer the pattern, the more likely the END is to be less similar, but the actual direction of the pattern will be more similar. This can be useful, since some patterns might take more time to react than others, and we want the build up to be most accurate, but we might actually prefer the end to be more accurate in the future, so we could do reverse percent change. We can also do a point-to-point percent change as well. Trust me, when it comes to variables, we're going to be very busy.
 
 Now what that means is first we just need to store a bunch of patterns, in their percent change format.
 
@@ -326,6 +326,12 @@ Then, what we'll do to compare patterns is how similar the % changes are.
 
 
 ## Lecture 05. Finding Patterns: Machine Learning for Automated Trading in Forex and Stocks Part 5
+
+This video has us beginning to build our comparison ability, which will be used in pattern recognition. This part could be done in a logarithmic fashion, but we're going to try to keep things as simple as possible!
+
+Source: [Finding Patterns: Machine Learning for Automated Trading in Forex and Stocks Part 5](https://www.youtube.com/watch?v=Yf-P9w36Q1s&list=PLQVvvaa0QuDe6ZBtkCNWNUbdaBo2vA4RO&index=5)
+
+Tutorial page: [Finding Patterns](https://pythonprogramming.net/finding-forex-algo-patterns/?completed=/percent-change-python/)
 
 
 ## Lecture 06
