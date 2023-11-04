@@ -434,21 +434,45 @@ Conclude this video on the pattern storage function here. In the next video what
 As always, thanks for watching, thanks for the support, the subscriptions and until next!
 
 
-### From youtube comments
+### Useful From Youtube Comments
 
-**Question**: I have a question that I must have missed watching the videos. On line outcomeRange = avgLine[y+20:y+30], why did you choose 20 and 30. Our first pattern is avgline[1:10], and the performance or avgOutcome is the percent change of our currentPoint or avgLine[10] to the average of avgLine[30:40].  Why do we compare so far into the future?  Or why wouldnt we check for percentage change of the next 10 elements?
-**Answers**: You're free to choose what you want. The reason I chose it:  It's y, which is the last point, plus 20 points out, to 30 points out. Then we average this to find the average "outcome" price. The idea to compare it to the average of where price ended up after our pattern, in a time frame where a trade could plausibly be executed. It's possible somewhere along the lines I chose bad numbers. I literally programmed this series as I went, which is discussed in the end a bit more in detail. Feel free to change things as you see fit, there are a lot of variables to play with in this series, and I just arbitrarily picked values. Hope that helps.
-
-**Question**: So length of the pattern and how far in the future can be adjusted to find the best possible combination.  Thanks a lot, it is a great tutorial.
-**Answer**: To name a few, yep. In the end quite a few of the variables are discussed. Glad you are enjoying the tutorial! Was a lot of fun making it and worked out better than expected.
-
-Authors' CPU is i7 3930k.
-
-**Question**: Is the stored patterns same as features in ML jargon?
-**Answer**: The stored patterns are more like featuresets, and each % change is a feature.
+- **Question**: I have a question that I must have missed watching the videos. On line outcomeRange = avgLine[y+20:y+30], why did you choose 20 and 30. Our first pattern is avgline[1:10], and the performance or avgOutcome is the percent change of our currentPoint or avgLine[10] to the average of avgLine[30:40].  Why do we compare so far into the future?  Or why wouldnt we check for percentage change of the next 10 elements?
+  - **Answers**: You're free to choose what you want. The reason I chose it:  It's y, which is the last point, plus 20 points out, to 30 points out. Then we average this to find the average "outcome" price. The idea to compare it to the average of where price ended up after our pattern, in a time frame where a trade could plausibly be executed. It's possible somewhere along the lines I chose bad numbers. I literally programmed this series as I went, which is discussed in the end a bit more in detail. Feel free to change things as you see fit, there are a lot of variables to play with in this series, and I just arbitrarily picked values. Hope that helps.
+- **Question**: So length of the pattern and how far in the future can be adjusted to find the best possible combination.  Thanks a lot, it is a great tutorial.
+  - **Answer**: To name a few, yep. In the end quite a few of the variables are discussed. Glad you are enjoying the tutorial! Was a lot of fun making it and worked out better than expected.
+- Authors' CPU is i7 3930k.
+- **Question**: Is the stored patterns same as features in ML jargon?
+  - **Answer**: The stored patterns are more like featuresets, and each % change is a feature.
 
 
-## Lecture 07
+## Lecture 07. Current Pattern: Machine Learning for Algorithmic Trading in Forex and Stocks
+
+In this video, we are are locating the latest pattern, in order to compare it to the previous ones for pattern recognition.
+
+Source: [Current Pattern: Machine Learning for Algorithmic Trading in Forex and Stocks](https://www.youtube.com/watch?v=Js_7NsZCmAQ&list=PLQVvvaa0QuDe6ZBtkCNWNUbdaBo2vA4RO&index=7)
+
+Tutorial page: [Current Pattern](https://pythonprogramming.net/recognizing-current-pattern/?completed=/storing-found-patterns/)
+
+Hello and welcome to these seventh video in the tutorial series of machine learning for use with stocks and Forex algo trading! We were storing a whole bunch of patterns into an array and basically into memory and now we actually begin the pattern recognition part of this, basically, what is our current pattern that we have right now.
+
+Make another function `def patternRecognition()`. Here we're going to make an empty array `patForRec = []`, which basically stands for "pattern for recognition". What is the pattern in question?. For this, make a bunch of variables and it's going to be `cp` for current pattern, `cp1 = percentChange(avgLine[-11], avgLine[-10])` for current pattern for 1, basically. Again we use our percent change calculation, which this rely on the average line. To determine our current position within the pattern, we can use negative indexing. By using `-1`, we refer to the last element in the array. Similarly, if we used `-11`, it would point to the tenth-to-last element. So, our starting point is `-11`, and the current point is `-10`. For others `cps`, we copy and change that string like: `cp2 = percentChange(avgLine[-11], avgLine[-9])`, etc. The percent change will be calculated from a specific point, following a kind of backward format here. Starting from this point `-11`, the values are as follows: 1, 2, 3, 4, 5, 6, 7, and so on. The percent change will be determined using the same format as our pattern storage. Now, store this so `patForRec.append(cp1)` and copy-paste with changes. Better way to do this with a for loop or a while loop but again we're trying to keep this pretty simple.
+
+Just to make sure we did everything right do. `print(patForRec)`. Save that and run this pattern recognition function. `avgLine` is not defined. Move avgLine from `patternStorage()` to global.
+
+This is our current pattern in question. In the next video, our focus will be on comparing this pattern with previous ones stored in our memory. Stay tuned for that!
+
+As always thanks for watching!
+
+
+### Useful From Youtube Comments
+
+- **sentdex comment**: Personally, I am more of a fundamental investor myself. I just enjoy programming and machine learning. This whole series here doesn't use sentiment analysis at all. For my website, that is pure sentiment, and that is my main focus in business. As for books, I don't know. Quant traders are an elusive bunch. The ones that make money don't talk much about how they do it. The way I personally learn is to be like a sponge and absorb all i can, mostly from online documents. Best wishes!
+- **Question**: why did we subtracted 30? in this code  `x = len(avgLine)-30`
+  - **Answer**: For a given current point `y`, he want to use the pattern of 10 previous points (from `y-9` to `y`) to predict the future outcomes (point `y+20` to `y+30`). He use `x = len(avgLine)-30` so that the while loop does not go over the total length of the data.
+- **Question**: why we have taken y=11 is it fixed?
+  - **Answer**: Since he consider the pattern of 10 previous points of a given current point, he picked the starting y=11 so that it has exactly 10 previous points
+
+
 ## Lecture 08
 ## Lecture 09
 ## Lecture 10
