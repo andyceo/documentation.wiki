@@ -473,7 +473,19 @@ As always thanks for watching!
   - **Answer**: Since he consider the pattern of 10 previous points of a given current point, he picked the starting y=11 so that it has exactly 10 previous points
 
 
-## Lecture 08
+## Lecture 08. Predicting outcomes with Pattern Recognition: Machine Learning for Algorithmic Trading p. 8
+
+Using previous pattern outcomes to help us begin to predict future outcomes.
+
+Source: [Predicting outcomes with Pattern Recognition: Machine Learning for Algorithmic Trading p. 8](https://www.youtube.com/watch?v=RCdTVy1xcek&list=PLQVvvaa0QuDe6ZBtkCNWNUbdaBo2vA4RO&index=8)
+
+Tutorial page: [Predicting outcomes](https://pythonprogramming.net/predicting-outcomes-of-patterns/?completed=/recognizing-current-pattern/)
+
+Hello and welcome to... **NO SUBTITLES**
+
+Totally dedicated to compare patterns. All the good things are simple: for the pattern of fixed length, we do percentChange() for every nth element and get the `abs()` of it, so no matter we compare `currentPattern` vs `knownPattern` or vice versa. Then, do the avg for all the points similarity and that's it.
+
+
 ## Lecture 09
 ## Lecture 10
 ## Lecture 11
