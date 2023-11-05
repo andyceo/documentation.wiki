@@ -486,8 +486,96 @@ Hello and welcome to... **NO SUBTITLES**
 Totally dedicated to compare patterns. All the good things are simple: for the pattern of fixed length, we do percentChange() for every nth element and get the `abs()` of it, so no matter we compare `currentPattern` vs `knownPattern` or vice versa. Then, do the avg for all the points similarity and that's it.
 
 
-## Lecture 09
-## Lecture 10
+## Lecture 09. Pattern Recognition: Machine Learning for Algorithmic Trading Part 9
+
+Source: [Pattern Recognition: Machine Learning for Algorithmic Trading Part 9](https://www.youtube.com/watch?v=w04WKecd2hc&list=PLQVvvaa0QuDe6ZBtkCNWNUbdaBo2vA4RO&index=9)
+
+Tutorial page: [More predicting](https://pythonprogramming.net/more-predicting-outcomes/?completed=/predicting-outcomes-of-patterns/)
+
+Welcome to the 9th edition of our machine learning course on pattern recognition for algorithmic trading in stocks and Forex. Upon analyzing the most recent pattern, we have determined that its the most likely outcome is a drop. As we look through the patterns we could tell that they were at least somewhat similar just by looking at the numbers. By visually examining the patterns, we can observe that they are somewhat similar, which is evident from the numerical data. 
+
+First, obviously, we're going to plot them up with `matplotlib` here. We have 10 digits basically (pattern consists of 10 points), so `x` axis or `x` variable will always be just 1..10: `xp = [1,2,3,4,5,6,7,8,9,10]` (do it right after we print out the predicted outcome). Next thing we want to have is a figure and so we'll just say: `fig=plt.figure()`. This is just kind of makes up a figure for `matplotlib` to plot upon. Next, plot the pattern given for recognition: `plt.plot(xp, patForRec)`. Next, plot the matched pattern: `plt.plot(xp, eachPattern)`. That's it for plotting basically, the only thing we need to do is bring it up with `plt.show()`. Save that and run this.
+
+We can see very similar lines, close the chart out, this it brings up another chart and this will bring up to the point I mentioned earlier how the beginning is more likely to be more similar than the end. On the chart we can see the result of these lines is slightly different. This line could in theory come back up and further match this but it hasn't more just comparing this pattern. So anyways that one wasn't too sexy, but the next one chart show patterns very close, especially on the end. And continue keeping track of your outcomes and patterns. Now you can display them visually.  There's none matched pattertns with above or equal 80% similarity, we can see where the threshold was somewhere between 70 and 80.
+
+So that's going to conclude the ninth video. In the next and tenth video what we're going to be doing is actually lengthening this pattern. Obviously really like the ten plots is just a bit too short for a pattern. Obviously it depends on your timeframe, our timeframe is very, very zoomed in it's a high granularity and so it might make sense to look at longer term patterns or at least a bit longer of a pattern. Instead of 10 points to consider let's consider 30 points and do the same thing that we've done and plot that up. Example of one with 30 points: as you can see it's a similar line a lot more variables in the line and then there's an end divergence here which again is fairly likely using the method that we're doing.
+
+As always, thanks for watching, thanks for all the support, the subscriptions and until next!
+
+
+### Useful From Youtube Comments
+
+- Hi nice videos :) quick Q when you plot the graphs we see the start is more similar than the ends? (you mention divergence etc)  I see why your program does it this way. Would it not be better to look up and compare your patterns in reverse ? so the endings (points on right) are the most similar ? I think the last points are more relevant than the older ones (on left) NO!! ?  please explain why you do it this way.
+
+- **Question**: is the y-axis pips and the x-axis the amount of points we are looking at? also, does the graph show us that once a pattern is found, GBPUSD usually turns down (declines)
+  - **Answer**: The x axis is the plot # in the pattern, the y axis marks % change, not pips.
+
+
+## Lecture 10. Increasing Pattern Complexity: Machine Learning for Algorithmic Trading in Forex and Stocks
+
+In this tutorial, we increase the pattern complexity, ie: increase the pattern length for pattern recognition.
+
+Source: [Increasing Pattern Complexity: Machine Learning for Algorithmic Trading in Forex and Stocks](https://www.youtube.com/watch?v=LOyWJnFJEDY&list=PLQVvvaa0QuDe6ZBtkCNWNUbdaBo2vA4RO&index=10)
+
+Tutorial page: [Increasing pattern complexity](https://pythonprogramming.net/increasing-pattern-complexity/?completed=/more-predicting-outcomes/)
+
+Hello and welcome to the 10th machine learning for use of Forex and stock algo trading automated trading or just plain analysis or just learning to do machine learning! We were plotting up our similar patterns on a `matplotlib` so we can see them visually, and we said that we wanted to extend our pattern lengths that we're going to look for, and we're going to be looking for a **bunch of patterns**, not just on the **end patterns**, eventually, we do need to backtest this. 
+
+First, change a couple things here in our `percentChange()` of formula. It's possible to arrive at a zero percent change, then to calculate the percent change from zero to a point will be problematic for us if that occurs, as we not only expand the length of our pattern, but also we're going to run through all of the patterns. The chances of us hitting something like that is actually pretty likely. 
+
+Normally we don't really care if the `percentageChange()` was zero. What we do care is when we do a `percentageChange()` of a `percentageChange()` that yielded a zero that's going to be very hurtful to us so we never want to throw with zero percent change we need something. We're just going to return `0.0000000001`, basically zero but we can actually work with this number. So let us solve a few of our issues. Obviously this is not a perfect math but that is the best way to handle a negative infinity when the percentage change of a percentage change of zero comes into question.
+
+...fixing `patternStorage()` to work with 30 points instead of 10 points...
+
+...fixing `currentPattern()` to work with 30 points instead of 10 points...
+
+...fixing `patternRecognition()` to work with 30 points instead of 10 points...
+
+
+Since we've made the pattern much longer how sim of 70 across one pattern is basically probably not going to happen, very unlikely, that to hit that let's just drop this to 40 just for ease of actually finding a pattern before we start building the backtest, so 40.
+
+Let's go ahead and save this and run and see what the heck we get. Probably you see that our old pattern is right here as well just in case you don't notice.
+
+Conclude this video. In the next video we're going to begin building up our actual backtesting, or running through old data. We were only comparing that most recent plot as being as if the last plot in our data set. However, if we want to back test data, we can do that as well starting at the first plot and then running through each plot as if we were comparing or running through future data. So as we continue getting more plots we're comparing to only the previous plots not the future plots. {maybe plot==point}
+
+So that's what we're going to do in the next videos is actually run through the dataset as if it was reality and start building, saving up that each new pattern it finds, and seeing how long it takes to do this (and you'll see that initially it's very quick), and as we continue getting more and more data and more and more patterns stored the memory, that's when we start actually being taxed or RAM starts to get taxed as that array grows. But anyway, that's what we're gonna start doing the next video is beginning to build the back tester. And really it's quite call it **backtester**, we're testing against old data, but it's actually better than a backtester. It's really like backtesting the forward test or something I don't know. Anyway that's what we're going to be doing in the next video.
+
+As always, thanks for watching, thanks for the support, for the subscriptions and until next time!
+
+
+### Useful From Youtube Comments
+
+- **Question**: Hi and thanks for the tutorial series, great work! Based on the code I've seen so far I assume this would be the correct way to define x and outcome_range: #assume pattern_size to be 10 or 30 min_peek = 20 x = len(avg_line) - (min_peek + pattern_size) outcome_range = avg_line[y + min_peek:y + min_peek + pattern_size] Would this be correct?
+
+- **Question**: I'd like to point out that since you are not changing the outcome range, the value of x should remain the same. So, it should still be "x = len(avgLine)-30".
+
+- **Question**: Hmmmm i dunno about returning that percentChange as `0.000000001`. I think It would be more accurate to just change the startPoint to the closest to 0 value before dividing by it, i'm trying sth like this: stPoint = startPoint if startPoint != 0 else 0.00000000000000000001. Cause with this percentChange formula of ours, the currentPoint can be 0, and it would yield more accurate results, if it would stay 0. What you guyz think?
+
+- **Question** Hmmm and i think the simularity is not done entirely correctly. If we think about it conceptually 100% - would mean that the numbers are completely the same, where 0% would mean that the numbers are completely different. Now doing 100.00 - {the percentChange} is inaccurate similarity check, cause the percentChange might be more than 100% so then the similarity would be a minus, which conceptually means wat? Its SUPER different? :D . I think the more proper way would be: instead of substracting just from a hundred we should substract from the percentChange of the lowest point and the highest point(in the patternArray , and maybe in the patternArray and the current array?), cause conceptually in the array those would be the actually completely different values. And then in the  if 'howSim > ' we would not be checking by a constant number, but by the actual percentage of the completely different value percentChange(the min max points percentChange) like `howSim > minMaxPercChange*0.7`. Wat you guyz think?
+
+- **Question** yikes! p19,p20,p21,p22..... you do a lot with sliding windows over sequences so far...perhaps having a static "window_size" var somewhere and relying on something like:
+
+		def window(seq, n=2):
+		"""Returns a sliding window (of width n) over data from the iterable.
+
+		s -> (s0,s1,...s[n-1]), (s1,s2,...,sn), ...
+		"""
+		it = iter(seq)
+		result = tuple(islice(it, n))
+		if len(result) == n:
+			yield result
+		for elem in it:
+			result = result[1:] + (elem,)
+			yield result
+
+    to yield sliding windows of the iterable. then building/storing/analyzing/comparing your patterns with something like:
+
+       for i, (w, avg) in enumerate(zip(window(self.avg_line, n=self.window_size), self.avg_line)):
+           # XXX
+
+    Either way, awesome series! I'm having a lot of fun going through it.
+
+
 ## Lecture 11
 ## Lecture 12
 ## Lecture 13
