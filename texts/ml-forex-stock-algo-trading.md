@@ -576,7 +576,45 @@ As always, thanks for watching, thanks for the support, for the subscriptions an
     Either way, awesome series! I'm having a lot of fun going through it.
 
 
-## Lecture 11
+## Lecture 11. Pattern Recognition and Outcome: Machine Learning for Algorithmic Trading in Forex and Stocks
+
+Here, we are beginning to compile the past historical patterns that we are comparing to, and taking their eventual outcome for use in future predictions.
+
+Source: [Pattern Recognition and Outcome: Machine Learning for Algorithmic Trading in Forex and Stocks](https://www.youtube.com/watch?v=2VVKW5uhZUM&list=PLQVvvaa0QuDe6ZBtkCNWNUbdaBo2vA4RO&index=11)
+
+Tutorial page: [More on Patterns](https://pythonprogramming.net/more-on-patterns-hft-forex/?completed=/increasing-pattern-complexity/)
+
+Hello and welcome to the 11th machine learning pattern recognition for use with algorithmic automatic trading and with Stocks and Forex! We were just basically looking at the most recent pattern in our data and looking at all the previous patterns in the data and showing the similarity and predicting the outcome. Now that we've done this right, clearly at least visually looking at our pattern recognition, it works pretty well, I mean it's not the best but it works. So we know the pattern recognition works, so we're done. Now we want to know or at least begin to figure out does this even matter. Now we need to go back in time and act as if we were running this in reality. The way that we're going to do this and really recognize new patterns and then see if that actually works. 
+
+...cut global patern variables and go down of the script and paste them here...
+
+Basically we want to run through this data as if it was new data so we don't want to load all of the data at the same time. Each time we want to add one plot to the data and then run through and be like: "ok did we know any similar patterns to this current most recent quote-unquote pattern" and go from there. We do this with `while` loop. Then couple of things that we need to do: `dataLength = int(bid.shape[0])` - we need to know where should
+the while loop stop. The way we can do this is with `bid.shape[0]` (so don't forget bid is just part of this numpy array that's defined earlier), because you can not do `len(numpy_array)`. It returns a finicky funky number and convert it back to integer.
+
+Next, where do we want to start. First of all if you started at point number one, there would be no previous data and no way to make a pattern on that data. So since we start at 30 really we **must** start at 30, but we're probably not going to find it well, we won't find any similar parents because won't have anything to consider. So say `toWhat = 100`: to what point from the begining we are going to consider.
+
+we'll make a while loop here: `while toWhat < dataLength:` and basically run the whole program in loop. Create empty arrays inside loop: `patternAr = []`, `performanceAr = []`, `patForRec = []`. Obviously it makes them empty right now but then it starts storing the patterns. Each time we add one data point it clears the patterns and redoes them with `patternStorage(); currentPattern(), patternRecogntion()`.
+
+Efficiency wise bad idea that's going to be very hard on our processing, especially as
+data length gets longer. You can work around that. That can be fixed very easily. But for the simplicity, and also I don't mean to spoofing everybody this epic machine learning application, either. I'm just trying to teach you machine learning. I'm just pointing that out as well that is going to be a problem area as you start to expand and learn more patterns, but it doesn't have to be a problem, so keep that in mind.
+
+Add `toWhat += 1` to make loop not to run infinitely. If it finds any similarities (we have `howSim>=40`), if anything is found it will plot it up.
+
+Next, make this application stoppable otherwise it will never stop and just continue running through: `moveOn = input('press ENTER to continue...')`. Save that and let's run.
+
+Just literally hit and hold enter until we find a pattern. It might take a little bit to find its first pattern. Found a pattern similar plots it up for us. Close out of this hit enter again wait till we find another pattern. Sometimes (especially as you get deeper) obviously a very similar pattern plus one point is going to be fairly similar, so once you find a similar one, chances to find a bunch of them. 
+
+Now that brings up a point is it brought up a bunch of similar patterns for that exact one pattern. Why we plot them on a different chart? Makes kind of nonsense, so in the next video we show, how to plot them all up on the exact same graph so we can view it all, all the same charts visually.
+
+That way as we build this backtesting we can see visually how it is, and then we can take it one step further, and plot that. Don't forget we have a predicted outcome a percent change so we can plot that percent change. As you can see like here, I found it pretty good positive outcome for that pattern. So with this pattern that we found the predicted outcome is positive. We literally plot those predicted outcomes as well. Since we do know what the future outcome was both on those patterns and also in reality, we can plot that and then we can find out. We can go to the next bit of data and not really the next range of data and we can find out: were we wrong or were we right. 
+
+So that's what we're going to continue working towards and getting closer and closer to finding out whether or not this is even of any use **at all**. But no matter. What you've actually learned is **pattern recognition**. As we continue we'll be able to find out how useful this is, and then also we're going to start getting pretty deep into some questions of variables and stuff to look forward to.
+
+As always, thanks for watching thank you for your support, subscriptions and until next time!
+
+From YuoTube comments: _this seems more like a pattern fitting method rather then machine learning_.
+
+
 ## Lecture 12
 ## Lecture 13
 ## Lecture 14
