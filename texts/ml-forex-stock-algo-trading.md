@@ -776,5 +776,23 @@ As always, thanks for watching, thanks for your support, your subscriptions and 
 - **Question**: Harrison, please help my understanding. Where you check if predictions were good and color code red or green in following line:  `if performanceAr[futurePoints] > patForRec[29]:` ok, my thinking is `patForRec[29]` is basically the most current return over last 30 intervals and `performanceAr[futurePoints]` is a return over `avgLine[y+20:y+30]`  (some 10 intervals) . Why compare these two returns to each other. I'm thinking we want to know if certain pattern leads to returns, but it looks like you check if last 30 intervals of data set has better returns than some other interval in data set.  please help my understanding. Thanks!!
 
 
-## Lecture 15
+## Lecture 15. Predicitions From Patterns: Machine Learning and Pattern Recognition for Forex and Stock Trading
+
+This video covers the basics of making future price predictions based on the outcomes of the previous patterns.
+
+Source: [Predicitions From Patterns: Machine Learning and Pattern Recognition for Forex and Stock Trading](https://www.youtube.com/watch?v=k8pZWl1sCBY&list=PLQVvvaa0QuDe6ZBtkCNWNUbdaBo2vA4RO&index=15)
+
+Tutorial page: [Predicting from patterns](https://pythonprogramming.net/predicting-from-patterns/?completed=/past-pattern-outcomes-predictions/)
+
+Hello everybody and welcome to part 15 of machine learning and pattern recognition for the use with stocks forex automated trading algorithm! Where we left off? We were playing a chart and it gave all the predictions basically in the form of red or green and also where they were on the chart and now the next thing that we would like to do is let's actually plot out the actual outcome, because we are going back in data we do have the information to tell us what the true outcome was.
+
+First, create `allData = ((bid+ask)/2)` (it is `allData` as we want to look into the future) in main section. Then, go right before we start plotting the other stuff and add `realOutcomeRange = allData[toWhat+20:toWhat+30]`. Next, reduce it, in other words, average it: `realAvgOutcome = reduce(lambda x, y: x + y, realOutcomeRange) / len(realOutcomeRange)` (note that it calculated exactly as in `patternStorage`). Then, do `realMovement = percentChange(allData[toWhat], realAvgOutcome)`, we wanted a percent change, since our graph is a percent change chart but it's a percent change of something of the last point so just keep that in your mind. Them, plot that real movement: `plt.scatter(40, realMovement, c='#54fff7',s=25)`. As it not on top of everything else, we're going to put this at an `x` of 40. Again, just like the other video, this isn't drawn to scale now, because, like the actual patterns themselves are being drawn to scale, but as far as like the predicted outcome and the future outcome the real outcome and all this stuff that we're going to plot, it shouldn't matter to you but just in case someone is like "hey what?". I just don't want to distort the chart there's no reason to put it out that far, because it's just strictly visual representation and it's like a prediction kind of stuff. So, `x` is 40, `y` is `realMovement`, color to the same color as that line (that makes sense, where is the actual ending of this line?), `sighs` is 25, really big dot of 25. Save that, run that.
+
+This is a pretty ugly chart...[talking about charts, first time charts are differ]
+
+Now, let's proceed to count these dots. Our objective is to determine the accuracy of the prediction. To achieve this, we will calculate the average intensity by considering both the most intense drop and the most intense rise. This will provide us with a realistic perspective. To simplify the analysis, we will compare the ratio between the red (fall) and green (rise) dots. This will serve as the basis for our prediction. In the next video, we will plot a prediction dot to help us make a decision on whether to proceed with creating a full back tester or not. Anyways that's going to conclude video 15.
+
+As always, thanks for watching, thanks for the support, the subscriptions and until next time!
+
+
 ## Lecture 16
