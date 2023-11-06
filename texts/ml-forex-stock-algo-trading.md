@@ -53,7 +53,7 @@ So that's going to conclude the introduction to what we're going to be getting i
 
 @TODO: read youtube comments for that video. All others comments are read already.
 
-### From pythonprogramming.net tutorial start page
+### From tutorial page
 
 Machine learning in any form, including pattern recognition, has of course many uses from voice and facial recognition to medical research. In this case, our question is whether or not we can use pattern recognition to reference previous situations that were similar in pattern. If we can do that, can we then make trades based on what we know happened with those patterns in the past and actually make a profit?
 
@@ -288,7 +288,7 @@ The next thing that we want to do is actually program a function that is going t
 As always, thanks for watching!
 
 
-### From pythonprogramming.net tutorial page
+### From tutorial page
 
 Welcome to part 4 of machine learning for forex and stock trading and analysis.
 
@@ -638,7 +638,111 @@ So you recall the first one, here's the second one. Now, that we've required not
 As always, thanks for watching, thanks for your support, your subscriptions, until next time!
 
 
-## Lecture 13
+## Lecture 13. Variables in Pattern Recognition: Machine Learning for Algorithmic Trading in Forex and Stocks p. 13
+
+This video discusses the already many variables that need to be considered in our pattern recognition and how we use it.
+
+Source: [Variables in Pattern Recognition: Machine Learning for Algorithmic Trading in Forex and Stocks p. 13](https://www.youtube.com/watch?v=_qArnFg1Xhg&list=PLQVvvaa0QuDe6ZBtkCNWNUbdaBo2vA4RO&index=13)
+
+Tutorial page: [Variables in patterns](https://pythonprogramming.net/variables-in-forex-patterns/?completed=/displaying-our-forex-patterns/)
+
+All righty everybody! Time to gather our thoughts and plant our feet. So far we've only done a very few basic things here, so it might seem like we've only just barely left the beach. But the reality is, if we turn around, we realize we're actually in very deep waters already, and we are very far from the beach. Let's consider the current situation.
+
+We actually already have a lot of variables and these are going to need to be accounted for. We not only have **explicit variables**, we actually have these implicit ones as well. Our explicit variables are: a percent change as pattern recognition, so, how are we actually recognizing patterns, what we've used percent change. This could be obviously other things, we could use a logarithm to do something like this, and there's a whole lot of other things that we could do to recognize patterns, we've just happened to have chosen percent change for its simplicity.
+
+Number two. To dive deeper into that percent change we've done start point to end point percent change, as compared to point by point or end to start percent change. Point by point could possibly give us look different looking patterns but the lines themselves would be closer together in theory, and then an end to beginning percent change would give us kind of the opposite of what we have here. If you look here we've got very close starting points, but as we get to the very end, we have very wide, I mean it's almost probably three times as variable as the beginning. If we were to reverse this, in theory it would be reversed, and therefore the end of the pattern would be more similar and it could be argued that it was more likely for the end to continue, to be more predictive or accurate in its prediction than in this format. But at least in my opinion, theoretically, I would argue that, really, they're the same pattern. The only difference is this one has been reacting quicker, right? So I don't really think it makes a huge difference, but, anyway, it is something on the table.
+
+Number three. We're using a fix pattern length of 30 pieces of data. We could do 31, we can do 20, we could do 30,000, we could do any number, and probably a good number would be anything between ten and a thousand, since we are doing tick data here. So keep that in mind: pattern length.
+
+Next, we're using a fixed value, or weight, of these patterns, no matter how old or fresh these patterns are. If we're getting this pattern, we're comparing it to a pattern that we actually found. I mean in this case, we are only using one day's worth of data. But in most cases, you would probably be looking at years worth of data, and you would want to be comparing your current data, or your current pattern, of years of patterns. But would you value a pattern from two years ago the same as you would value a pattern from like a week ago? Probably not, but maybe. But it is something to put on the table and right now we're validating them exactly the same.
+
+Five. We are looking 20 to 30 points in the future to decide on the outcome. We're just averaging the outcome from 20 to 30 points in the future. Basically enough time to have executed a trade and held it for a few seconds and then maybe sold that trade. So, is this 20 to 30 points in the future truthful? Should we make it a wider range? Should we make it further in the future, shorter in the future? All those things could be switched up.
+
+The next thing we have is similarity required for the patterns to be a quote unquote match. As I showed you, you have a huge difference between 70% accuracy required and 75% accurate accuracy required. Number six is quite possibly one of the worst variables to have, because we could require not only 71 72 73, we could require 71.123456789... You could have a million decimals, you could have a trillion decimals, so in this sense our number six you can say an infinite number of possibilities for the number 6. So that one's the hardest one but luckily there is an answer for machine learning.
+
+Moving on we have an **implicit variable** that I haven't really talked about too much yet, but that variable is opportunity versus accuracy.
+
+Usually in machine learning to typically find the best scenario that we can, especially in the case where we might have literally an infinite number of scenarios, it's much like how a company finds the best price for their product. Profit margin matters, but the amount sold matters as well. A very cheap price is going to sell a bunch of units presumably, but a profit per unit sold will be much less than if we had a higher price per unit. But that higher price per unit would result in fewer sales. So you've got to make this nice balance, you've got a way opportunity here, which would be the volume of possible trades, much like the amount of units sold, compared to the accuracy, which is how often we're actually correct with our prediction, which is more like profit margin. Even though that might not sound like profit margin, but since you might have, let's say 60% accuracy, and a very high volume of opportunities compared to 80% accuracy and low volume so then you've got a percentage profit margin.
+
+So consider following. If you found an algorithm that will earn you $2 a trade and it is 85% accurate (very appealing!), with this your allotted an opportunity to deploy this tactic 600 times for 600 trades. That means you're going to at 85% you'd be successful with 510 of those trades. You would also lose 90 of them. So 510 successful trades at $2 a trade is $1,020, 90 unsuccessful trades at $2 a trade means you've lost $180, so your total profit in this scenario is 840 dollars.
+
+Let's consider another situation. You still earn $2 a trade if successful, but we, actually, we've dropped: we're only 70% accurate. That said with that 70 percent accuracy, it's a loser algorithm, and gives you way more opportunity, you get 1800 trades this time. So this means out of 1800 trades at 70% accuracy you get 1260 successful trades for 2520 dollars in profit. This also means 540 trades are not profitable so you let you lose 1080 dollars. But your total profit in the end is 1440. Now compared to the old 840 that's much better.
+
+So the above example, even though it might sound like well that was a lot more trades for such a small movement and accuracy, that wasn't really an under exaggeration. You just saw in the previous video how big of a change the move from 70 to 75 made. If we move from 70 to 85, I can demonstrate it to you, but there's a high chance that the chart may not appear correctly. Therefore, it is likely that we won't be able to fully visualize the data. This could potentially underestimate the opportunities for change. Also you lose comparable patterns, the patterns that are actually very comparable. So not only you lose opportunity, I think you're sacrificing accuracy as well, at the same time.
+
+That's a huge wrench to throw into the equation, because, obviously we have an infinite number of variables, because, again, we could require something like 72.552251252551 accuracy, it's just unlimited. And you quickly find that you've got like an unlimited number of variables times another unlimited number of variables times another... So where do you even start? Accepted method, when it comes to machine learning, and navigating your way through infinity, is to continue adjusting in the same direction variables, that are producing and increasing performance, so as you tinker with a variable and performance is going up exponentially, you continue your tinkering with that variable, until performance drops. Then you know you've found a decent balance point. That said, as time goes on, it's very likely for all these variables to change, as volatility might change, the overall economy and whatever. You're going to notice that the variables themselves in the perfect balance is also changing.
+
+That's what a machine learning is for, and this is kind of the downside to the idea of a neural network, which is most closely what we're doing here, if you do a neural network, huge neural network is the most accurate of probably even support vector machines.
+
+But until you can do the computation of that huge a neural network, it's not the best method. Here, at least for our needs, so far, everything that we've done, even though python is slow, it can be done in like C with a decent computer but we will talk on that a little bit more in depth in a future video.
+
+Definitely, required video, I realized we didn't do any programming, but you have to be made aware of where we stand at the moment, as far as what we're doing and what this means, what the implications of what we're doing are, and all of the variables that are coming into play already, that a few of which have unlimited variance to them.
+
+So with that, I'm going to conclude the video 13 and in 14 we'll continue back on with programming and having a lot more fun and creating even more variables.
+
+As always, thanks for watching, thanks for the support, for subscriptions and until next time!
+
+
+### From tutorial page
+
+Alright everyone, time gather our thoughts, and plant our feet.
+
+So far, we've only done a few very basic things, so, it may seem like we've only just barely left the beach, but, the reality is, we're in very deep waters already. Let's consider the current situation.
+
+We have a lot of variables already which will need to be accounted for. Not only do we have explicit variables, we also have implicit ones.
+
+Our Explicit Variables:
+
+1. Percent change as pattern recognition.
+
+   - this could be other things as well.
+
+2. Start point to current point % change.
+
+   - as compared to point-by-point, or end to start.
+   - point by point will give us differing looking lines visually,
+   - end to beginning will give us end points that are more accurate.
+
+3. Fixed pattern length of 30
+4. Fixed value, or weight, of patterns, no matter how old or fresh they are.
+5. Looking 20-30 points into the future for the outcome. Truthful? Smaller or wider?
+6. Similarity required to bring pattern into consideration.
+
+Implicit Variables:
+
+Opportunity vs Accuracy.
+
+In machine learning, the way we typically find the best scenario, is much like how companies find the best price for their products. Profit margin matters, but amount sold matters too! A very cheap price will sell many units presumably, but profit per unit will be less than a higher price per unit, which would result in fewer sales.
+
+Here, we must also weigh opportunity, which is the volume of possible trades/much like the amount of units sold, comparing this to Accuracy, which is how often we're correct, which is much like the profit margin (since you might have a 60% accuracy in high volume opportunities, compared to 80% in low volume).
+
+Consider:
+
+You find an algorithm that will earn you $2 a trade, with 85% accuracy, very appealing. With this, you're allotted an opportunity to deploy this tactic 600 times, or for 600 trades.
+
+This means, at 85%, you will be successful with 510 of those trades, and lose 90 of them.
+
+510 successful trades @ $2 a trade is $1,020
+
+90 unsuccessful trades @ $2 a trade is $-180
+
+A total profit of $840.
+
+Let's consider another situation, which earns you the same $2 a trade if successful, but only has 70% accuracy. That said, it is a looser algorithm, thus giving more opportunity, and you get 1800 trades.
+
+This means 1260 trades are successful, for $2520 profit.
+
+This also means 540 trades are not, for $-1080 meaning total profit of $1440.
+
+Now, the above example is actually more likely an under exaggeration. You will find as you loosen up the requirements, even by tiny degrees, opportunities added are usually exponential, so opportunity will go up very quickly as we adjust things, but, eventually, the return in profit will not match the risk. The goal is to find the perfect balancing point. As such, this is a very important variable to keep in mind.
+
+Luckily for you, all of the above variables are capable of being machine learned!
+
+If you consider the unlimited allowance of pattern length, and unlimited degree of comparison (since we can say we require something like 72.5522512525% accuracy)... you will find quickly that the combination of variables is unlimited... so where do we even begin?!
+
+Generally, the accepted method with machine learning for finding the best combination of variables is to recalculate and continue following the path that is showing growing improvement with each step. As long as return on "change" continues growing, then you should continue. It's often compared to finding the quickest path down a mountain, like a rolling ball might. So long as you keep going down (improving) you keep moving variables in that direction until you stop going down, then change some others.
+
+
 ## Lecture 14
 ## Lecture 15
 ## Lecture 16
