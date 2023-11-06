@@ -795,4 +795,26 @@ Now, let's proceed to count these dots. Our objective is to determine the accura
 As always, thanks for watching, thanks for the support, the subscriptions and until next time!
 
 
-## Lecture 16
+## Lecture 16. Average prediction pattern recognition Machine Learning for Algorithmic Trading
+
+Using previous pattern outcomes to help us begin to predict future outcomes.
+
+Source: [Average prediction pattern recognition Machine Learning for Algorithmic Trading](https://www.youtube.com/watch?v=sULjlddakrc&list=PLQVvvaa0QuDe6ZBtkCNWNUbdaBo2vA4RO&index=16)
+
+Tutorial page: [Average outcomes as predictions](https://pythonprogramming.net/average-outcomes-as-predictions-forex-hft/?completed=/predicting-from-patterns/)
+
+Hello and welcome to part 16 of pattern recognition for algorithmic trading! Where we left off? We were drawing patterns, drawing or plotting the predicted outcomes, and color coding them, either green for up or red for down, and then we were also plotting the actual outcome. I forgot to mention on the last video the some of you might notice that perfect "zero zero" comes across here yet we still have some green ones underneath zero zero and some red ones you know continuing already in the negatives, and you might notice that well actually what's happening is here is the blue dot and the Reds are below the blue dot the greens are above the blue dot or the cyan line rather, and so that's really all this happening there so it's not it's not percent change a you know this here is percent change, but it's actually a pattern of percent changes, so it's not quite the same anyway if that was confusing anybody I just wanted to mention that I had somebody asked me about that.
+
+Let's go ahead and plot the average of all of these quote unquote predictions.
+
+Let's rerun the code and check for any errors. If there are no errors, we should see a visually appealing chart that displays patterns, predicted outcomes, average predicted outcomes, and actual outcomes. This is quite exciting!
+
+Upon running the code, we observe that the first chart is rather uneventful. As expected, since we only have one predicted outcome, the average predicted outcome matches the actual outcome, which is an increase. We can consider this a successful prediction.
+
+Moving on to the next chart, we have a more informative visualization with numerous plots. As anticipated, there are significantly more green (increase) predictions than red (decrease). The average prediction correctly indicates an increase, which aligns with the actual outcome. So far, we have achieved two successful predictions. Let's continue and see if we can find any incorrect predictions.
+
+After hitting enter to proceed, we encounter another chart. It exhibits a similar pattern, albeit cut off at the end. As expected, the prediction is accurate, mirroring the previous chart. At this point, things are looking promising, indicating the potential for a backtest in the future.
+
+In the next video, we will delve deeper into backtesting and discuss its implementation.
+
+As always thanks for watching, thanks for the support, for the subscriptions and until next time!
