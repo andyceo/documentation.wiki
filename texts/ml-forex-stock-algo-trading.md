@@ -612,10 +612,32 @@ So that's what we're going to continue working towards and getting closer and cl
 
 As always, thanks for watching thank you for your support, subscriptions and until next time!
 
-From YuoTube comments: _this seems more like a pattern fitting method rather then machine learning_.
+From YouTube comments: _this seems more like a pattern fitting method rather then machine learning_.
 
 
-## Lecture 12
+## Lecture 12. Displaying all Patterns Recognized: Machine Learning for Algorithmic Trading in Forex and Stocks
+
+In this video, you are shown how to display all of the patterns at the same time, to make comparing visually easier. Plus it makes for pretty pictures...for all you graph and data lovers out there.
+
+Source: [Displaying all Patterns Recognized: Machine Learning for Algorithmic Trading in Forex and Stocks](https://www.youtube.com/watch?v=JSCyNkhnPV0&list=PLQVvvaa0QuDe6ZBtkCNWNUbdaBo2vA4RO&index=12)
+
+Tutorial page: [Displaying all patterns](https://pythonprogramming.net/displaying-our-forex-patterns/?completed=/more-on-patterns-hft-forex/)
+
+Hello everybody and welcome to the 12th machine learning and pattern recognition for stocks and forex trading. We were generating a similar pattern on the chart and now what I would like to do is kind of mesh them all together. If it had maybe five similar patterns, we would have to run cycle through five charts. Let's go ahead and display it all on the exact same chart.
+
+First thing in `patternRecognition()`: `toWhat=37000`, that should give us a good amount of data to start with. Next thing: `howSim >= 70` and set flag `patFound = 1`, then comment out printing, the set `patFound = 0` flag on top of the function before loop as by default there is no pattern found. Then `plotPatAr = []` to store patterns to plot and then comment out old plotting, we were actually just plotting it every time, instead, let's just append this to pattern array, that will plot all at the same time once we have all of them together. If it did find a pattern, we `plotPatAr.append(eachPattern)`: we want to go ahead and append that pattern. Then, do `if patFound == 1:` inside the `patternRecognition()` but outside the loop, and then let's remake the plotting stuff.
+
+First, `fig = plt.figure(figsize=(10,6))` and then iin for loop, plot all the patterns on the same plot, then after loop, plot the original pattern. Save that, run it and wait for it to store the data to the memory.
+
+Really interesting then since we got so many lines here, now as you can see they kind of follow the similar like almost like at the bottom. There's a few that kind of branch off, but you can at least see that they a fair close each.
+
+But now the next question: change `howSim` from 70 to 75: `howSim >= 75`
+
+So you recall the first one, here's the second one. Now, that we've required not 70 but 75 percent similarity, so we have quite a few less lines than we had before. Keep in mind as you just barely wiggle that percentage there, you have drastic changes in similar patterns found, which can really go both ways as far as how much that helps or hurts you. But we'll be talking about that in a little bit, so, anyways, that's going to conclude a video 12 and just displaying all of the similar patterns on the same chart that we're running through the one at a time kind of stuff and then pretty soon we'll be running this into displaying not only this but the actual outcomes that truly did happen and then eventually back testing everything. So, anyway, that's going to conclude part 12.
+
+As always, thanks for watching, thanks for your support, your subscriptions, until next time!
+
+
 ## Lecture 13
 ## Lecture 14
 ## Lecture 15
