@@ -743,6 +743,38 @@ If you consider the unlimited allowance of pattern length, and unlimited degree 
 Generally, the accepted method with machine learning for finding the best combination of variables is to recalculate and continue following the path that is showing growing improvement with each step. As long as return on "change" continues growing, then you should continue. It's often compared to finding the quickest path down a mountain, like a rolling ball might. So long as you keep going down (improving) you keep moving variables in that direction until you stop going down, then change some others.
 
 
-## Lecture 14
+## Lecture 14. Past outcomes as predictions: Machine Learning for Automated Trading in Forex and Stocks p. 14
+
+Using past outcomes as predictions from our pattern recognition.
+
+Source: [Past outcomes as predictions: Machine Learning for Automated Trading in Forex and Stocks p. 14](https://www.youtube.com/watch?v=bSujVFWXX_I&list=PLQVvvaa0QuDe6ZBtkCNWNUbdaBo2vA4RO&index=14)
+
+Tutorial page: [Past outcomes as possible predictions](https://pythonprogramming.net/past-pattern-outcomes-predictions/?completed=/variables-in-forex-patterns/)
+
+Hello and welcome to the 14th machine learning and pattern recognition for use with stock and Forex algorithmic and automated trading! Where we left off? Ah, we was making some of you guys cry, probably, with all variables and issues that have already been arisen, but in this video we're going to continue a dredging on. And what I'd like to do in this video is since we're plotting all of the patterns on the exact same plot ,what would be cool, is if we plotted those patterns outcome. Every pattern that we put into storage, we also stored the outcome of that pattern. What would be cool is if we plotted the outcome of that pattern, and then you can see visually kind of what is the prediction like where will this line go. That's what we're going to do in this video is we're gonna actually plot it out visually to see where the line is predicted to go and then, obviously, eventually back test.
+
+In the graph part where `if patFound == 1:`, let's get the outcome. First get index number of the pattern in storage: `futurePoints = patternAr.index(eachPatt)`, because that
+should match the exact index number of the outcome of that pattern in the outcome array. Do `plt.scatter(35, performanceAr[futurePoints], c=pcolor, alpha=.4)`. We're going to make the `x` 35, just so it's not like way off the chart and distorts things, just understand that this isn't a perfect representation of the actual chart, but it will give us the idea of the prediction.  The `y` is going to be that performance array at index `futurePoints`, that will yield the performance: `performanceAr[futurePoints]`. We colored these dots and color coded it, so green if that prediction was a good one in red if it wasn't. So, if it is greater then we're predicting a rise, if it is not greater then we're predicting a fall. `alpha=0.4` because, just in case a couple plots are overlapping each other, or right on each other, or at least close to each other we'll be able to tell that visually. If they didn't have an alpha it would be solid and so if two plots were almost right over each other you would miss it, you wouldn't realize that was the case, so for our visual help and since we're making this for a visual representation it would just help. Save and run.
+
+So this is what you should have gotten. So here is the pattern in question, and then here are the dots and keep in mind this is obviously distorted a little bit, so if we were to just look at the pattern itself (zoom in), now you kind of understand that okay. So when you get home (zoom out) it looks like a flat lawn pattern.
+
+We can see the predictions, and as you can see some of these dots did indeed overlap each other, so it almost gives you the idea of the intensity. If you did the math it's most likely this is a positive prediction.
+
+We've plotted out visually at least the prediction. What would be nice is to plot out reality, where did this actually go. Then we could also plot out the average prediction as well, so where is the average point about to be and where did it actually happen. Then, we can see if we want to actually continue on with this strategy.
+
+Conclude video number fourteen. This time we just displayed our predictions. It's looking good, we've got clearly a positive prediction, hopefully the outcome is positive. That's what we're gonna be working on the next few videos and as well as the true outcome versus the true prediction and then eventually we'll be actually back testing this stuff to see if it's worth our time and energy to continue, because there are actually some more things that I haven't even brought up in the last video and I'd said I'd leave that, I didn't want to heat you guys with too much stuff. That's it for this video.
+
+As always, thanks for watching, thanks for your support, your subscriptions and until next time!
+
+
+### Useful From Youtube Comments
+
+- **Question**: I was reviewing the code and I think this line: `if performanceAr[futurePoints]> patForRec[29]:` should be changed into this one: `if performanceAr[futurePoints]> 0:`. I think it should be so as `perfromanceAr` is the array of percent changes from the last data of the "historical pattern" to the average of the future ten points considered in calculating the performance. So it gives already the performance of the "historical pattern" which has been classified as similar to the present pattern. The original code line seems comparing the future performance of the "historical pattern" with the percent change of the present pattern from the beginning till the end of it.. Please let me know whether I am missing something.
+  - **Answer**: I agree, the performanceAr is calculated as the %change from `eachPatt[29]`
+  - **Answer**: He does this because you would only enter into a position once the machine has recognized the pattern, ie the end of the pattern. That way your return would literally be the difference in percent changes from the prediction to the end of the pattern (because they are both percent changes)
+- **Question**: I think you should be changin "outcomeRange = avgLine[y+20:y+30]" to be "outcomeRange = avgLine[y+30:y+70]" since we now work with 30 points not only 10
+- **Question**: Harrison, please help my understanding. Where you check if predictions were good and color code red or green in following line:  `if performanceAr[futurePoints] > patForRec[29]:` ok, my thinking is `patForRec[29]` is basically the most current return over last 30 intervals and `performanceAr[futurePoints]` is a return over `avgLine[y+20:y+30]`  (some 10 intervals) . Why compare these two returns to each other. I'm thinking we want to know if certain pattern leads to returns, but it looks like you check if last 30 intervals of data set has better returns than some other interval in data set.  please help my understanding. Thanks!!
+
+
 ## Lecture 15
 ## Lecture 16
