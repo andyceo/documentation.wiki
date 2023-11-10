@@ -68,6 +68,8 @@
 - FTP-серверы
     - [vsftpd](wiki/vsftpd)
     - [Proftpd](wiki/Proftpd)
+- Браузеры
+    - [Firefox](Firefox)
 - Базы данных и поиск, индексация
     - [MySQL](wiki/MySQL)
     - [MongoDB](MongoDB)
