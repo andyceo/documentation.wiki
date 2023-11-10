@@ -26,7 +26,7 @@
         - [rsync](rsync)
         - [tar](tar)
     - Сетевые и облачные хранилища
-        - [Dropbox](wiki/Dropbox)
+        - [Dropbox](Dropbox)
         - [Nextcloud](Nextcloud)
     - Разное
         - [Проблемы с дисками и фс, починка](troubleshooting)
@@ -66,16 +66,16 @@
         - [Возможные проблемы в работе веб-серверов](Web Server Main Troubleshooting)
         - [Настройка SSL в nginx](Nginx with SSL)
 - FTP-серверы
-    - [vsftpd](wiki/vsftpd)
-    - [Proftpd](wiki/Proftpd)
+    - [vsftpd](vsftpd)
+    - [Proftpd](Proftpd)
 - Браузеры
     - [Firefox](Firefox)
 - Базы данных и поиск, индексация
-    - [MySQL](wiki/MySQL)
+    - [MySQL](MySQL)
     - [MongoDB](MongoDB)
-    - [SQLite](wiki/SQLite)
-    - [phpMyAdmin](wiki/phpMyAdmin)
-    - [Sphinx](wiki/Sphinx)
+    - [SQLite](SQLite)
+    - [phpMyAdmin](phpMyAdmin)
+    - [Sphinx](Sphinx)
     - [Redis](Redis)
     - [InfluxDB](InfluxDB)
     - [OrientDB](OrientDB)
@@ -89,8 +89,8 @@
     - [Jenkins](Jenkins)
 - Сеть
     - [Console WiFi](Console-WiFi)
-    - [SSH](wiki/SSH)
-    - [NTP](wiki/NTP) - служба точного времени
+    - [SSH](SSH)
+    - [NTP](NTP) - служба точного времени
     - [Remote Desktop](Remote Desktop)
     - Туннели
         - [httptunnel](httptunnel)
@@ -120,23 +120,23 @@
     - [Eclipse](Eclipse)
     - [vi](vi)
 - Drupal
-    - [Drush](wiki/Drush)
-    - [Drupal 8](wiki/Drupal-8)
-    - [Drupal old](wiki/Drupal_old)
-    - [Drupal Views](wiki/Drupal Views)
-    - [Sphinx for Drupal](wiki/Sphinx for Drupal)
+    - [Drush](Drush)
+    - [Drupal 8](Drupal-8)
+    - [Drupal old](Drupal_old)
+    - [Drupal Views](Drupal Views)
+    - [Sphinx for Drupal](Sphinx for Drupal)
     - [Similar projects](similar_projects)
     - [Drupal 6 to 7 upgrade](Drupal 6 to 7 upgrade)
-    - [Theming Drupal 8](wiki/Theming Drupal 8)
+    - [Theming Drupal 8](Theming Drupal 8)
 - Symfony2
     - [Create Symfony2 Bundle](Create Symfony2 Bundle)
 - Hardware
-    - [Видеокарта](wiki/Videocard)
-    - [3g-модем](wiki/3gmodem)
+    - [Видеокарта](Videocard)
+    - [3g-модем](3gmodem)
     - [Audio](Audio) - работа со звуком
 - Нагрузочное тестирование
-    - [Siege](wiki/Siege)
-    - [Yandex.Tank](wiki/YandexTank)
+    - [Siege](Siege)
+    - [Yandex.Tank](YandexTank)
 - Облака
     - [Azure](Azure)
 - Терминалы, bash
@@ -164,14 +164,14 @@
 - Разное
     - [Technologies](Technologies)
     - [SSL](SSL)
-    - [etckeeper](wiki/etckeeper)
+    - [etckeeper](etckeeper)
     - [Роутеры и OpenWRT](OpenWRT)
-    - [Ansible](wiki/Ansible)
-    - [logrotate](wiki/logrotate)
-    - [Midnight Commander](wiki/mc)
-    - [DokuWiki](wiki/DokuWiki)
+    - [Ansible](Ansible)
+    - [logrotate](logrotate)
+    - [Midnight Commander](mc)
+    - [DokuWiki](DokuWiki)
     - [memcached](memcached)
-    - [ModernCV](wiki/ModernCV)
+    - [ModernCV](ModernCV)
     - [Полезные программы и пакеты](Useful programs and packages)
     - [Полезные команды](Linux commands cheat sheet)
     - [Linux - разное](Linuxmisc)
