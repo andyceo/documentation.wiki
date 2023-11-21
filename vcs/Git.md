@@ -200,11 +200,12 @@ Git
 - `git log –all`: лог со всех веток 
 - `git log –graph –all –oneline`: все ветки, показать связь между ветками. информация об одном коммите должна влезать на одну строку 
 - `git log -p` - патчи
-- `git branch`: список веток 
+- `git shortlog -sne --` - показать статистику в текущем репозитории. Можно указать папку, для которой соберется статистика: `git shortlog -sne -- folder`
+- `git branch`: список веток
 - `git branch newfeature`: создать ветку `newfeature`
 - `git checkout newfeature` или тоже самое одной командой: `git checkout -b newfeature` …редактирование (программирование фичи)
 - `git commit -am «new feature done»`: ее commit 
-- `git checkout master`: переход в ветку master 
+- `git checkout master`: переход в ветку master
 - `git merge newfeature`: объединение ветки newfeature с master теперь в master работает новая фича. Если при слиянии возникли конфликты, то посмотреть на них можно: 
 - `git status edit Press.pm`: поправить `git add Press.pm` `git commit` - завершает процесс слияния Если надоело разрешать конфликты, то можно вернуть обе ветки в исходное состояние: `git reset –hard HEAD` А если commit завершен, то вернуть обратно можно так: `git reset –hard ORIG_HEAD`
 - `git checkout -f`: откатить незакоммиченные изменения

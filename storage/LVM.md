@@ -1,3 +1,6 @@
+LVM: Logical Volume Manager
+===========================
+
 ## Устройство LVM и терминология
 
     sda1     sda2     sdb     sdc       <-- PV

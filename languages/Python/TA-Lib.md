@@ -21,7 +21,7 @@ TA-Lib широко используется разработчиками тор
 
 Теперь скомпилируем библиотеку из исходников:
  
-    sudo ./configure  # or ./configure --prefix=/usr
+    sudo ./configure  # or `./configure --prefix=/usr` if you want to install it to `/usr` instead of `/usr/local` 
     sudo make
     sudo make install
 
