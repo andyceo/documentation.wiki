@@ -109,3 +109,7 @@ Pandas предоставляет два объекта: `Series` и `Dataframe`
     fb['Close'].loc['2015-01-01':'2015-12-31'].plot(label='Close')
     plt.legend()
     plt.show()
+
+## Сценарии использования
+
+- взять последнее значение колонки: `last_value = df['City'].iat[-1]`
