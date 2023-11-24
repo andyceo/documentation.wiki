@@ -50,6 +50,15 @@ Python
 - [Pyre](https://pyre-check.org/) - статический анализатор
 
 
+## Пакеты (awsome curated list)
+
+- [jupyter](Jupyter.md)
+- [pandas](pandas.md)
+- [pip](pip.md)
+- [numpy](numpy.md)
+- [ta-lib](TA-Lib.md)
+
+
 ## Простой http-сервер на Python3
 
     python3 -m http.server 8000
@@ -69,6 +78,9 @@ Python
 
 - [Formatting floats to a specific number of significant digits in Python](http://randlet.com/blog/python-significant-figures-format/)
 - https://note.nkmk.me/en/python-format-zero-hex/
+- https://mkaz.blog/working-with-python/string-formatting/
+- https://blog.finxter.com/how-to-print-a-percentage-value-in-python/
+
 
 
 ## Различные ссылки (несортировано)
