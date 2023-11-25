@@ -16,7 +16,7 @@ Firefox
 
 Посмотреть количество открытых вкладок (табов):
 
-Открыть `about:telemetry`, нажать `Скаляры` в боковом меню (или открыть [ссылку](about:telemetry#scalars-tab_search=tab))
+Открыть `about:telemetry`, нажать `Скаляры` в боковом меню (или открыть [ссылку](about:telemetry#scalars-tab_search=tab): `about:telemetry#scalars-tab_search=tab`)
 
 Ключ `browser.engagement.max_concurrent_tab_count` покажет число активных вкладок в сессии. Значение не обновляется при закрытии вкладки. Для обновления придется перезапустить браузер.
 
