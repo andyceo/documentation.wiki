@@ -14,11 +14,11 @@
 
         sudo chmod 600 /swapfile
 
-4. Проверим что права теперь корректны:
+4. Проверим, что права теперь корректны:
 
         ls -lh /swapfile
 
-5. Скажем системе что можно использовать файл `/swapfile` в качестве подкачки:
+5. Скажем системе, что можно использовать файл `/swapfile` в качестве подкачки:
 
         sudo mkswap /swapfile
 
@@ -81,7 +81,7 @@
 
         sudo swapoff /dev/sda7
 
-7. Удалим граничащий со swap раздел (свободное место будет использоваться чтобы увеличить раздел подкачки), а также и раздел свопа:
+7. Удалим граничащий со swap раздел (свободное место будет использоваться, чтобы увеличить раздел подкачки), а также и раздел свопа:
 
         sudo fdisk /dev/sda
 
@@ -125,22 +125,44 @@
 Хорошая статья на тему свопа: [How To Add Swap on Ubuntu 14.04](https://www.digitalocean.com/community/tutorials/how-to-add-swap-on-ubuntu-14-04)
 
 
-### Активируем zram (бывший compcache) для быстрого сжатого свопа в оперативной памяти
+### `zram` (бывший `compcache`): активация для быстрого сжатого свопа в оперативной памяти
 
-В Ubuntu 16.04 достаточно установить пакет `zram-config` и перезагрузить компьютер:
+В Ubuntu 16.04+ достаточно установить пакет `zram-config` и перезагрузить компьютер:
 
     sudo apt install zram-config
     sudo reboot
 
 
-### zswap
+### `zswap`
 
+Подробности: https://wiki.archlinux.org/title/Zswap_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9)
 
-	# cat /etc/default/grub
-	
-	#####
+	# cat /etc/default/grub | grep GRUB_CMDLINE_LINUX_DEFAULT
 	GRUB_CMDLINE_LINUX_DEFAULT="quiet zswap.enabled=1 zswap.compressor=zstd zswap.max_pool_percent=10 zswap.zpool=zsmalloc"
-	#####
+
+
+## Перенести папку /boot с отдельного дискового раздела на корневую файловую систему (root fs):
+
+Если установка изначально была произведена на отдельный раздел для `/boot` (который при загрузке монтируется в `/boot`), а теперь нужно удалить этот раздел, а `/boot` держать на главной файловой системе `/`, то нужно сделать следующее:
+
+- загрузиться обычной загрузкой
+- `sudo umount /boot`
+- проверить, что папка `/boot` пустая на корневой файловой системе: `ls -lha /boot`
+- `sudo mkdir /mnt/boot`
+- примонтировать бывший раздел `/boot`: `sudo mount /dev/sdXX /mnt/boot`
+- `sudo cp -a /mnt/boot/ /boot`
+- закомментировать запись в `/etc/fstab`, которая монтирует старый раздел `/boot`: `nano /etc/fstab`
+- `sudo update-grub`
+- `sudo grub-install --recheck /dev/sda` (откуда грузиться, важно выполнить после `update-grub`)
+- перезагрузится и все должно работать: `sudo reboot`
+
+Если пришлось грузиться с загрузочной флешки, то починиться можно используя `chroot`:
+
+- `sudo mkdir /mnt/rootfs`
+- `sudo mount /dev/sda1 /mnt/rootfs` (примонтировать корневую файловую систему в `/mnt/rootfs`)
+- примонтировать `/dev`, `/proc`, `/sys`: `sudo mount --bind /dev /mnt/rootfs/dev` и т.д.
+- `sudo chroot /mnt/rootfs`
+- `sudo grub-install /dev/sda и/или sudo grub-install --recheck /dev/sda`
 
 
 --------------------------------
@@ -186,7 +208,7 @@ http://www.linuxcenter.ru/lib/articles/networking/apache_secure.phtml
         запустить скрипт:
         apf -s
 
-4. Разершить протокол SSH
+4. Разрешить протокол SSH
 
 
 Ссылки:
@@ -199,23 +221,23 @@ http://www.linuxcenter.ru/lib/articles/networking/apache_secure.phtml
 - `sudo aptitude install php5-imap`
 - Далее, в файле php.ini проверим, чтобы IMAP загрузился нормально:
 
-<code>
-; install APC
-extension=apc.so
 
-; install IMAP (for Atrium)
-extension=imap.so
-</code>
+    ; install APC
+    extension=apc.so
+
+    ; install IMAP (for Atrium)
+    extension=imap.so
+
 
 - Затем, перезапускаем веб-сервер: `sudo /etc/init.d/apache2 restart`
 - Некоторые утверждают, что на этом этапе - все. Но можно было внести еще настройки:
-<code>
-[imap]
 
-IMAP c-Client Version => 2004
-SSL Support => enabled
-Kerberos Support => enabled
-</code>
+
+    [imap]
+    IMAP c-Client Version => 2004
+    SSL Support => enabled
+    Kerberos Support => enabled
+
 
 - Источник: http://drupalhigh.onsugar.com/2188455
 
@@ -266,7 +288,7 @@ nohup unity --replace &
 * https://help.ubuntu.com/12.04/serverguide/advanced-installation.html
 * https://help.ubuntu.com/community/UbuntuDesktopLVM#Install_lvm2_onto_your_new_Ubuntu_Install
 
-Для моего утрабука:
+Для моего ультрабука:
 
 * http://ubuntuforums.org/showthread.php?t=2071242
 * http://ubuntuforums.org/showthread.php?t=2111354
@@ -346,12 +368,12 @@ vm.vfs_cache_pressure=50
 
 ## Порядок установки
 * Заказать KVM в техподдержке
-* Затем, через KVM установить Ubuntu 12.04 Server стандартным установщиком (см. [Типичная установка Ubuntu 12.04 на сервер](Ubuntu Installation). Язык системы везде выбирал как English, раскладку клавиатуры - русскую.
+* Затем, через KVM установить Ubuntu 12.04 Server стандартным установщиком (см. [Типичная установка Ubuntu 12.04 на сервер](Ubuntu Installation)). Язык системы везде выбирал как English, раскладку клавиатуры - русскую.
 
 
 ## Комментарий перед установкой
 
-Самая сложная часть - это первоначальная настройка сети при установке и разбиение дисков для использования `RAID-1`. Также, не выбирайте шифрование домашней папки - это повлияет на вход по `ssh` по ключу, а также и просто на то, что файлы внутри шифрованной домашней директории, будут недоступными до тех пор, пока вы не залогинитесь на сервер - а логинится придется через пароль. Забегая вперед, можно конечно хранить ключи в одном файле в `/etc/ssh/authorized_keys`, но раздельно для пользователей - безопасней и гибче. Если же надо что-то хранить в зашифрованном виде, то для этого можно создать отдельную папку и монтировать ее с файловой системой `Ecryptfs`.
+Самая сложная часть - это первоначальная настройка сети при установке и разбиении дисков для использования `RAID-1`. Также, не выбирайте шифрование домашней папки - это повлияет на вход по `ssh` по ключу, а также и просто на то, что файлы внутри шифрованной домашней директории, будут недоступными до тех пор, пока вы не залогинитесь на сервер - а логинится придется через пароль. Забегая вперед, можно конечно хранить ключи в одном файле в `/etc/ssh/authorized_keys`, но раздельно для пользователей - безопасней и гибче. Если же надо что-то хранить в зашифрованном виде, то для этого можно создать отдельную папку и монтировать ее с файловой системой `Ecryptfs`.
 
 После этого, настройка сервера становится тривиальной - установить и настроить нужный софт и наслаждаться.
 
@@ -508,24 +530,13 @@ auto eth0
 
 Разбиение дисков на разделы и создание `RAID-1` очень подробно и понятно описано здесь: [Расширенная установка](http://help.ubuntu.ru/wiki/%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE_%D0%BF%D0%BE_ubuntu_server/%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0/%D1%80%D0%B0%D1%81%D1%88%D0%B8%D1%80%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0). Я делал полностью по нему.
 
-Также из полезных ссылках на ту же тему я бы заметил:
+Также из полезных ссылок на ту же тему я бы заметил:
 
 * http://linux-beginner.ru/ubuntu-on-raid1/
 * http://interface31.ru/tech_it/2011/10/ubuntu-server-administrirovanie-programmnogo-raid.html
 * http://habrahabr.ru/post/145585/
 
 Состояние массива в работающей системе можно посмотреть командой: `cat /proc/mdstat`
-
-
-## Создание приватного ssh-ключа
-
-Для текущего пользователя, из-под которого будет производиться вся работа (не `root`), мы должны создать приватный ssh-ключ. Этот ключ будет именно для данного пользователя именно на данном сервере.
-
-```bash
-ssh-keygen -t rsa -C "andyceo@yandex.ru"
-```
-
-Не забудьте записать `passphrase` и ключ в ваше хранилище паролей и ключей (`Keepass`)!
 
 
 ## Установка и настройка прикладного ПО общего назначения
@@ -536,7 +547,7 @@ ssh-keygen -t rsa -C "andyceo@yandex.ru"
 
             ./dropbox.py exclude add Dropbox/2Delete Dropbox/Apps Dropbox/Backups Dropbox/Books Dropbox/Business "Dropbox/Camera Uploads" Dropbox/Develop Dropbox/Documentation Dropbox/Documents Dropbox/Photos Dropbox/Public Dropbox/SavedGames Dropbox/Shared Dropbox/Torrents Dropbox/Work "Dropbox/Linux Programs" "Dropbox/Windows Programs"
 
-    2. После того, как Dropbox окончательно синхронизируется (т.е. когда `./dropbox.py status` выдаст `Idle`), нужно создать симлинки из моей папки `Dropbox/home` на соответствующие файлы и папки в своей домашней директории `~`, а также удалить этот скрипт `dropbox.py`, т.к. в папке `Dropbox/home` он уже есть, и его можно вызывать просто: `dropbox`.
+    2. После того как Dropbox окончательно синхронизируется (т.е. когда `./dropbox.py status` выдаст `Idle`), нужно создать симлинки из моей папки `Dropbox/home` на соответствующие файлы и папки в своей домашней директории `~`, а также удалить этот скрипт `dropbox.py`, т.к. в папке `Dropbox/home` он уже есть, и его можно вызывать просто: `dropbox`.
 
 3. **[etckeeper](https://github.com/andyceo/documentation/wiki/etckeeper)**. Устанавливаем etckeeper (эта программа нужна для сохранения всех настроек папки /etc):
 
@@ -551,7 +562,7 @@ ssh-keygen -t rsa -C "andyceo@yandex.ru"
     * http://askubuntu.com/questions/135540/what-is-the-whoopsie-process-and-how-can-i-remove-it
     * http://blog.retep.org/2012/07/05/whoopsie-how-to-disable-it-on-ubuntu-12-04-or-mint-13/
 
-8. **monit**. [Настройка мониторинга: monit](wiki/Monit) [cacti | munin]
+8. **monit**. [Настройка мониторинга: monit](Monit) [cacti | munin]
 
 9. **cacti**. Настройка мониторинга: cacti
 
