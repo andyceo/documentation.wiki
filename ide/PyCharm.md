@@ -16,3 +16,24 @@
 
 - уменьшим или увеличим объем потребляемой памяти: https://www.jetbrains.com/help/pycharm/increasing-memory-heap.html
 - почистим старые кеши и настройки в путях программы: https://intellij-support.jetbrains.com/hc/en-us/articles/206544519-Directories-used-by-the-IDE-to-store-settings-caches-plugins-and-logs
+
+## CodeGPT
+
+- Service: Custom OpenAI Service
+- Configuration:
+- Preset template: OpenAI
+  - API Key: может быть пустым для локального сервиса
+  - URL: https://api.proxyapi.ru/openai/v1/chat/completions | http://192.168.2.233:11434/v1/chat/completions
+  - Headers:
+
+        Authorization	Bearer $CUSTOM_SERVICE_API_KEY
+        X-LLM-Application-Tag	codegpt
+        Content-Type	application/json
+
+  - Body:
+
+        stream	true
+        max_tokens	1024 | 2048
+        temperature	0.1
+        messages	$OPENAI_MESSAGES
+        model	gpt-3.5-turbo-0125 | gemma:7b-instruct-q5_1 | gemma:7b | mistral:7b-instruct-v0.2-q8_0

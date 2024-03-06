@@ -88,3 +88,8 @@ Windows Registry Editor Version 5.00
 - [Win32-OpenSSH](https://github.com/PowerShell/Win32-OpenSSH) - есть версия для 64 бит - можно вручную установить сервер OpenSSH
   - [Инструкция по установке](https://github.com/PowerShell/Win32-OpenSSH/wiki/Install-Win32-OpenSSH)
   - [Еще одна: How to Install an OpenSSH Server/Client on A Windows 2016 Server](https://hostadvice.com/how-to/web-hosting/windows/how-to-install-an-openssh-server-client-on-a-windows-2016-server/)
+
+
+## Изменить размер подкачки (swap file), настроить переменные окружения
+
+Run -> sysdm.cpl

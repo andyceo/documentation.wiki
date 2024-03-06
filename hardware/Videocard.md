@@ -6,7 +6,7 @@
 
 - Узнать в Ubuntu какой видео драйвер использует система:
 
-        lspci -ks `lspci|grep VGA|awk '{print $1}'`
+        for slot in $(lspci | grep VGA | awk '{print $1}'); do lspci -ks "$slot"; done
         
     а также
 
@@ -17,7 +17,7 @@
         sudo add-apt-repository ppa:glasen/intel-driver
         sudo aptitude update
         sudo aptitude install libdrm xserver-xorg-video-intel # это если эти драйвера еще не были установлены.
-        
+
 - Как вручную добавить видеорежим для монитора? (Источник: [How to set a custom resolution?](http://askubuntu.com/questions/377937/how-to-set-a-custom-resolution))
 
         cvt 1680 1050 60
@@ -29,7 +29,7 @@
 
         sudo xrandr --addmode VGA-0 "1680x1050_60.00"
 
-- nvidia-prime: переключение между видеокартами из консоли
+- `nvidia-prime`: переключение между видеокартами из консоли
 
         sudo service lightdm stop
         sudo prime-select intel
@@ -40,3 +40,17 @@
     - [Solving the Ubuntu 14.04 – NVIDIA 346 – nvidia-prime black screen issue](https://vxlabs.com/2015/02/05/solving-the-ubuntu-14-04-nvidia-346-nvidia-prime-black-screen-issue/)
     - [How To Switch Between Intel and Nvidia Graphics Card on Ubuntu](https://www.linuxbabe.com/desktop-linux/switch-intel-nvidia-graphics-card-ubuntu)
     - [Switch Between Intel and Nvidia Graphics Card in Ubuntu 16.04](http://ubuntuhandbook.org/index.php/2016/04/switch-intel-nvidia-graphics-ubuntu-16-04/)
+
+- `nvidia-smi`: вывод информации о видеоадаптере
+
+    Если выдает следующую ошибку:
+
+    То надо сделать:
+
+    - `sudo dpkg-reconfigure unattended-upgrades`, and choose No - чтобы отключить автоматические обновления
+    - `dpkg -l | grep ii | grep nvidia` - найти разные установленные версии драйверов Nvidia, например, 430 и 470 на разных пакетах
+    - `apt-get purge wrong_package` - чтобы удалить неправильные/устаревшие версии
+    - Наконец, используя правильную версию (например 470), переустановить и удостовериться, что ядро пересобрано:
+
+          sudo apt-get install --reinstall linux-headers-$(uname -r) 
+            linux-modules-$(uname -r) linux-modules-nvidia-470-$(uname -r) nvidia-driver-470

@@ -9,7 +9,16 @@ Firefox
 - `media.ffmpeg.vaapi.enabled`: -> `true`: аппаратное ускорение видео
 - `network.dns.offline-local`: -> `false`: после этого читает `/etc/hosts/`
 
+- `dom.webgpu.enabled` -> `true`
+- `layers.gpu-process.enabled` `false` -> `true`
+- `layers.mlgpu.enabled` add, set to `true`
+- `media.gpu-process-decoder` `false` -> `true`
+
 Описание некоторых настроек: http://kb.mozillazine.org/About:config_entries
+
+Потом нужно перезагрузить Firefox и посмотреть, что получилось, на странице `about:support`
+
+См. также https://askubuntu.com/questions/1477892/firefox-refuse-to-use-gpu-hardware-acceleration-with-nvidia-gpu-how-to-fix
 
 
 ## Разное
