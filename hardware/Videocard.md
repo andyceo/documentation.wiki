@@ -52,5 +52,17 @@
     - `apt-get purge wrong_package` - чтобы удалить неправильные/устаревшие версии
     - Наконец, используя правильную версию (например 470), переустановить и удостовериться, что ядро пересобрано:
 
-          sudo apt-get install --reinstall linux-headers-$(uname -r) 
-            linux-modules-$(uname -r) linux-modules-nvidia-470-$(uname -r) nvidia-driver-470
+          sudo apt-get install --reinstall linux-headers-$(uname -r) linux-modules-$(uname -r) \
+            linux-modules-nvidia-470-$(uname -r) nvidia-driver-470 \
+            linux-headers-5.15.0-100-generic linux-image-5.15.0-100-generic \
+            linux-modules-5.15.0-100-generic linux-modules-extra-5.15.0-100-generic \
+            linux-tools-5.15.0-100-generic linux-modules-nvidia-470-5.15.0-100-generic
+
+      Пакеты ядра и модулей версии `5.15.0-100` подразумевают, что это следующее обновление ядра, которое будет установлено. Для успешного обновления при сохранении текущего ядра, нужно около 2Gb места на жестком диске.
+
+      Также может потребоваться ручная сборка/удаление модуля Nvidia для DKMS:
+        
+          sudo dkms remove nvidia/470.239.06 -k $(uname -r)
+          sudo dkms build nvidia/470.239.06 -k $(uname -r)
+
+      Чтобы узнать версию, сначала надо выполнить `sudo dkms status`.
