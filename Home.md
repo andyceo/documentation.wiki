@@ -1,3 +1,6 @@
+Базовая документация и справка по различным темам
+=================================================
+
 - Безопасность, криптография, шифрование, менеджеры паролей
     - [PGP](PGP)
     - [pass](pass) - стандартный менеджер паролей в Linux, обертка над PGP
@@ -38,7 +41,7 @@
     - [Docker](Docker)
     - [Docker Hub](Docker Hub)
     - [Docker Swarm](Docker Swarm)
-- Языки программмирования и библиотеки
+- Языки программирования, библиотеки, менеджеры пакетов и другая различная инфрасктруктура вокруг этих языков
     - [PHP](PHP)
         - Отладчики, профилировщики
             - [XHProf](XHProf)
@@ -53,6 +56,8 @@
     - [Python](Python)
         - [Jupyter](Jupyter)
         - [pandas](pandas)
+    - Javascript
+        - [NodeJS](NodeJS)
 - Веб-серверы
     - apache_standalone: [Apache как единственный веб-сервер](Apache as standalone web server)
     - nginx_standalone: [Nginx как единственный веб-сервер](Nginx as standalone web server)
