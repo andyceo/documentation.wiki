@@ -57,7 +57,7 @@
 
 Сама по себе файловая система BTRFS предоставляет возможность дедупликации данных, но делается это сторонними утилитами.
 
-- [bees](https://github.com/Zygo/bees): утилита для поблочной дедупликации. Установить в Arch Linux: `sudo pacman -S bees`. См. также [Forza:Btrfs/Deduplication/Bees](https://wiki.tnonline.net/w/Btrfs/Deduplication/Bees)
+- [bees](bees): утилита для поблочной дедупликации
 - to be continued
 
 @todo текст про дедупликацию ниже - перепроверить, т.к. он был написан давно.

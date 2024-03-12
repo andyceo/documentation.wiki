@@ -5,13 +5,18 @@
 
 - просканируем две похожие папки:
 
-        rdfind /dir/1 /dir/2
+      rdfind /dir/1 /dir/2
 
 Результат будет сохранен в текстовом файле `~/results.txt` (по умолчанию).
+
+- просканируем две похожие папки и создадим хардлинки на дубликаты:
+
+      rdfind -makehardlinks true /dir1 /dir2
 
 - просканируем две похожие папки и удалим все дубликаты (**внимание!** может удалить из любой папки, о вычислении приоритета файлов см. справку):
 
 
 ## Ссылки
 
+- [Github](https://github.com/pauldreik/rdfind)
 - [Дублирующиеся файлы, как найти и удалить их в Ubuntu](https://ubunlog.com/ru/archivos-duplicados-encontrarlos-eliminarlos-ubuntu/)
