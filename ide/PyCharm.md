@@ -17,6 +17,14 @@
 - уменьшим или увеличим объем потребляемой памяти: https://www.jetbrains.com/help/pycharm/increasing-memory-heap.html
 - почистим старые кеши и настройки в путях программы: https://intellij-support.jetbrains.com/hc/en-us/articles/206544519-Directories-used-by-the-IDE-to-store-settings-caches-plugins-and-logs
 
+
+## Отключение файлов .hprof при сбое
+
+Help -> Edit Custom VM Options
+
+Добавить строку `-Dperformance.watcher.unresponsive.interval.ms=0`
+
+
 ## CodeGPT
 
 - Service: Custom OpenAI Service
