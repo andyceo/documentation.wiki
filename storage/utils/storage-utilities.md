@@ -2,6 +2,7 @@
 
 - [bees](bees)
 - [cmp](cmp) @todo https://linux-faq.ru/page/komanda-cmp
+- [cp](cp)
 - [dd](dd)
 - [diff](diff) @todo
 - [ntfsfix](ntfsfix)
