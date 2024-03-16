@@ -24,3 +24,12 @@ Gnome
 - `gnome-extensions list`: список установленных расширений Gnome
 - `gnome-extensions list --enabled`: список включенных расширений
 - `gsettings get org.gnome.shell enabled-extensions`: тоже список включенных расширений
+
+
+## Nautilus (файловый менеджер)
+
+Чтобы в свойствах файла показать вкладку, на которой можно вычислить хэш файла, в Debian/Ubuntu нужно поставить пакет:
+
+    sudo apt install nautilus-gtkhash
+
+После установки, нужно будет перезагрузить Наутилус (закрыть все его окна может быть недостаточно).
