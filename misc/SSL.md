@@ -176,6 +176,8 @@ certbot будет работать в режиме webroot, т.к. 80 и 443 п
 
 ### Получение сертификата с помощью certbot
 
+Сначала получим сертификаты:
+
     sudo docker run -it --rm --name certbot \
       -v "/data/certbot/etc:/etc/letsencrypt:rw" \
       -v "/data/certbot/lib:/var/lib/letsencrypt:rw" \
@@ -185,6 +187,14 @@ certbot будет работать в режиме webroot, т.к. 80 и 443 п
         --expand --webroot --email andyceo@yandex.ru -w /letsencrypt-webroot -d example.com
 
 Не забудьте подменить домен `example.com` на свой, а также прокинуть свои папки и указать свою почту.
+
+После этого можно скопировать конфигурацию хоста на сервер и перечитать конфиги nginx:
+
+    sudo docker exec <nginx-container-id> nginx -s reload
+
+Также можно сначала протестировать конфигурацию на наличие ошибок:
+
+    sudo docker exec <nginx-container-id> nginx -t
 
 ### Вписывание полученного сертификата в конфигурацию виртуального хоста и перезагрузка nginx
 

@@ -31,7 +31,7 @@ Help -> Edit Custom VM Options
 - Configuration:
 - Preset template: OpenAI
   - API Key: может быть пустым для локального сервиса
-  - URL: https://api.proxyapi.ru/openai/v1/chat/completions | http://192.168.2.233:11434/v1/chat/completions
+  - URL: https://api.proxyapi.ru/openai/v1/chat/completions | http://192.168.2.222:11434/v1/chat/completions
   - Headers:
 
         Authorization	Bearer $CUSTOM_SERVICE_API_KEY
