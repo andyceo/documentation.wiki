@@ -3,8 +3,11 @@ Flatpak
 
 ## Установка в Debian
 
-    sudo apt install flatpak
-    flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+Официальная инструкция находится [здесь](https://flathub.org/setup/Debian).
+
+    sudo apt install flatpak  # основная программа
+    sudo apt install gnome-software-plugin-flatpak  # плагин Flatpak для Gnome
+    flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo  # добавить репозиторий
 
 После чего выдается предупреждение о том, что следующие папки не находятся в `$XDG_DATA_DIRS`:
 
@@ -19,14 +22,18 @@ Flatpak
 
     flatpak remotes
 
-Установить Telegram:
+Установить основные программы:
 
-    flatpak install flathub org.telegram.desktop
+- Firefox: `flatpak install flathub org.mozilla.firefox`
+- Brave Browser: `flatpak install flathub com.brave.Browser`
+- Telegram: `flatpak install flathub org.telegram.desktop`
+- VSCodium: `flatpak install flathub com.vscodium.codium`
 
-Посмотреть, где исполняемый файл Telegram:
+Посмотреть, где находится исполняемый файл Telegram:
 
     flatpak info --show-location org.telegram.desktop
 
-Установить VSCodium:
+Вывести список установленных приложений и окружений:
 
-    flatpak install flathub com.vscodium.codium
+    flatpak list
+    flatpak list --app

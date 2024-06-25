@@ -58,3 +58,25 @@ vs
             if frame is self.frame_container_1 or frame is self.frame_container_2:
                 self.ws.rlte.frame.grid(row=0, column=0, in_=frame)
                 self.ws.rlte.frame.lift()
+
+
+## Установка pygame и pyxel
+
+Pygame полностью зависит от SDL (Simple DirectMedia Layer) и Python.
+
+Установить SDL:
+
+    sudo apt install libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev libportmidi-dev
+
+Установить pygame:
+
+    pip install pygame numpy==1.26.4
+
+Проверить, что все работает:
+
+    python -m pygame.tests
+    python -m pygame.examples.aliens
+
+Установить pyxel:
+
+    pip install pyxel
