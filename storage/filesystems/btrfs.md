@@ -23,6 +23,11 @@
 - показать список всех субвольюмов: `btrfs subvolume list /path/to/any/subvolume`. Ключ `-d` покажет также субвольюмы, которые были удалены пользователем и на текущий момент находятся в процессе удаления с диска.
 - создать субвольюм: `btrfs subvolume create /mnt/subvolume_name`. По умолчанию, владелец субвольюма будет `root`. Можно сменить владельца, используя `chown`
 - удалить субвольюм: `btrfs subvolume delete /mnt/subvolume_name`. Также субвольюм можно удалить командой `rm`.
+  - удалить все subvolumes в папке `/var/lib/docker/btrfs` (не повторять на рабочей системе!):
+
+        sudo btrfs subvolume list /var/lib/docker/btrfs/subvolumes
+        sudo ls /var/lib/docker/btrfs/subvolumes | xargs -i sudo btrfs subvolume delete /var/lib/docker/btrfs/subvolumes/'{}'
+
 - посмотреть свойства субвольюма: `btrfs subvolume show /mnt/subvolume_name`
 - вывести субвольюм, который будет монтироваться по умолчанию, если в параметрах монтирования не указан субвольюм:
 
@@ -53,6 +58,11 @@
 `-L` задает метку файловой системе (необязательно)
 
 
+## Изменение размера файловой системы BTRFS
+
+    btrfs filesystem resize max /
+
+
 ## Дедупликация
 
 Сама по себе файловая система BTRFS предоставляет возможность дедупликации данных, но делается это сторонними утилитами.
@@ -76,14 +86,6 @@
 
 - [btrfs | Русскоязычная документация по Ubuntu](http://help.ubuntu.ru/wiki/btrfs)
 - [How do I recover a BTRFS partition that will not mount?](https://askubuntu.com/questions/157917/how-do-i-recover-a-btrfs-partition-that-will-not-mount)
-
-
-## Работа с subvolumes (на примере папки с Docker)
-
-Удалить все subvolumes в папке `/var/lib/docker/btrfs` (не повторять на рабочей системе!):
-
-    sudo btrfs subvolume list /var/lib/docker/btrfs/subvolumes
-    sudo ls /var/lib/docker/btrfs/subvolumes | xargs -i sudo btrfs subvolume delete /var/lib/docker/btrfs/subvolumes/'{}'
 
 
 ## Ошибки и решения

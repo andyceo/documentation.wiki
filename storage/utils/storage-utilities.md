@@ -7,6 +7,7 @@
 - [diff](diff) @todo
 - [ntfsfix](ntfsfix)
 - [od](od) @todo
+- [Rclone](Rclone)
 - [rdfind](rdfind)
 - [rsync](rsync)
 - [tar](tar)
