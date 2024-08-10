@@ -56,7 +56,8 @@ bees
 
 Последующие запуски:
 
-    UUID=3399e413-695a-4b0b-9384-1b0ef8f6c4cd
+    cd ~/Projects/bees/bin
+    UUID=`ls -d */ | tr -d "/"`
     sudo mount /dev/disk/by-uuid/$UUID $UUID -osubvol=/
     sudo BEESHOME="`pwd`/${UUID}/@.beeshome" DB_SIZE=$((1024*1024*1024)) ./bees --loadavg-target 0.9 $UUID
 

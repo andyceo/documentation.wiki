@@ -8,15 +8,24 @@ Gnome
 
 - настроить правый клик для тачпада для ноутбука Dell XPS 13, действует мгновенно:
 
-        gsettings set org.gnome.desktop.peripherals.touchpad click-method areas
+      gsettings set org.gnome.desktop.peripherals.touchpad click-method areas
 
-- отключить Suspend
+- отключить Suspend (в стандартных настройках гнома)
 - сделать русский язык по умолчанию (в конечном итоге в Debian помогло только: `export LANGUAGE=ru_RU.UTF-8` в `~/.profile`)
-- настроить переключатель языков на Alt+Shift
+- настроить переключатель языков на Alt+Shift (нельзя сделать из настроек, Alt+Shift почему-то блокируется), действует мгновенно:
+
+      # сначала посмотрим текущие настройки переключения раскладок
+      gsettings get org.gnome.desktop.wm.keybindings switch-input-source
+      gsettings get org.gnome.desktop.wm.keybindings switch-input-source-backward
+
+      # теперь поменяем настройки и проверим что все сработало
+      gsettings set org.gnome.desktop.wm.keybindings switch-input-source "['<Alt>Shift_L']"
+      gsettings get org.gnome.desktop.wm.keybindings switch-input-source
+
 - показывать иконки приложений в системной панели:
 
-        sudo apt install gnome-shell-extension-appindicator  # restart Gnome session needed
-        gnome-extensions enable ubuntu-appindicators@ubuntu.com  # for Debian
+      sudo apt install gnome-shell-extension-appindicator  # restart Gnome session needed
+      gnome-extensions enable ubuntu-appindicators@ubuntu.com  # for Debian
 
 
 ## Расширения Gnome
@@ -24,6 +33,13 @@ Gnome
 - `gnome-extensions list`: список установленных расширений Gnome
 - `gnome-extensions list --enabled`: список включенных расширений
 - `gsettings get org.gnome.shell enabled-extensions`: тоже список включенных расширений
+
+Также можно установить пакет [`gnome-extensions-cli`](https://github.com/essembeh/gnome-extensions-cli) (лучше всего с помощью `pipx`): `pipx install gnome-extensions-cli`. С помощью этого расширения можно искать и устанавливать расширения Gnome:
+
+    gext list
+    gext list --all
+    gext search ddterm
+    gext install ...
 
 
 ## Nautilus (файловый менеджер)

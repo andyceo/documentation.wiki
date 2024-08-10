@@ -29,6 +29,24 @@
 
         sudo xrandr --addmode VGA-0 "1680x1050_60.00"
 
+  Еще раз:
+
+      cvt 1600 900 60
+      # 1600x900 59.95 Hz (CVT 1.44M9) hsync: 55.99 kHz; pclk: 118.25 MHz
+      Modeline "1600x900_60.00"  118.25  1600 1696 1856 2112  900 903 908 934 -hsync +vsync
+
+      xrandr --newmode "1600x900_60.00"  118.25  1600 1696 1856 2112  900 903 908 934 -hsync +vsync
+      xrande --listmonitors
+      xrandr --addmode VGA-1-1 1600x900_60.00
+
+  Сделать изменения постоянными:
+
+      nano ~/.xprofile
+      xrandr --newmode "1600x900_60.00"  118.25  1600 1696 1856 2112  900 903 908 934 -hsync +vsync
+      xrandr --addmode VGA-1-1 1600x900_60.00
+
+  Подробнее: [How do I set a custom resolution?](https://askubuntu.com/questions/377937/how-do-i-set-a-custom-resolution)
+
 - `nvidia-prime`: переключение между видеокартами из консоли
 
         sudo service lightdm stop

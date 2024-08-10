@@ -14,9 +14,12 @@ Flatpak
 - `/var/lib/flatpak/exports/share`
 - `/home/andyceo/.local/share/flatpak/exports/share`
 
-После перезагрузки эти папки будут добавлены в эту переменную.
+После перезагрузки эти папки будут добавлены в эту переменную, поэтому предупреждение можно проигнорировать.
 
 Данные приложений будут храниться в `$HOME/.var`.
+
+
+## Основные команды для работы с flatpak
 
 Вывести список всех репозиториев:
 
@@ -37,3 +40,11 @@ Flatpak
 
     flatpak list
     flatpak list --app
+
+Удалить приложение:
+
+    flatpak uninstall org.remmina.Remmina
+
+Удалить приложение и все его данные:
+
+    flatpak uninstall --delete-data org.remmina.Remmina

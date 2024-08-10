@@ -75,18 +75,49 @@
 На этом установка завершена, и можно начать обустраивать систему под свои нужды.
 
 
-- **Установка основных утилит**: `sudo apt install htop mc git neofetch btrfs-compsize`. После этого утилиты показывают:
-  - `htop`: 16 tasks 1 thr 87 kthr 1 running
-  - `neofetch`: 457 (dpkg) installed
-  - `df -hT`: 782 Mb used (root filesystem)
-  - memory used: 93 Mb
+## Установка основных утилит
+
+    sudo apt install htop mc git neofetch btrfs-compsize
+
+После этого утилиты показывают:
+
+- `htop`: 16 tasks 1 thr 87 kthr 1 running
+- `neofetch`: 457 (dpkg) installed
+- `df -hT`: 782 Mb used (root filesystem)
+- memory used: 93 Mb
+
+
+## Настройка Gnome
+
+См. страницу [Gnome](Gnome)
+
+
+## Установка основных приложений (из репозиториев + flatpak)
+
 - Установка базовых пакетов для Python: `sudo apt install python-is-python3 python3.11-venv`
+- Установка pipx для нормальной современной установки полезных приложений Python (вместо `pip`): `sudo apt install pipx`. Прописать директорию с бинарниками от pipx в `PATH`: `pipx ensurepath`
+- Установа Ansible и sshpass для работы с удаленными хостами: `sudo apt install ansible sshpass`
 - Настройка сети в единообразном стиле (пакет ifupdown, Network Manager, systemd. см. https://www.debian.org/doc/manuals/debian-reference/ch05.en.html)
 - [Установка и настройка SSH](SSH): создать ключ, скопировать публичный ключ к репозиториям и на другие машины
 - Установка и настройка Gnome: `sudo tasksel` и выбрать Gnome. Настроить как написано здесь: [Gnome](Gnome)
-- Установить Telegram: `sudo apt install telegram-desktop`
+
+- Установка Remmina: `sudo apt install remmina`. Запускать ее в Wayland при работе с несколькими мониторами надо так:
+
+      GDK_BACKEND=x11 remmina  # возможно, нужно добавить GDK_SCALE=1, см. https://gitlab.com/Remmina/Remmina/-/issues/2686#note_1959773913
+
+  Тогда Remmina корректно работает с несколькими мониторами и выбирает только один, если ей указать идентификатор монитора в настройках соединения.
+
+  Также можно добавить ярлык, в котором указать необходимую переменную окружения. Для этого нужно изменить строчку `Exec=remmina -i` на `Exec=env GDK_BACKEND=x11 remmina -i`.
+
+- Установка [ddterm](https://github.com/ddterm/gnome-shell-extension-ddterm/blob/master/docs/INSTALL.md) (quake-style terminal):
+  1. Сначала [скачать](https://github.com/ddterm/gnome-shell-extension-ddterm/releases) подходящий архив zip
+  2. Затем установить его: `gnome-extensions install -f /path/to/ddterm@amezin.github.com.shell-extension.zip`
+  3. Перезапустить Gnome Shell (выйти и зайти обратно пользователем)
+  4. Включить расширение: gnome-extensions enable ddterm@amezin.github.com
+
+- Установка Nextcloud Desktop Client: `sudo apt install nextcloud-desktop`
 
 
+## Ссылки:
 
-Ссылки:
 - [Installing Debian with BTRFS, Snapper backups and GRUB-BTRFS](https://medium.com/@inatagan/installing-debian-with-btrfs-snapper-backups-and-grub-btrfs-27212644175f)

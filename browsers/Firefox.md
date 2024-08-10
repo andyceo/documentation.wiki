@@ -21,6 +21,20 @@ Firefox
 См. также https://askubuntu.com/questions/1477892/firefox-refuse-to-use-gpu-hardware-acceleration-with-nvidia-gpu-how-to-fix
 
 
+### Тонкая настройка кешей
+
+- `browser.cache.disk.enable` to enable/disable disk cache
+- `browser.cache.disk.smart_size.first_run` to control whether the maximum disk cache size is automatically set (I disabled this just to be safe, may no longer be relevant?)
+- `browser.cache.disk.capacity`
+- `browser.cache.memory.enable` to enable/disable memory cache
+- `browser.cache.memory.capacity` to set the maximum memory cache size
+
+
+### Разные настройки
+
+-  `layout.css.devPixelsPerPx` -> 1.5 That corresponds to 150% of the classic font size (default is -1)
+
+
 ## Разное
 
 Посмотреть количество открытых вкладок (табов):
