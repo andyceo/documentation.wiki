@@ -31,6 +31,9 @@ Flatpak
 - Brave Browser: `flatpak install flathub com.brave.Browser`
 - Telegram: `flatpak install flathub org.telegram.desktop`
 - VSCodium: `flatpak install flathub com.vscodium.codium`
+- Discord: `flatpak install com.discordapp.Discord`
+- Flatseal: `flatpak install com.github.tchx84.Flatseal`
+- OBS Studio: `flatpak install com.obsproject.Studio`
 
 Посмотреть, где находится исполняемый файл Telegram:
 

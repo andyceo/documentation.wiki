@@ -77,12 +77,12 @@
 
 ## Установка основных утилит
 
-    sudo apt install htop mc git neofetch btrfs-compsize
+    sudo apt install htop mc git neofetch btrfs-compsize attr
 
 После этого утилиты показывают:
 
 - `htop`: 16 tasks 1 thr 87 kthr 1 running
-- `neofetch`: 457 (dpkg) installed
+- `neofetch`: 458 (dpkg) installed
 - `df -hT`: 782 Mb used (root filesystem)
 - memory used: 93 Mb
 
@@ -116,6 +116,7 @@
   4. Включить расширение: gnome-extensions enable ddterm@amezin.github.com
 
 - Установка Nextcloud Desktop Client: `sudo apt install nextcloud-desktop`
+- Установка [`flatpak`](flatpak) и полезных программ, которые он предоставляет
 
 
 ## Ссылки:

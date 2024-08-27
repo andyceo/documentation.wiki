@@ -54,12 +54,14 @@ bees
 
     sudo BEESHOME="`pwd`/${UUID}/@.beeshome" DB_SIZE=$((1024*1024*1024)) ./bees --loadavg-target 0.9 $UUID
 
-Последующие запуски:
+Последующие запуски (можно запускать в одну строку):
 
-    cd ~/Projects/bees/bin
-    UUID=`ls -d */ | tr -d "/"`
-    sudo mount /dev/disk/by-uuid/$UUID $UUID -osubvol=/
-    sudo BEESHOME="`pwd`/${UUID}/@.beeshome" DB_SIZE=$((1024*1024*1024)) ./bees --loadavg-target 0.9 $UUID
+    cd ~/Projects/bees/bin && \
+    UUID=`ls -d */ | tr -d "/"` && \
+    echo "UUID=$UUID" && \
+    sudo mount /dev/disk/by-uuid/$UUID $UUID -osubvol=/ && \
+    sudo BEESHOME="`pwd`/${UUID}/@.beeshome" DB_SIZE=$((1024*1024*1024)) ./bees --loadavg-target 0.9 $UUID &&
+    sudo umount $UUID
 
 
 ## Настройка
