@@ -549,12 +549,6 @@ auto eth0
 
     2. После того как Dropbox окончательно синхронизируется (т.е. когда `./dropbox.py status` выдаст `Idle`), нужно создать симлинки из моей папки `Dropbox/home` на соответствующие файлы и папки в своей домашней директории `~`, а также удалить этот скрипт `dropbox.py`, т.к. в папке `Dropbox/home` он уже есть, и его можно вызывать просто: `dropbox`.
 
-3. **[etckeeper](https://github.com/andyceo/documentation/wiki/etckeeper)**. Устанавливаем etckeeper (эта программа нужна для сохранения всех настроек папки /etc):
-
-        sudo aptitude install etckeeper
-
-    Затем настраиваем etckeeper в соответствии с [этой инструкцией](https://github.com/andyceo/documentation/wiki/etckeeper).
-
 7. **whoopsie**. В Ubuntu 12.04 как в серверной, так и в десктопной редакции есть пакет `whoopsie`. Он собирает и отсылает информацию о различных падениях. Можно его просто удалить: `sudo aptitude purge whoopsie`
 
     Полезные ссылки:

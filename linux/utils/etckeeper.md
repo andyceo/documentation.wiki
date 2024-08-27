@@ -1,11 +1,12 @@
-etckeeper - это система отслеживания изменений конфигурационных файлов в каталоге `/etc`. Она отслеживает изменения с помощью одной из DVCS: hg, git, bzr, darcs.
+etckeeper
+=========
+
+`etckeeper` - это система отслеживания изменений конфигурационных файлов в каталоге `/etc`. Она отслеживает изменения с помощью одной из DVCS: hg, git, bzr, darcs.
 
 
 ## Установка
 
-```bash
-sudo aptitude install etckeeper
-```
+    sudo aptitude install etckeeper
 
 
 ## Настройка

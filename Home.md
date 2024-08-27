@@ -119,10 +119,6 @@
     - [Yandex.Tank](YandexTank)
 - Облака
     - [Azure](Azure)
-- Терминалы, bash
-    - [bash](bash)
-    - [screen](screen)
-    - [tmux](tmux)
 - VoIP
     - [Asterisk](Asterisk)
     - [Sip-клиенты (софтфоны)](Sip-clients)
@@ -138,17 +134,25 @@
 - Кластеры
     - [Kubernetes](Kubernetes)
     - [KubernetesArchitecture](Kubernetes Architecture)
+- ОС Linux: настройка и специфические утилиты
+  - Терминалы, bash
+    - [bash](bash)
+    - [screen](screen)
+    - [tmux](tmux)
+  - Разные утилиты
+    - [systemd](systemd): включает в себя команды `systemctl`, `journalctl`
+    - [etckeeper](etckeeper)
+    - [earlyoom](earlyoom)
+    - [logrotate](logrotate)
+    - [Midnight Commander](mc)
 - ОС Windows
     - [WindowsXP](WindowsXP)
     - [Windows7](Windows7)
 - Разное
     - [Technologies](Technologies)
     - [SSL](SSL)
-    - [etckeeper](etckeeper)
     - [Роутеры и OpenWRT](OpenWRT)
     - [Ansible](Ansible)
-    - [logrotate](logrotate)
-    - [Midnight Commander](mc)
     - [DokuWiki](DokuWiki)
     - [memcached](memcached)
     - [ModernCV](ModernCV)
