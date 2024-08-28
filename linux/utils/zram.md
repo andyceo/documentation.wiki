@@ -7,3 +7,10 @@ zram
 
     sudo apt install zram-config
     sudo reboot
+
+
+## Ссылки:
+
+- [zram - ArchWiki](https://wiki.archlinux.org/title/Zram)
+- [Zram - Debian Wiki](https://wiki.debian.org/ZRam)
+- [Zram - LinuxReviews](https://linuxreviews.org/Zram)

@@ -135,19 +135,24 @@
     - [Kubernetes](Kubernetes)
     - [KubernetesArchitecture](Kubernetes Architecture)
 - ОС Linux: настройка и специфические утилиты
-  - Терминалы, bash
-    - [bash](bash)
-    - [screen](screen)
-    - [tmux](tmux)
-  - Разные утилиты
-    - [systemd](systemd): включает в себя команды `systemctl`, `journalctl`
-    - [etckeeper](etckeeper)
-    - [earlyoom](earlyoom)
-    - [logrotate](logrotate)
-    - [Midnight Commander](mc)
+    - Терминалы, bash
+        - [bash](bash)
+        - [screen](screen)
+        - [tmux](tmux)
+    - Разные утилиты
+        - [systemd](systemd): включает в себя команды `systemctl`, `journalctl`
+        - [etckeeper](etckeeper)
+        - [earlyoom](earlyoom)
+        - [logrotate](logrotate)
+        - [Midnight Commander](mc)
+        - [swap](swap): все о файле подкачки в Linux
+        - [zram](zram):
+        - [zswap](zswap)
 - ОС Windows
     - [WindowsXP](WindowsXP)
     - [Windows7](Windows7)
+    - [Windows10](Windows10)
+    - [PortableApps](PortableApps)
 - Разное
     - [Technologies](Technologies)
     - [SSL](SSL)
