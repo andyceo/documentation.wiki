@@ -34,6 +34,7 @@ Flatpak
 - Discord: `flatpak install com.discordapp.Discord`
 - Flatseal: `flatpak install com.github.tchx84.Flatseal`
 - OBS Studio: `flatpak install com.obsproject.Studio`
+- [Frog](Frog): `flatpak install flathub com.github.tenderowl.frog`
 
 Посмотреть, где находится исполняемый файл Telegram:
 
