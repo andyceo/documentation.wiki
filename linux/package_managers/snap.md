@@ -17,3 +17,4 @@
 - обновить пакет из канала `beta`: `sudo snap refresh --channel=beta vlc`
 - удалить пакет: `sudo snap remove vlc`
 - удалить пакет и все его системные, пользовательские файлы и конфигурацию: `sudo snap remove vlc --purge`
+- удалить кеш `snapd` можно в любой момент, не останавливая сервис: `sudo rm -rf /var/lib/snapd/cache/*`
