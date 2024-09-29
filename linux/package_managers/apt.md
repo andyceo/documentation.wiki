@@ -1,3 +1,6 @@
+apt
+===
+
 Здесь рассказывается о работе с пакетным менеджером `apt` (используется в дистрибутиве Debian, а также его производных Ubuntu и др.) и его обертками, такими, как `aptitude`, `apt-get` и т.п., а также других утилит работы с пакетами, например `dpkg`.
 
 
@@ -24,11 +27,8 @@
 
 - Показать список всех подключенных репозиториев:
 
-        sudo apt-cache policy
-
-    или
-
-        sudo grep -Erh ^deb /etc/apt/sources.list*
+        sudo apt policy  # или sudo apt-cache policy
+        # или sudo grep -Erh ^deb /etc/apt/sources.list*
 
 После (или лучше до) добавления репозитория, может понадобиться добавить ключ для этого репозитория, см. раздел *Ключи репозиториев*.
 
@@ -81,19 +81,30 @@
 
         sudo aptitude hold <имя пакета>
 
-Заметим, что `aptitude` использует отличный от `apt-get` и `dselect` метод регистрации зафиксированных пакетов. Определить, какие пакеты зафиксированы через `aptitude`, можно с помощью:
+  Заметим, что `aptitude` использует отличный от `apt-get` и `dselect` метод регистрации зафиксированных пакетов. Определить, какие пакеты зафиксированы через `aptitude`, можно с помощью:
 
-    aptitude search "~ahold"
+      aptitude search "~ahold"
 
-Если вы хотите проверить, какие пакеты зафиксированы через `apt-get`, используйте
+  Если вы хотите проверить, какие пакеты зафиксированы через `apt-get`, используйте
 
-    dpkg --get-selections | grep hold
+      dpkg --get-selections | grep hold
 
-Источник: http://www.debian.org/releases/stable/mips/release-notes/ch-upgrading.ru.html#package-status
+  Источник: http://www.debian.org/releases/stable/mips/release-notes/ch-upgrading.ru.html#package-status
 
-Можно посмотреть, из какого именно источника будет установлен тот или иной пакет:
+  Можно посмотреть, из какого именно источника будет установлен тот или иной пакет:
 
-    sudo apt-cache policy htop
+      sudo apt policy htop  # или sudo apt-cache policy htop
+
+- Установить в Debian 12 ядро Linux из репозитория backports (установим kernel metapackage `linux-image-amd64`):
+
+      sudo apt install -t bookworm-backports linux-image-amd64
+
+  Также, надо установить и пакет `linux-headers-amd64` из бекпортов, если он тоже установлен. Проверить, установлен ли пакет `linux-headers-amd64`:
+
+      sudo apt policy linux-headers-amd64
+      # или sudo apt list --installed "linux-headers-*amd64"
+
+  В основном, он устанавливается, если нужно собирать проприетарный драйвер Nvidia, используя технологию `dkms`.
 
 
 ## apt-get
@@ -106,8 +117,8 @@
 - `apt-get install pkg` – установить pkg
 - `apt-get remove pkg` – удалить pkg
 - `apt-get autoremove` – удалить устаревшие пакеты
-- `apt-get -f install` – попытаться исправить сломаные пакеты(зависимости)
-- `dpkg --configure -a` – попытаться исправить сломаные пакеты(зависимости)
+- `apt-get -f install` – попытаться исправить сломанные пакеты (зависимости)
+- `dpkg --configure -a` – попытаться исправить сломанные пакеты (зависимости)
 - `dpkg -i pkg.deb` – установить пакет из файла pkg.deb
 - файл `/etc/apt/sources.list` – список репозиториев APT
 - `grep ^Package: /var/lib/apt/lists/ppa.launchpad.net_*_Packages` - посмотреть список всех пакетов из всех ppa локально
