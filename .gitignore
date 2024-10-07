@@ -9,3 +9,7 @@ venv/
 
 # PyCharm
 .idea/
+
+# QOwnNotes: local database and trash
+notes.sqlite
+trash

@@ -91,10 +91,13 @@
     - [Grafana](Grafana)
     - [Prometheus](Prometheus)
 - IDEs и редакторы
-    - [PyCharm](PyCharm)
+    - [PyCharm](PyCharm): редактор кода для Python
     - [PhpStorm](PhpStorm)
     - [Eclipse](Eclipse)
     - [vi](vi)
+    - [VSCodium](VSCodium): свободная версия VSCode
+    - [Lapce](Lapce): редактор кода на Rust, похож на IDEA
+    - [Zettlr](Zettlr): редактор для ученых
 - Drupal
     - [Drush](Drush)
     - [Drupal 8](Drupal-8)

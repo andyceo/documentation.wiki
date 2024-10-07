@@ -27,14 +27,16 @@ Flatpak
 
 Установить основные программы:
 
-- Firefox: `flatpak install flathub org.mozilla.firefox`
+- [Firefox](Firefox): `flatpak install flathub org.mozilla.firefox`
 - Brave Browser: `flatpak install flathub com.brave.Browser`
 - Telegram: `flatpak install flathub org.telegram.desktop`
-- VSCodium: `flatpak install flathub com.vscodium.codium`
+- [VSCodium](VSCodium): `flatpak install flathub com.vscodium.codium`
 - Discord: `flatpak install com.discordapp.Discord`
 - Flatseal: `flatpak install com.github.tchx84.Flatseal`
 - OBS Studio: `flatpak install com.obsproject.Studio`
 - [Frog](Frog): `flatpak install flathub com.github.tenderowl.frog`
+- [Lapce](Lapce): `flatpak install flathub dev.lapce.lapce`
+- [Zettlr](Zettlr) `flatpak install flathub com.zettlr.Zettlr`
 
 Посмотреть, где находится исполняемый файл Telegram:
 
