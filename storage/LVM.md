@@ -321,7 +321,7 @@ LVM: Logical Volume Manager
 
     resize2fs -p /dev/vg_blah/lv_blah 9G
 
-Потом уменьшим размер логического тома:
+Потом уменьшим размер логического тома до `9G` (чтобы уменьшить **на** `9G`, надо прописывать минус в начале, `-L -9G`):
 
     lvreduce -L 9G /dev/vg_blah/lv_blah
 

@@ -149,6 +149,7 @@
         - [earlyoom](earlyoom)
         - [logrotate](logrotate)
         - [Midnight Commander](mc)
+        - [fstab](fstab): все о файле `/etc/fstab` в Linux
         - [swap](swap): все о файле подкачки в Linux
         - [zram](zram):
         - [zswap](zswap)

@@ -37,6 +37,9 @@ Flatpak
 - [Frog](Frog): `flatpak install flathub com.github.tenderowl.frog`
 - [Lapce](Lapce): `flatpak install flathub dev.lapce.lapce`
 - [Zettlr](Zettlr) `flatpak install flathub com.zettlr.Zettlr`
+- Warehouse: `flatpak install flathub io.github.flattool.Warehouse`
+- GPU-Viewer:`flatpak install flathub io.github.arunsivaramanneo.GPUViewer`
+- CPU-X: `flatpak install flathub io.github.thetumultuousunicornofdarkness.cpu-x`
 
 Посмотреть, где находится исполняемый файл Telegram:
 

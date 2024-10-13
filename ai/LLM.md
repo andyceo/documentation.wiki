@@ -5,11 +5,7 @@ LLM (Large Language Models)
 
 Программы, позволяющие хостить LLM (производить инференс):
 
-- [Ollama](https://ollama.com/) ([Github](https://github.com/ollama/ollama))
-    - Установить на удаленном хосте следующие переменные:
-        - `OLLAMA_ORIGINS`: `*` | `chrome-extension://*` | `moz-extension://*` (можно перечислить через запятую)
-        - `OLLAMA_MODELS`: `G:\AI\Ollama\models`
-        - `OLLAMA_HOST`: `0.0.0.0`
+- [Ollama](Ollama)
 - [MLC LLM](https://llm.mlc.ai/) ([Github](https://github.com/mlc-ai/mlc-llm))
 
 Клиенты к моделям:

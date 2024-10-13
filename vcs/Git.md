@@ -129,10 +129,10 @@ Git
 
 ### Работа с субмодулями
 
-`submodule` позволяет добавлять посторонние репозитории в отдельную папку проекта. Подробности: `git help submodule`.  Недостатки:
+`submodule` позволяет добавлять посторонние репозитории в отдельную папку проекта. Подробности: `git help submodule`.
 
-1. Команда `git archive` игнорирует подмодули
-2. в рабочей копии после `git checkout` надо выполнять `git submodule update –init`
+
+#### Добавление субмодуля
 
 Добавить подмодуль в текущий репозиторий (выполнять в папке репозитория):
 
@@ -150,24 +150,38 @@ Git
 
     git submodule foreach "(git checkout master; git pull; cd ..; git add '$path'; git commit -m 'Submodule Sync')"
 
+
+#### Удаление субмодуля:
+
+Начиная с 2022 года, это можно сделать одной командой:
+
+    git rm <path-to-submodule>
+
+и закоммитить. Однако файлы субмодуля не удаляются из подпапки `.git`, чтобы, [согласно документации](https://git-scm.com/docs/gitsubmodules#:%7E:text=file%20system%2C%20but-,the%20Git%20directory%20is%20kept%20around,-as%20it%20to), **"to make it possible to checkout past commits without requiring fetching from another repository"**. Также субмодуль не удаляется из конфигурации. Убрать файлы и настройки субмодуля можно командами:
+
+    rm -rf .git/modules/<path-to-submodule>
+    git config --remove-section submodule.<path-to-submodule>
+
+Полезная ссылка: https://stackoverflow.com/questions/1260748/how-do-i-remove-a-submodule
+
+
+#### Другие возможности
+
 Посмотреть все подмодули в репозитории можно несколькими способами:
 
 - `cat .gitmodules` - этот файл читает команда `git submodule init`
 - `git submodule status` - показать список и статус всех субмодулей в репозитории
 - `git submodule status --recursive` - то же самое, но рекурсивно. Упадет с ошибкой, если какой-то подмодуль не был извлечен
 
-Удалить субмодуль:
-
-    git rm <path-to-submodule>
-
-и закоммитить. Однако некоторые настройки субмодуля не удаляются из подпапки `.git`. Убрать их можно командами:
-
-    rm -rf .git/modules/<path-to-submodule>
-    git config --remove-section submodule.<path-to-submodule>
-
 Обновить заданный субмодуль с перезаписью всех изменений внутри:
 
     git submodule update --init --force --remote <module-name>
+
+
+#### Недостатки субмодулей
+
+1. Команда `git archive` игнорирует подмодули
+2. в рабочей копии после `git checkout` надо выполнять `git submodule update –init`
 
 
 ### Работа с несколькими удаленными серверами (git remote) в одном репозитории
@@ -413,7 +427,7 @@ subtree История коммитов из внешнего проекта п�
 
 - Gitlab
 - [GitPrep](http://gitprep.yukikimoto.com/), [Opennet](http://www.opennet.ru/opennews/art.shtml?num=44431)
-- [Cogs](https://gogs.io/)
+- [Gogs](https://gogs.io/)
 - [GitBucket](https://gitbucket.github.io/gitbucket-news/)
 - gitolite
 
