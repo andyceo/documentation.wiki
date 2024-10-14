@@ -1,0 +1,5 @@
+- когда удаляешь шрифт, остается .uuid: https://unix.stackexchange.com/questions/622797/files-uuid-remain-after-package-removal
+- Красивый тонкий шрифт: fonts-horai-umefont
+- удалил также fonts-noto-cjk
+- удалил fonts-ancient-scripts
+- удалил fonts-thai-tlwg (метапакет) и fonts-tlwg-garuda fonts-tlwg-garuda-ttf fonts-tlwg-kinnari fonts-tlwg-kinnari-ttf fonts-tlwg-laksaman fonts-tlwg-laksaman-ttf fonts-tlwg-loma fonts-tlwg-loma-ttf fonts-tlwg-mono fonts-tlwg-mono-ttf fonts-tlwg-norasi fonts-tlwg-norasi-ttf fonts-tlwg-purisa fonts-tlwg-purisa-ttf fonts-tlwg-sawasdee fonts-tlwg-sawasdee-ttf fonts-tlwg-typewriter fonts-tlwg-typewriter-ttf fonts-tlwg-typist fonts-tlwg-typist-ttf

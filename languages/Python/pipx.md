@@ -21,3 +21,5 @@ pipx
 - `shell-gpt[litellm]` - LLM в консоли
 - `yt-dlp` - может загружать видео с ютуба и прочие медиа-файлы с других ресурсов тоже. [Настйрока](yt-dlp.md)
 - `ansible-lint`: [утилита](https://ansible.readthedocs.io/projects/lint/) для проверки качества ansible-ролей, плейбуков и пр.
+- `oterm`: текстовый терминал для [Ollama](Ollama) (работы с LLM)
+- `rich-cli`: раскраска любых файлов (колорайзер)
