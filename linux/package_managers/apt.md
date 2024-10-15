@@ -95,7 +95,7 @@ apt
 
       sudo apt policy htop  # или sudo apt-cache policy htop
 
-- Установить в Debian 12 ядро Linux из репозитория backports (установим kernel metapackage `linux-image-amd64`):
+- Установить в Debian 12 Bookworm ядро Linux из репозитория backports (установим kernel metapackage `linux-image-amd64`):
 
       sudo apt install -t bookworm-backports linux-image-amd64
 
@@ -105,6 +105,25 @@ apt
       # или sudo apt list --installed "linux-headers-*amd64"
 
   В основном, он устанавливается, если нужно собирать проприетарный драйвер Nvidia, используя технологию `dkms`.
+
+- Также, нужно даже для Intel GPU поставить закрытую прошивку (по умолчанию тоже поставится из бэкпортов, если ядро поставили оттуда):
+
+       sudo apt install firmware-intel-graphics
+
+  иначе при сборке `initramfs` будет ругань вида:
+
+      W: Possible missing firmware /lib/firmware/i915/mtl_gsc_1.bin for module i915
+      W: Possible missing firmware /lib/firmware/i915/dg2_huc_gsc.bin for module i915
+      W: Possible missing firmware /lib/firmware/i915/mtl_huc_gsc.bin for module i915
+      W: Possible missing firmware /lib/firmware/i915/mtl_guc_70.bin for module i915
+      W: Possible missing firmware /lib/firmware/i915/xe2lpd_dmc.bin for module i915
+
+  Узнать, что для решения этих ворнингов нужен именно пакет `firmware-intel-graphics`, можно с помощью утилиты `apt-file`:
+
+      sudo apt install apt-file
+      sudo apt-file update
+      apt-file search mtl_gsc
+      > firmware-intel-graphics: /lib/firmware/i915/mtl_gsc_1.bin
 
 
 ## apt-get
