@@ -8,15 +8,15 @@ apt
 
 - Показать список всех ключей:
 
-        sudo apt-key list
+      sudo apt-key list
 
 - Удалить ключ:
 
-        sudo apt-key del "3820 03C2 C8B7 B4AB 813E 915B 14E4 9429 73C6 2A1B"
+      sudo apt-key del "3820 03C2 C8B7 B4AB 813E 915B 14E4 9429 73C6 2A1B"
 
   или указав только последние 8 символов ключа:
 
-        sudo apt-key del 73C62A1B
+      sudo apt-key del 73C62A1B
 
 После удаления или добавления ключей нужно запустить обновление списка пакетов:
 
@@ -27,8 +27,8 @@ apt
 
 - Показать список всех подключенных репозиториев:
 
-        sudo apt policy  # или sudo apt-cache policy
-        # или sudo grep -Erh ^deb /etc/apt/sources.list*
+      sudo apt policy  # или sudo apt-cache policy
+      # или sudo grep -Erh ^deb /etc/apt/sources.list*
 
 После (или лучше до) добавления репозитория, может понадобиться добавить ключ для этого репозитория, см. раздел *Ключи репозиториев*.
 
@@ -43,43 +43,53 @@ apt
 
 - Показать список неиспользуемых пакетов (которые ставились как зависимости, а теперь остались одни):
 
-        deborphan
+      deborphan
 
-    Для использования, потребуется установить одноименный пакет. Удалить пакеты, которые показал `deborphan`:
+  Для использования, потребуется установить одноименный пакет. Удалить пакеты, которые показал `deborphan`:
 
-        sudo deborphan | xargs sudo apt-get -y remove --purge
+      sudo deborphan | xargs sudo apt-get -y remove --purge
 
 - Показать список установленных пакетов:
 
-        dpkg --list
+      dpkg --list
 
-    или установить пакет `apt-show-versions` и выполнить одноименную команду:
+  или установить пакет `apt-show-versions` и выполнить одноименную команду:
 
-        apt-show-versions
+      apt-show-versions
 
-    Вычистить (purge) удаленные пакеты (со статусом `rc`), чье имя начинается на `linux`: 
+  Вычистить (purge) удаленные пакеты (со статусом `rc`), чье имя начинается на `linux`:
 
-        dpkg --list | grep "^rc *linux-" | cut -d " " -f 3 | xargs sudo apt-get -y remove --purge
+      dpkg --list | grep "^rc *linux-" | cut -d " " -f 3 | xargs sudo apt-get -y remove --purge
 
 - Показать количество установленных пакетов:
 
-        dpkg --list | wc --lines
+      dpkg --list | wc --lines
 
 - Показать список файлов установленного пакета:
 
-        dpkg -L <PACKAGE_NAME>
+      dpkg -L <PACKAGE_NAME>
+
+- Найти, какому пакету принадлежит файл:
+
+      dpkg -S <pattern>
+
+  или с помощью утилиты `apt-file`:
+
+      sudo apt install apt-file  # установка утилиты
+      sudo apt-file update  # обновление индекса
+      apt-file search <pattern>
 
 - Показать все пакеты, для которых нет репозитория (не принадлежат ни одному репозиторию):
 
-        sudo aptitude search ~o
+      sudo aptitude search ~o
 
 - Как обновить пакет Ubuntu-Debian? (т.е. программу):
 
-        sudo aptitude upgrage <имя пакета>
+      sudo aptitude upgrage <имя пакета>
 
 - Как зафиксировать пакет Ubuntu-Debian от обновления?
 
-        sudo aptitude hold <имя пакета>
+      sudo aptitude hold <имя пакета>
 
   Заметим, что `aptitude` использует отличный от `apt-get` и `dselect` метод регистрации зафиксированных пакетов. Определить, какие пакеты зафиксированы через `aptitude`, можно с помощью:
 
@@ -108,7 +118,7 @@ apt
 
 - Также, нужно даже для Intel GPU поставить закрытую прошивку (по умолчанию тоже поставится из бэкпортов, если ядро поставили оттуда):
 
-       sudo apt install firmware-intel-graphics
+      sudo apt install firmware-intel-graphics
 
   иначе при сборке `initramfs` будет ругань вида:
 

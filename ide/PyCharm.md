@@ -25,6 +25,25 @@ Help -> Edit Custom VM Options
 Добавить строку `-Dperformance.watcher.unresponsive.interval.ms=0`
 
 
+## Интеграция с менеджером задач (Issue Tracker)
+
+Нужен включенный плагин: Task Management.
+
+Settings -> Tools | Tasks | Servers
+
+Настроим сервер Redmine:
+
+- Убрать галочку Use HTTP Authentication
+- URL:
+- API token:
+
+И задать другие нужные настройки.
+
+Затем: Settings -> Tools | Tasks
+
+См: https://www.jetbrains.com/help/pycharm/managing-tasks-and-context.html
+
+
 ## CodeGPT
 
 - Service: Custom OpenAI Service
