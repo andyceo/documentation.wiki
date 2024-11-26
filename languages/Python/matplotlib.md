@@ -380,3 +380,4 @@ plt.show()
 - https://matplotlib.org/stable/users/explain/quick_start.html
 - https://www.youtube.com/watch?v=OZOOLe2imFo
 - https://www.youtube.com/watch?v=wB9C0Mz9gSo
+- [Все возможные маркеры, доступные в Matplotlib](https://matplotlib.org/stable/api/markers_api.html)

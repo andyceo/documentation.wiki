@@ -30,3 +30,20 @@ LLM (Large Language Models)
 Руководства и статьи:
 
 - [https://www.promptingguide.ai](https://www.promptingguide.ai/) (на русском: [Руководство по промпт-инжинирингу](https://www.promptingguide.ai/ru))
+
+- [Independent analysis of AI models and API providers](https://artificialanalysis.ai/): независимое сравнение моделей 
+
+
+## Квантизация моделей
+
+Interpreting Model Names: What does the Q#_K_M mean in quantized models?
+
+In the context of llama.cpp, Q4_K_M refers to a specific type of quantization method. The naming convention is as follows:
+
+    Q stands for Quantization.
+    4 indicates the number of bits used in the quantization process.
+    K refers to the use of k-means clustering in the quantization.
+    M represents the size of the model after quantization.
+    (S = Small, M = Medium, L = Large).
+
+https://medium.com/@ingridwickstevens/quantization-of-llms-with-llama-cpp-9bbf59deda35

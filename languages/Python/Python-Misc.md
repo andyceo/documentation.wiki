@@ -80,3 +80,12 @@ Pygame полностью зависит от SDL (Simple DirectMedia Layer) и 
 Установить pyxel:
 
     pip install pyxel
+
+
+### Устаревшая инструкция, как нестандартно устанавливать пакеты (из устаревшей инструкции установки gremer)
+
+Устаревший пункт, не обязателен для Python 3.11+:
+
+- поправить пути в файле `venv/lib/python3.10/site-packages/easy-install.pth`: `/home/andyceo/Projects/gremer/3dparty/pylibs` поменять на `/home/andyceo/Projects/gremer/3dparty`
+- аналогично для других установленных библиотек, чья схема папок в git-репозитории отличается от общепринятой
+- эти правки останутся даже после установки/переустановки модуля; подробности см. [Create editable package setup.py in the same root folder as __init__.py](https://stackoverflow.com/questions/58375315/create-editable-package-setup-py-in-the-same-root-folder-as-init-py), [Setting package_dir to ..?](https://stackoverflow.com/questions/17756742/setting-package-dir-to/58429242#58429242), [Setup.py inside installed module](https://stackoverflow.com/questions/21197347/setup-py-inside-installed-module)

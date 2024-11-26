@@ -88,6 +88,17 @@
 - [How do I recover a BTRFS partition that will not mount?](https://askubuntu.com/questions/157917/how-do-i-recover-a-btrfs-partition-that-will-not-mount)
 
 
+## Управление сжатием
+
+Просмотреть текущий статус сжатия папки:
+
+    sudo btrfs property get /path/to/directory compression
+
+Отключить сжатие для данной папки, действует только на новые файлы/папки внутри переданной директории:
+
+    sudo btrfs property set /path/to/directory compression none
+
+
 ## Ошибки и решения
 
 Часто встречается ошибка `BTRFS: could not find root 8` (Ubuntu 16.04). Можно попробовать такое решение:

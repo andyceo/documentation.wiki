@@ -300,3 +300,12 @@
     docker run -it --rm alpine sh -c echo "30 2 */2 * * your_command_goes_here" | crontab - && crond -f -L /dev/stdout
 
 Подробнее см. источник: [Running cron in Docker the Easy Way](https://medium.com/@allanlei/running-cron-in-docker-the-easy-way-4f779bfa9ca7)
+
+
+## Статистика
+
+Отобразить список контейнеров с их именами и объемом используемой памяти в байтах:
+
+      docker stats --format "table {{.Name}}\t{{.MemUsage}}"
+
+Список будет постоянно обновляться, по аналогии с командой `watch`.
