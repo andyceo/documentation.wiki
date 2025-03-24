@@ -109,7 +109,7 @@ apt
 
       sudo apt rdepends htop
 
-- Установить в Debian 12 Bookworm ядро Linux из репозитория backports (установим kernel metapackage `linux-image-amd64`):
+- Установить в Debian 12 Bookworm ядро Linux из репозитория `backports` (установим kernel metapackage `linux-image-amd64`):
 
       sudo apt install -t bookworm-backports linux-image-amd64
 

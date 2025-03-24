@@ -13,3 +13,7 @@ find
 - переименовать все найденные файлы вида `RLE-*.json` в `RLTE-*.json`:
 
       find . -name 'RLE-*.json' -type f -exec sh -c 'mv "{}" `echo "{}" | sed "s/RLE-/RLTE-/g"`' \;
+
+- глобальный поиск и замена в файлах в текущей директории
+
+      find -type f -exec sed -i -e 's/search/replace/g' {} \;

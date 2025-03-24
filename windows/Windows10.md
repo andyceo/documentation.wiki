@@ -93,3 +93,28 @@ Windows Registry Editor Version 5.00
 ## Изменить размер подкачки (swap file), настроить переменные окружения
 
 Run -> sysdm.cpl
+
+
+## Удаление штатных приложений Windows, которые используют GPU
+
+- Удалить "Связь с телефоном": `get-appxpackage *Microsoft.YourPhone* | remove-appxpackage`
+- Удалить SearchApp (https://answers.microsoft.com/en-us/windows/forum/all/how-do-you-disable-searchappexe-from-running-so/c4cb54ae-0763-4160-90fc-4913620b276b):
+
+    The previous answer is unlikely to work because Cortana keeps searchapp.exe running all the time (causing cpus to get hot).
+
+    The following commands worked for me. You have to paste them into in Administrator-level Command Prompt again and again until the timing is right and the "move" works.
+    
+    cd %windir%\SystemApps
+    taskkill /f /im SearchApp.exe
+    move Microsoft.Windows.Search_cw5n1h2txyewy Microsoft.Windows.Search_cw5n1h2txyewy.old
+
+- Удалить Cortana (делать из-под админа): `Get-AppxPackage -allusers Microsoft.549981C3F5F10 | Remove-AppxPackage`
+
+Для очистки видеопамяти:
+
+taskkill /im explorer.exe /f
+taskkill /im dwm.exe /f
+taskkill /im ApplicationFrameHost.exe /f
+taskkill /im ShellExperienceHost.exe /f
+taskkill /im TextInputHost.exe /f
+taskkill /im SearchApp.exe /f

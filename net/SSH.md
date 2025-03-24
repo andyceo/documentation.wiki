@@ -6,21 +6,26 @@ SSH и другие ssh-related утилиты
 
 ## Настройка сервера OpenSSH
 
+Установка:
+
+      apt install openssh-client
+      apt install openssh-server
+
 В конфигурацию по умолчанию внести следующие настройки (файл `/etc/ssh/sshd_config`):
 
-        PermitRootLogin no
-        AuthorizedKeysFile  %h/.ssh/authorized_keys
-        PasswordAuthentication no
-        MaxStartups 10:30:60
-        Banner /etc/issue.net
+     PermitRootLogin no
+     AuthorizedKeysFile  %h/.ssh/authorized_keys
+     PasswordAuthentication no
+     MaxStartups 10:30:60
+     Banner /etc/issue.net
 
 Прежде, чем выставить `PasswordAuthentication no`, сначала нужно скопировать на сервер ключи со всех рабочих машин, с которых планируется входить. Сделать это можно с помощью команды, выполняемой на рабочей станции:
 
-        ssh-copy-id REMOTE_USER@REMOTE_SERVER
+      ssh-copy-id REMOTE_USER@REMOTE_SERVER
 
 Кроме того, я создал файл `/etc/ssh/sshrc`, в котором написал команду для отсылки сообщения на электронную почту при логине пользователя: `sudo nano /etc/ssh/sshrc`
 
-        echo $(date) $SSH_CONNECTION $USER $SSH_TTY | mail -s "ssh login" <yourmail@example.com>
+      echo $(date) $SSH_CONNECTION $USER $SSH_TTY | mail -s "ssh login" <yourmail@example.com>
 
 Перед этим нужно установить пакет `mailutils` (чтобы работала команда `mail`). Об этом смотрите выше пункт "5. **postfix**. Установка почтового сервера postfix".
 

@@ -1,4 +1,4 @@
-from scipy.special import labelmatplotlib
+matplotlib
 ==========
 
 ## Интеграция в различные среды (PyCharm, Jupiter)
