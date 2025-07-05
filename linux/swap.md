@@ -3,8 +3,17 @@ swap
 
 swap - раздел или файл подкачки в Linux
 
+## Файл подкачки на файловой системе (без отдельного раздела)
 
-## Увеличиваем SWAP (создание файла подкачки на ФС ext4)
+### btrfs
+
+    sudo btrfs filesystem mkswapfile --size 2G /swapfile
+    sudo swapon /swapfile
+
+См. https://btrfs.readthedocs.io/en/latest/Swapfile.html
+
+
+### ext4
 
 Протестировано на Ubuntu 16.04
 

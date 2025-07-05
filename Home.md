@@ -46,6 +46,7 @@
     - [Proftpd](Proftpd)
 - Браузеры
     - [Firefox](Firefox)
+    - [Chrome](Chrome)
 - Базы данных и поиск, индексация
     - [MySQL](MySQL)
     - [MongoDB](MongoDB)
@@ -95,7 +96,7 @@
     - [PhpStorm](PhpStorm)
     - [Eclipse](Eclipse)
     - [vi](vi)
-    - [VSCodium](VSCodium): свободная версия VSCode
+    - [VSCode](VSCode): редактор кода VSCode от Microsoft и все его производные (VSCodium)
     - [Lapce](Lapce): редактор кода на Rust, похож на IDEA
     - [Zettlr](Zettlr): редактор для ученых
 - Drupal
