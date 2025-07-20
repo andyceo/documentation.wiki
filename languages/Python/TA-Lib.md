@@ -4,7 +4,18 @@ TA-Lib
 TA-Lib широко используется разработчиками торгового программного обеспечения, которым требуется технический анализ данных финансового рынка.
 
 
-## Установка
+## Установка из исходников базовой C-библиотеки TA-Lib (современный вариант)
+
+Склонировать git-репозиторий:
+
+    git clone git@github.com:TA-Lib/ta-lib.git
+
+Установить:
+
+    sudo ./install
+
+
+## Установка из исходников базовой C-библиотеки TA-Lib (устаревший вариант)
 
 Предустановим компилятор и нужные библиотеки для сборки:
 
@@ -37,7 +48,22 @@ TA-Lib широко используется разработчиками тор
     /usr/local/lib/libta_lib.a
     /usr/local/bin/ta-lib-config
 
-Теперь можно установить библиотеку с помощью `pip`: `pip install ta-lib`
+
+### Установка внутри Google Colab
+
+    url = ‘https://launchpad.net/~mario-mariomedina/+archive/ubuntu/talib/+files'
+    !wget $url/libta-lib0_0.4.0-oneiric1_amd64.deb -qO libta.deb
+    !wget $url/ta-lib0-dev_0.4.0-oneiric1_amd64.deb -qO ta.deb
+    !dpkg -i libta.deb ta.deb!pip install ta-libimport talib
+
+
+## Установка Python-библиотеки TA-Lib (обертка вокруг оригинальной C-библиотеки)
+
+Предварительные требования:
+
+     sudo apt install python-dev-is-python3
+
+Теперь можно установить пакет для Python (обертку для данной библиотеки) с помощью `pip`: `pip install ta-lib`
 
 И проверить из Python: `import talib`. 
 
@@ -49,14 +75,6 @@ TA-Lib широко используется разработчиками тор
 
 - выполните либо: `export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH`
 - либо для постоянного решения вам придется добавить `/usr/local/lib` в `/etc/ld.so.conf` от имени пользователя `root`, а затем запустить `/sbin/ldconfig` (также как `root`)
-
-
-### Установка внутри Google Colab
-
-    url = ‘https://launchpad.net/~mario-mariomedina/+archive/ubuntu/talib/+files'
-    !wget $url/libta-lib0_0.4.0-oneiric1_amd64.deb -qO libta.deb
-    !wget $url/ta-lib0-dev_0.4.0-oneiric1_amd64.deb -qO ta.deb
-    !dpkg -i libta.deb ta.deb!pip install ta-libimport talib
 
 
 ## Различные ссылки

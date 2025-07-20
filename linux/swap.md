@@ -3,12 +3,20 @@ swap
 
 swap - раздел или файл подкачки в Linux
 
+
 ## Файл подкачки на файловой системе (без отдельного раздела)
 
 ### btrfs
 
     sudo btrfs filesystem mkswapfile --size 2G /swapfile
     sudo swapon /swapfile
+
+Для постоянного использования данного Swap-файла при загрузке системы, нужно добавить следующую запись в `fstab` ПОСЛЕ того, как в том же `fstab` будет замонтирована файловая система, содержащая этот Swap-файл:
+
+    cat /etc/fstab
+
+    # swap, manually added at <DATE>
+    /swapfile none swap sw 0 0
 
 См. https://btrfs.readthedocs.io/en/latest/Swapfile.html
 
