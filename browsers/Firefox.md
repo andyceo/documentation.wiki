@@ -1,6 +1,21 @@
 Firefox
 =======
 
+## Установка Firefox в Debian
+
+По умолчанию в Debian используется ESR-версия Firefox (с длительной поддержкой, обновляется раз в несколько месяцев) и она уже установлена (для десктопов).
+
+- https://wiki.debian.org/Firefox
+- https://support.mozilla.org/en-US/kb/install-firefox-linux
+
+
+## Аппаратное ускорение в Firefox при использовании видеокарт Nvidia
+
+...требует установки `nvidia-vaapi-driver`: `apt install nvidia-vaapi-driver`
+
+Или скомпилировать и установить из исходников: https://github.com/elFarto/nvidia-vaapi-driver
+
+
 ## Тонкая настройка (about:config)
 
 После изменения настроек, возможно, придется перезагрузить Firefox.
@@ -44,3 +59,8 @@ Firefox
 Ключ `browser.engagement.max_concurrent_tab_count` покажет число активных вкладок в сессии. Значение не обновляется при закрытии вкладки. Для обновления придется перезапустить браузер.
 
 Ключ `browser.engagement.tab_open_event_count` показывает количество открытых вкладок на текущий момент и обновляется динамически.
+
+Также интересное про тонкую настройку Firefox:
+
+- https://soft-tuning.ru/programmy/7-firefox-настройка-через-config.html
+- https://habr.com/ru/post/136743/

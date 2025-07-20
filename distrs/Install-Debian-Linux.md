@@ -85,9 +85,9 @@
 - memory used: 93 Mb
 
 
-## Настройка Gnome
+## Установка драйверов
 
-См. страницу [Gnome](Gnome)
+...обычно не требуется (поставляется с ядром), но в случае Nvidia можно использовать их проприетарные драйвера: [Nvidia-GPU.md](Nvidia-GPU.md)
 
 
 ## Установка основных приложений (из репозиториев + flatpak)
@@ -96,7 +96,7 @@
 - Установка `net-tools` (чтобы установить `netstat`, его современная замена `ss` уже должна быть установлена): `sudo apt install net-tools`
 - Установка базовых пакетов для Python: `sudo apt install python-is-python3 python3.11-venv`
 - Установка pipx для нормальной современной установки полезных приложений Python (вместо `pip`): `sudo apt install pipx`. Прописать директорию с бинарниками от pipx в `PATH`: `pipx ensurepath`
-- Установа Ansible и sshpass для работы с удаленными хостами: `sudo apt install ansible sshpass`
+- Установка Ansible и sshpass для работы с удаленными хостами: `sudo apt install ansible sshpass`
 - Настройка сети в единообразном стиле (пакет ifupdown, Network Manager, systemd. см. https://www.debian.org/doc/manuals/debian-reference/ch05.en.html)
 - [Установка и настройка SSH](SSH): создать ключ, скопировать публичный ключ к репозиториям и на другие машины
 - Установка и настройка Gnome: `sudo tasksel` и выбрать Gnome. Настроить как написано здесь: [Gnome](Gnome)
@@ -109,53 +109,23 @@
 
   Также можно добавить ярлык, в котором указать необходимую переменную окружения. Для этого нужно изменить строчку `Exec=remmina -i` на `Exec=env GDK_BACKEND=x11 remmina -i`.
 
+- Установка Nextcloud Desktop Client: `sudo apt install nextcloud-desktop`
+- Установка Keepass: `sudo apt install keepass2`
+- Установка [`flatpak`](flatpak) и полезных программ, которые он предоставляет
+
+
+## Настройка Gnome
+
+См. страницу [Gnome](Gnome)
+
+
+### Установка и настройка расширений Gnome (Gnome extensions)
+
 - Установка [ddterm](https://github.com/ddterm/gnome-shell-extension-ddterm/blob/master/docs/INSTALL.md) (quake-style terminal):
     1. Сначала [скачать](https://github.com/ddterm/gnome-shell-extension-ddterm/releases) подходящий архив zip
     2. Затем установить его: `gnome-extensions install -f /path/to/ddterm@amezin.github.com.shell-extension.zip`
     3. Перезапустить Gnome Shell (выйти и зайти обратно пользователем)
     4. Включить расширение: `gnome-extensions enable ddterm@amezin.github.com`
-
-- Установка Nextcloud Desktop Client: `sudo apt install nextcloud-desktop`
-- Установка [`flatpak`](flatpak) и полезных программ, которые он предоставляет
-
-
-## Установка драйверов Nvidia
-
-Основной источник: https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/index.html#debian-installation
-
-Инструкция и пояснения от Debian: https://wiki.debian.org/NvidiaGraphicsDrivers
-
-Установить `gcc`: `sudo apt isntall gcc`
-
-Загрузить ключ (ключ не должен хранится в `/etc/apt/trusted.gpg.d`, потому что ключи оттуда используются для любых репозиториев, у которых не указан `signed-by`):
-
-    curl -fsSL https://developer.download.nvidia.com/compute/cuda/repos/debian12/x86_64/3bf863cc.pub | sudo gpg --dearmor -o /etc/apt/keyrings/nvidia.gpg
-
-Прописать репозиторий:
-
-    echo "deb [signed-by=/etc/apt/keyrings/nvidia.gpg] https://developer.download.nvidia.com/compute/cuda/repos/debian12/x86_64/ /" | sudo tee /etc/apt/sources.list.d/nvidia.list
-
-Обновить список пакетов:
-
-    sudo apt update
-
-Если ядро было установлено из бекпортов, то поставить и заголовки для него: `sudo apt install linux-headers-$(uname -r)`
-
-Установить драйвера:
-
-    sudo apt -V install cuda-drivers  # закрытая архитектура, подойдет как правило для большинства
-    # sudo apt -V install nvidia-open  # открытая архитектура, для новейшего оборудования (от Turing включительно)
-
-Перезагрузить: `sudo reboot`
-
-Выполнить действия после установки и перезагрузки:
-
-    sudo systemctl restart nvidia-persistenced.service
-
-Проверить, что все установилось и работает:
-
-    cat /proc/driver/nvidia/version
-    nvidia-smi
 
 
 ## Ссылки:

@@ -3,7 +3,7 @@ Flatpak
 
 ## Установка в Debian
 
-Официальная инструкция находится [здесь](https://flathub.org/setup/Debian).
+Официальная инструкция находится на [сайте Flatpak](https://flathub.org/setup/Debian) и на [сайте Debian](https://wiki.debian.org/Flatpak).
 
     sudo apt install flatpak  # основная программа
     sudo apt install gnome-software-plugin-flatpak  # плагин Flatpak для Gnome
@@ -27,12 +27,13 @@ Flatpak
 
 Установить основные программы:
 
-- [Firefox](Firefox): `flatpak install flathub org.mozilla.firefox`
-- Brave Browser: `flatpak install flathub com.brave.Browser`
-- Telegram: `flatpak install flathub org.telegram.desktop`
-- [VSCodium](VSCodium): `flatpak install flathub com.vscodium.codium`
+- Telegram: `sudo flatpak install flathub org.telegram.desktop` (официально поддерживается командой Telegram)
+- [VSCodium](VSCodium): `sudo flatpak install flathub com.vscodium.codium` (официальная сборка от команды)
+- Ungoogled Chromium: `sudo flatpak install flathub io.github.ungoogled_software.ungoogled_chromium` (официальная сборка от команды Ungoogled)
+- Flatseal: `sudo flatpak install com.github.tchx84.Flatseal` (официальная сборка)
+- Brave Browser: `sudo flatpak install flathub com.brave.Browser` (официальная сборка)
+- [Firefox](Firefox): `sudo flatpak install flathub org.mozilla.firefox` (официально поддерживается Mozilla)
 - Discord: `flatpak install com.discordapp.Discord`
-- Flatseal: `flatpak install com.github.tchx84.Flatseal`
 - OBS Studio: `flatpak install com.obsproject.Studio`
 - [Frog](Frog): `flatpak install flathub com.github.tenderowl.frog`
 - [Lapce](Lapce): `flatpak install flathub dev.lapce.lapce`
