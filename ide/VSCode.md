@@ -29,3 +29,16 @@ VSCode
 Источник: https://github.com/flathub/com.vscodium.codium/blob/master/README.md#host-shell
 
 Как установить расширение Pylance (закрытые исходники, доступе только в магазине расширений Microsoft) в VSCodium: https://www.flypenguin.de/2023/02/26/use-vscodium-with-microsofts-proprietary-marketplace/
+
+
+## Полезные расширения (для VSCodium, открытый магазин)
+
+- Better Jinja (samuelcolvin)
+- HTML CSS Support (ecmet)
+- IntelliJ IDEA Keybindings (k--kato)
+- Javascript (ES6) (xabikos)
+- Python (ms-python)
+- Python Debugger (ms-python)
+- Roo Code (RooVeterinaryInc)
+- Todo Tree (gruntfuggly)
+- vscode-icons (vscode-icons-team)
