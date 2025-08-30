@@ -230,6 +230,33 @@ Git
 - `git stash drop [stash@{n}]`: удалить указанный коммит из тайника. Если коммит не указан, будет удален последний созданный коммит.
 
 
+## Принять изменения выборочно
+
+Способ с помощью `git checkout`:
+
+    # First, ensure you are on the target branch where you want the folder
+    git checkout target_branch
+
+    # Then, retrieve the specific folder from the source branch
+    git checkout source_branch -- path/to/your/folder
+
+    # Stage and commit the changes
+    git add path/to/your/folder
+    git commit -m "Merged specific folder from source_branch"
+
+Способ с помощью `git cherry-pick`:
+
+    # First, ensure you are on the target branch
+    git checkout target_branch
+
+    # Find the commit hash(es) that contain the changes to the folder on the source branch
+    git log source_branch -- path/to/your/folder
+
+    # Cherry-pick the desired commit(s)
+    git cherry-pick <commit-hash-1>
+    git cherry-pick <commit-hash-2> # If multiple commits are involved
+
+
 ## Разрешение конфликтов
 
 - `git checkout --theirs .`: принять все новые изменения, отбросить старые. НЕДОПИСАНО!
