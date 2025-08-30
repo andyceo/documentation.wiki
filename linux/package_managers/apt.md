@@ -120,6 +120,8 @@ apt
 
   В основном, он устанавливается, если нужно собирать проприетарный драйвер Nvidia, используя технологию `dkms`.
 
+- Вывести установленные ядра Linux: `dpkg --list | egrep -i --color 'linux-image|linux-headers'` см. https://www.cyberciti.biz/faq/debian-ubuntu-linux-delete-old-kernel-images-command/
+
 - Также, нужно даже для Intel GPU поставить закрытую прошивку (по умолчанию тоже поставится из бэкпортов, если ядро поставили оттуда):
 
       sudo apt install firmware-intel-graphics

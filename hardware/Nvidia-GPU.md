@@ -42,9 +42,9 @@ Nvidia
 
 ## Мониторинг карт Nvidia
 
-Штатная утилита: `nvidia-smi`
+Штатная утилита (доступна, если установлены драйверы Nvidia): `nvidia-smi`
 
-Также доступна утилита `nvtop`:
+Также доступна утилита `nvtop` (также мониторит видеокарты AMD):
 
     sudo apt install nvtop
 
@@ -66,3 +66,30 @@ Nvidia
     lspci | grep -i vga
 
     sudo dmesg | grep NVRM
+
+
+## Устранение неполадок
+
+Для карт серии RTX 50xx в Linux нужно использовать только открытые драйвера (пакет nvidia-open).
+
+Есть неполадки с 5060 Ti 16 Gb, нужно попробовать новую версию драйвера, но ее нет в репозитории для Debian: https://bbs.archlinux.org/viewtopic.php?id=306310 
+
+Если при загрузке ядра в логах есть ошибки вида:
+
+    NVRM: This PCI I/O region assigned to your NVIDIA device is invalid:
+    NVRM: BAR1 is 0M @ 0x0 (PCI:0000:0b.0)
+
+то в параметры запуска ядра нужно прописать `pci=realloc`, если это не помогло, то `pci=realloc=off`. Это очень распространённая проблема с распределением ресурсов PCI, то есть с размерами окон памяти и областями, которые требуются устройству PCI (BAR). Изначально они назначаются BIOS, но иногда неправильно или несовместимо, поэтому `pci=realloc` позволяет ядру изменять области. [Источник](https://forums.developer.nvidia.com/t/nvrm-this-pci-i-o-region-assigned-to-your-nvidia-device-is-invalid/229899)
+
+
+# AMD GPU
+
+Если при загрузке ядра в логах есть ошибки вида:
+
+    amdgpu: sdma_v3_0: Failed to load firmware polaris10_sdma.bin
+
+то это скорее всего значит что нужно установить пакет `firmware-amd-graphics`:
+
+    sudo apt install firmware-amd-graphics
+
+После этого, видеокарта от AMD должна заработать корректно.
