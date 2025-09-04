@@ -39,6 +39,42 @@ Nvidia
     cat /proc/driver/nvidia/version
     nvidia-smi
 
+Удалить драйвера можно командой: `sudo apt-get remove --purge nvidia-*`
+
+
+## Фиксирование определенной версии драйвера NVIDIA
+
+Создать файл `/etc/apt/preferences.d/nvidia` со следующим содержимым:
+
+```
+Package: nvidia-*
+Pin: version 580.65.06-1
+Pin-Priority: 1002
+
+Package: libnv*
+Pin: version 580.65.06-1
+Pin-Priority: 1002
+
+Package: libnvidia-*
+Pin: version 580.65.06-1
+Pin-Priority: 1002
+
+Package: libcuda*
+Pin: version 580.65.06-1
+Pin-Priority: 1002
+
+Package: firmware-nvidia-gsp xserver-xorg-video-nvidia libgles-nvidia1 libgles-nvidia2 libglx-nvidia0 libegl-nvidia0 libxnvctrl0
+Pin: version 580.65.06-1
+Pin-Priority: 1002
+```
+
+
+## Параметры ядра (можно задать через GRUB)
+
+Для закрытых драйверов потребуется: `nvidia-drm.modeset=1`
+
+В случае, если подключаешь несколько видеокарт, а они глючат после настройки (определенное сообщение в логах при подключении драйвера), то может помочь эта настройка? `pci=realloc=off`
+
 
 ## Мониторинг карт Nvidia
 

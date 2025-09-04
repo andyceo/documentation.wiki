@@ -68,6 +68,7 @@
       Update NVRAM: Yes (если происходит ошибка и пишет что grub dummy не может быть установлен, то нужно руками подмонтировать `efivars` и установить grub: `grub-install --target=x86_64-efi --efi-directory=efi`. Иногда система может загрузиться по UEFI, но не предоставить переменные в `/sys/firmware/efi/efivars/`)
       os-prober: yes
     - Fix `/etc/fstab`: `mount >> /etc/fstab` и затем поправить его: `nano /etc/fstab`
+    - удостовериться, что EFI-раздел правильно замонтирован в папку `/boot/efi` 
     - Reboot
 
 На этом установка завершена, и можно начать обустраивать систему под свои нужды.
@@ -131,3 +132,32 @@
 ## Ссылки:
 
 - [Installing Debian with BTRFS, Snapper backups and GRUB-BTRFS](https://medium.com/@inatagan/installing-debian-with-btrfs-snapper-backups-and-grub-btrfs-27212644175f)
+
+
+## Обновление Debian 12 Bookworm -> 13 Trixie
+
+- ВАЖНО! Удостовериться, что EFI-раздел подключен в `/boot/efi`, иначе обновления пакета `grub-efi-amd64` не смогут обновить загрузчик 
+
+- подключить новый репо:
+
+        $ cat /etc/apt/sources.list.d/debian.sources
+
+        Types: deb
+        URIs: https://deb.debian.org/debian
+        Suites: trixie trixie-updates
+        Components: main contrib non-free non-free-firmware
+        Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+        Types: deb
+        URIs: https://security.debian.org/debian-security
+        Suites: trixie-security
+        Components: main contrib non-free non-free-firmware
+        Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+- Закомментировать старые репо: `#` (потом можно и удалить)
+
+- sudo apt update
+
+- sudo apt full-upgrade
+
+- sudo reboot
