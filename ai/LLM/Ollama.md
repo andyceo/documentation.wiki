@@ -40,6 +40,14 @@ Environment="OLLAMA_NUM_PARALLEL=1"
 ```
 
 
+## Полезные команды
+
+- удалить все модели, которые соответствуют паттерну `<PATTERN>`:
+
+        ollama ls | grep -i <PATTERN> | awk '{print $1}'  # сначала проверим, какие модели будут выбраны
+        ollama rm $(ollama ls | grep -i <PATTERN> | awk '{print $1}' | xargs echo)  # затем удалим их
+
+
 ## Настройки моделей
 
 Документация для modelfile: https://ollama.readthedocs.io/en/modelfile
@@ -75,6 +83,13 @@ Environment="OLLAMA_NUM_PARALLEL=1"
 - `/set parameter num_ctx 45421`  # q8_0, ollama v0.11.7, 2080Ti + 5060 Ti, Xorg reduced from GPUs
 
 
+### Qwen3:30A3-Thinking
+
+Скачать: `ollama pull hf.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF:UD-Q4_K_XL`
+
+- `/set parameter num_ctx 45718`  # q8_0, ollama v0.11.7, 2080Ti + 5060 Ti, Xorg reduced from GPUs
+
+
 ### Qwen3:32
 
 Скачать: `ollama pull hf.co/unsloth/Qwen3-32B-GGUF:UD-Q4_K_XL`
@@ -84,10 +99,3 @@ Environment="OLLAMA_NUM_PARALLEL=1"
 Скачать: `ollama pull hf.co/unsloth/Qwen3-32B-GGUF:UD-Q3_K_XL`
 
 - `/set parameter num_ctx 20734`  # q8_0, ollama v0.11.7, 2080Ti + 5060 Ti, Xorg reduced from GPUs
-
-
-### Qwen3:30A3-Thinking
-
-Скачать: `ollama pull hf.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF:UD-Q4_K_XL`
-
-- `/set parameter num_ctx 45718`  # q8_0, ollama v0.11.7, 2080Ti + 5060 Ti, Xorg reduced from GPUs
