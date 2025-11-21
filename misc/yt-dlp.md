@@ -3,6 +3,14 @@ yt-dlp
 
 Бывший `youtube-dl`.
 
+## Разные сценарии
+
+- скачать лучшее качество в формате WEBM, используя прокси: `yt-dlp --proxy "http://username:password@your_proxy.com:port" "https://www.youtube.com/watch?v=VIDEO_ID"`
+- download the best quality WEBM under 50MB: `yt-dlp -f "webm[filesize<50M]" <video_url>`
+- download the best quality MP4 instead of WEBM: `yt-dlp -f "best,mp4" <video_url>`
+- download the best available format and recode it to MP4: `yt-dlp <video_url> --recode mp4`
+
+
 ## Скачать субтитры
 
 - посмотреть доступные субтитры для видео: `yt-dlp --list-subs <URL>` 

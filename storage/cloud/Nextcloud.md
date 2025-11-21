@@ -1,6 +1,6 @@
 ## Зайти в контейнер Nextcloud для последующего выполнения команд внутри
 
-    sudo docker container exec -ti --user www-data:www-data <CONTAINER_ID> bash -il
+    sudo docker container exec -ti --user www-data:www-data $(sudo docker ps -q --filter "name=^infrastructure_nextcloud[^-cron]" --filter "status=running") bash -il
 
 При использовании команды выше, будет достаточно выполнять команды `php occ <NEXTCLOUD_COMMAND>`. Они будут выполняться от пользователя `www-data`, под которым и работает Nextcloud внутри контейнера.
 
@@ -19,6 +19,12 @@
 - обновим схему бд (надо делать при выключенном Nextcloud, может занять несколько часов, в зависимости от объема базы, но можно рискнуть и запустить на работающем экземпляре, особенно если объемы небольшие)
 
         php occ db:convert-filecache-bigint
+
+- обновим mime-типы:
+
+        php occ maintenance:repair --include-expensive
+
+- обв
 
 - выключаем режим обслуживания:
 
@@ -39,6 +45,10 @@
 
     sudo docker exec --user www-data <CONTAINER_ID> php occ files:scan --all
     sudo docker exec --user www-data <CONTAINER_ID> php occ files:scan-app-data
+
+Получить `<CONTAINER_ID>` можно с помощью команды:
+
+    sudo docker ps -q --filter "name=^infrastructure_nextcloud[^-cron]" --filter "status=running"
 
 
 ## Обновление Nextcloud
