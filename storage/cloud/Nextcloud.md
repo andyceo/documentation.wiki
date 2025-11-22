@@ -24,7 +24,14 @@
 
         php occ maintenance:repair --include-expensive
 
-- обв
+- обновим схему базы данных, выполнив запрос в базе данных (можно через phpMyAdmin, также см. https://github.com/NethServer/ns8-nextcloud/pull/157)
+
+        SELECT CONCAT('ALTER TABLE `', TABLE_NAME, '` ROW_FORMAT=DYNAMIC;')
+        FROM INFORMATION_SCHEMA.TABLES
+        WHERE TABLE_SCHEMA = 'nextcloud'
+          AND ENGINE = 'InnoDB';
+
+  Этот запрос сгенерирует DDL-выражения для изменения формата строк всех таблиц в базе данных nextcloud, использующих движок InnoDB, на `ROW_FORMAT=DYNAMIC`.
 
 - выключаем режим обслуживания:
 
