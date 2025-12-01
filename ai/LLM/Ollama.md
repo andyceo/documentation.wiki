@@ -56,13 +56,15 @@ Environment="OLLAMA_NUM_PARALLEL=1"
 
 Установка системного промпта: `/set system """PROMPT"""`
 
+Железо + OS: 2080 Ti + 5060 Ti, Debian 13, Nvidia Driver Version: 580.95.05, CUDA Version: 13.0, Xorg reduced from GPUs
+
 
 ### Devstral 1.1 (2507)
 
 Ссылки:
 
-- [Unsloth](hf.co/unsloth/Devstral-Small-2507-GGUF:UD-Q4_K_XL)
-- Рекомендуемые настройки: https://docs.unsloth.ai/basics/tutorials-how-to-fine-tune-and-run-llms/devstral-how-to-run-and-fine-tune#official-recommended-settings
+- [Unsloth model](hf.co/unsloth/Devstral-Small-2507-GGUF:UD-Q4_K_XL)
+- [Unsloth recommended settings](https://docs.unsloth.ai/basics/tutorials-how-to-fine-tune-and-run-llms/devstral-how-to-run-and-fine-tune#official-recommended-settings)
 
 Параметры:
 - `/set parameter repeat_penalty 1`
@@ -70,7 +72,7 @@ Environment="OLLAMA_NUM_PARALLEL=1"
 - `/set parameter top_k 64`
 - `/set parameter top_p 0.95`
 - `/set parameter min_p 0.01`
-- `/set parameter num_ctx 45396`  # q8_0, ollama v0.11.6, 2080Ti + 5060 Ti, Xorg reduced from GPUs (former value 45376)
+- `/set parameter num_ctx 50912`  # q8_0, ollama v0.13, 50914 уже вылазит из GPU (former values: ollama v0.11.11: 45376, ollama pre v0.13: 45395)
 
 
 ### GPT-OSS:20b
@@ -80,14 +82,16 @@ Environment="OLLAMA_NUM_PARALLEL=1"
 
 ### Qwen3-Coder:30A3
 
-- `/set parameter num_ctx 45421`  # q8_0, ollama v0.11.7, 2080Ti + 5060 Ti, Xorg reduced from GPUs
+- `unsloth/qwen3-coder:latest` - имя локальной модели в Ollama с этими настройками
+- `/set parameter num_ctx 143104`  # q8_0, ollama v0.12.11+ (143106 уже выгружает часть весов из GPU), прошлое значение: ollama v0.11.7 45421
 
 
 ### Qwen3:30A3-Thinking
 
 Скачать: `ollama pull hf.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF:UD-Q4_K_XL`
 
-- `/set parameter num_ctx 45718`  # q8_0, ollama v0.11.7, 2080Ti + 5060 Ti, Xorg reduced from GPUs
+- `unsloth/qwen3-thinking:latest` - имя локальной модели в Ollama с этими настройками
+- `/set parameter num_ctx 142336`  # q8_0, ollama v0.12.11 (142336 это ровно 139*1024 токенов, 142338 - вылезает из GPU), прошлое значение: ollama v0.11.7 45718
 
 
 ### Qwen3:32
@@ -99,3 +103,13 @@ Environment="OLLAMA_NUM_PARALLEL=1"
 Скачать: `ollama pull hf.co/unsloth/Qwen3-32B-GGUF:UD-Q3_K_XL`
 
 - `/set parameter num_ctx 20734`  # q8_0, ollama v0.11.7, 2080Ti + 5060 Ti, Xorg reduced from GPUs
+
+
+### Величина контекста моделей
+
+Конфигурация железа: q8_0, ollama v0.12.11, 2080Ti + 5060 Ti, Xorg reduced from GPUs
+
+- Magistral (2509): 45708
+  - [Unsloth model](hf.co/unsloth/Magistral-Small-2509-GGUF:UD-Q4_K_XL)
+  - [Unsloth recommended settings](https://docs.unsloth.ai/models/tutorials-how-to-fine-tune-and-run-llms/magistral-how-to-run-and-fine-tune)
+- GLM-4-32: 22528
