@@ -185,3 +185,22 @@ SSH не умеет напрямую работать с SOCKS-прокси, и 
     ssh-add ~/.ssh/id_rsa
 
 После этого введите пароль от ключа один раз, и дальше можно будет уже не вводить его.
+
+
+## Подключение к устаревшему серверу
+
+Обычно получим следующие ошибки:
+
+- Unable to negotiate with 93.123.180.164 port 20022: no matching key exchange method found. Their offer: diffie-hellman-group14-sha1,diffie-hellman-group1-sha1,kexguess2@matt.ucc.asn.au
+- Unable to negotiate with 93.123.180.164 port 20022: no matching host key type found. Their offer: ssh-rsa,ssh-dss
+
+Решение: разрешить клиенту использовать устаревшие протоколы:
+
+    ssh -oKexAlgorithms=+diffie-hellman-group1-sha1,diffie-hellman-group14-sha1 -oPubkeyAcceptedAlgorithms=+ssh-rsa -oHostKeyAlgorithms=+ssh-rsa remote_user@remote_host
+
+или добавить это в конфиг клиента `~/.ssh/config`:
+
+    Host *
+        KexAlgorithms +diffie-hellman-group1-sha1,diffie-hellman-group14-sha1
+        PubkeyAcceptedAlgorithms +ssh-rsa 
+        HostKeyAlgorithms +ssh-rsa 

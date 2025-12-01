@@ -30,6 +30,10 @@ UID     userid
 - [Docker Hub: andyceo/openldap](https://hub.docker.com/r/andyceo/openldap)
 - [Docker Hub: andyceo/phpldapadmin](https://hub.docker.com/r/andyceo/phpldapadmin)
 
+При создании пользователя, лучше всего скопировать его из существующего и изменить нужные атрибуты. Для пароля использовать `md5`.
+
+В Redmine, чтобы новый пользователь смог залогиниться, нужно включить Автосоздание пользователя. После логина, можно (нужно!) выключить.
+
 
 ## Настройка аутентификации в приложениях с помощью LDAP
 
