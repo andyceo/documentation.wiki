@@ -116,16 +116,3 @@ Pin-Priority: 1002
     NVRM: BAR1 is 0M @ 0x0 (PCI:0000:0b.0)
 
 то в параметры запуска ядра нужно прописать `pci=realloc`, если это не помогло, то `pci=realloc=off`. Это очень распространённая проблема с распределением ресурсов PCI, то есть с размерами окон памяти и областями, которые требуются устройству PCI (BAR). Изначально они назначаются BIOS, но иногда неправильно или несовместимо, поэтому `pci=realloc` позволяет ядру изменять области. [Источник](https://forums.developer.nvidia.com/t/nvrm-this-pci-i-o-region-assigned-to-your-nvidia-device-is-invalid/229899)
-
-
-# AMD GPU
-
-Если при загрузке ядра в логах есть ошибки вида:
-
-    amdgpu: sdma_v3_0: Failed to load firmware polaris10_sdma.bin
-
-то это скорее всего значит что нужно установить пакет `firmware-amd-graphics`:
-
-    sudo apt install firmware-amd-graphics
-
-После этого, видеокарта от AMD должна заработать корректно.
