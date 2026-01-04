@@ -4,14 +4,23 @@ pipx
 Установка свежих Python-приложений в изолированных окружениях.
 
 
-## Установка
+## Установка самого pipx
 
     sudo apt update
     sudo apt install pipx
     pipx ensurepath
     sudo pipx ensurepath --global # optional to allow pipx actions with --global argument
 
-Установка приложений: `pipx install <application>`
+
+## Установка приложений и использование
+
+- установка приложения (Python-пакета): `pipx install <application>`
+- добавить какой-либо пакет в приложение (бывает нужно, если приложение требует дополнительных библиотек для расширенных функций): `pipx inject <package_name> <additional_lib_name> [additional_lib_name_2 ...]`
+
+    пример: `pipx inject yt-dlp cryptodomex` - чтобы позволить `yt-dlp` скачивать HLS-зашифрованный поток
+
+- список установленных приложений: `pipx list`
+- обновление приложений: `pipx upgrade-all`
 
 
 ## Полезные приложения

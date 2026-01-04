@@ -41,6 +41,17 @@ VSCode
 Как установить расширение Pylance (закрытые исходники, доступе только в магазине расширений Microsoft) в VSCodium: https://www.flypenguin.de/2023/02/26/use-vscodium-with-microsofts-proprietary-marketplace/
 
 
+## Очистка кеша
+
+Почему-то кеш находится в конфиге: `~/.config/VSCodium` (Для VSCodium). Кеш расположен в следующих папках:
+
+- `Cache`
+- `CachedData`
+- `CachedExtensionVSIXs`: скачанные расширения
+
+Их можно спокойно удалять (раз в 8 дней / 3 месяца они сами чистятся)
+
+
 ## Полезные расширения (для VSCodium, открытый магазин)
 
 - Better Jinja (samuelcolvin)
