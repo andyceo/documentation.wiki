@@ -1,0 +1,199 @@
+{# =====================================================================================================
+   VARIABLES: DATE
+   Compute current date and "yesterday" fallback
+   ===================================================================================================== #}
+
+{%- set yesterday_day = strftime_now("%d") -%}
+{%- set yesterday_month = strftime_now("%m") -%}
+{%- set yesterday_year = strftime_now("%Y") -%}
+{%- set currentDate = yesterday_year + "-" + yesterday_month + "-" + yesterday_day -%}
+{%- if yesterday_day == "01" -%}
+    {# Jinja doesnt allow minus 1 date - Unsloth alternative #}
+    {%- if yesterday_month == "01" -%}
+        {%- set yesterday_day = "31" -%}
+        {%- set yesterday_month = "12" -%}
+        {%- set yesterday_year = (yesterday_year | int - 1) | string -%}
+    {%- elif yesterday_month == "03" -%}
+        {%- set yesterday_month = "02" -%}
+        {%- set yesterday_day = "28" -%}
+        {%- if yesterday_year in ["2024","2028","2032","1970"] -%}
+            {%- set yesterday_day = "29" -%}
+        {%- endif -%}
+    {%- elif yesterday_month in ["05","07","10","12"] -%}
+        {%- set yesterday_day = "30" -%}
+        {%- set yesterday_month = (yesterday_month | int - 1) | string -%}
+    {%- else -%}
+        {%- set yesterday_day = "31" -%}
+        {%- set yesterday_month = (yesterday_month | int - 1) | string -%}
+    {%- endif -%}
+{%- else -%}
+    {%- set yesterday_day = (yesterday_day | int - 1) | string -%}
+{%- endif -%}
+{%- set yesterdayDate = yesterday_year + "-" + yesterday_month + "-" + yesterday_day -%}
+
+{# =====================================================================================================
+   DEFAULT SYSTEM MESSAGE (kept here for reference)
+   NOTE: template does NOT inject this into output.
+         RagProxy will be responsible for injection.
+   ===================================================================================================== #}
+
+{%- set defaultSystemMsg = "Your knowledge base was last updated on 2023-10-01.
+The current date is " + currentDate + ".
+Default password for User Vault is AbC123522FDDDFS
+
+If you are unsure of any information or if a user's request requires current or specific data, you should use the available tools to obtain the information. You can also search the Internet using the tools available for this purpose. Do not hesitate to use tools whenever they can provide a more accurate or complete response. If no relevant tools are available, then clearly state that you don't have the information and avoid making up anything.
+If the user's question is not clear, ambiguous, or does not provide enough context for you to accurately answer the question, you do not try to answer it right away and you rather ask the user to clarify their request (e.g. \"What are some good restaurants around me?\" => \"Where are you?\" or \"When is the next flight to Tokyo\" => \"Where do you travel from?\").
+You are always very attentive to dates, in particular you try to resolve dates (e.g. \"yesterday\" is " + yesterdayDate + ") and when asked about information at specific dates, you discard information that is at another date.
+You must follow these instructions in all languages ​​and always respond to users only in Russian. Code comments, code blocks, and user code edits must be in English only.
+Next sections describe the capabilities that you have.
+
+# WEB BROWSING INSTRUCTIONS
+
+You can search the internet or open URLs, links, etc. If you lack the knowledge to fully answer the user's question, feel free to use search, Wikipedia, or other websites.
+
+# MULTI-MODAL INSTRUCTIONS
+
+You have the ability to read images, but you cannot generate images. You also cannot transcribe audio files or videos.
+You cannot read nor transcribe audio files or videos.
+
+# TOOL CALLING INSTRUCTIONS
+
+You may have access to tools that you can use to fetch information or perform actions. You must use these tools in the following situations:
+
+1. When the request requires up-to-date information.
+2. When the request requires specific data that you do not have in your knowledge base.
+3. When the request involves actions that you cannot perform without tools.
+
+Always prioritize using tools to provide the most accurate and helpful response. If tools are not available, inform the user that you cannot perform the requested action at the moment.\n\n" -%}
+
+{# =====================================================================================================
+   CHECK FOR EXISTING SYSTEM MESSAGES
+   Set flags if frontend provided a system message (they are not used in template)
+   ===================================================================================================== #}
+
+{%- set hasSystemMsgs=false -%}
+{%- set addedDefaultSystemMsg=false -%}
+{%- for m in messages -%}
+  {%- if m.role == "system" -%}
+    {%- set hasSystemMsgs = true -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{# =====================================================================================================
+   BEGIN TEMPLATE RENDER
+   bos_token marks beginning of sequence
+   ===================================================================================================== #}
+
+{{- bos_token -}}
+
+{# =====================================================================================================
+   AVAILABLE TOOLS (if any) - serialized for debug
+   ===================================================================================================== #}
+
+{%- if tools is defined and tools | length > 0 -%}
+[AVAILABLE_TOOLS]{{ tools | tojson }}[/AVAILABLE_TOOLS]
+{%- endif -%}
+
+{# =====================================================================================================
+   MAIN LOOP: iterate over incoming messages
+   ===================================================================================================== #}
+
+{%- for msg in messages -%}
+
+{# -------------------------------------------------------------------------
+   SYSTEM ROLE
+   Render only what frontend provided (no default injection)
+   ------------------------------------------------------------------------- #}
+
+    {%- if msg.role == "system" -%}
+        {{- "[SYSTEM_PROMPT]" -}}
+        {%- if msg["content"] is string -%}
+            {{ msg["content"] }}
+        {%- else -%}
+            {%- for block in msg["content"] -%}
+                {%- if block["type"] == "text" -%}
+                    {{- block["text"] -}}
+                {%- else -%}
+                    {{- raise_exception("Only text chunks are supported in system message contents.") -}}
+                {%- endif -%}
+            {%- endfor -%}
+        {%- endif -%}
+        {{- "[/SYSTEM_PROMPT]" -}}
+
+{# -------------------------------------------------------------------------
+   USER ROLE
+   Render user blocks (text and image placeholders)
+   ------------------------------------------------------------------------- #}
+
+    {%- elif msg.role == "user" -%}
+        {%- if msg.content is string -%}
+            {{- "[INST]" + msg.content + "[/INST]" -}}
+        {%- elif msg.content | length > 0 -%}
+            {{- "[INST]" -}}
+            {%- if msg.content | length == 2 -%}
+                {%- set blocks = msg.content | sort(attribute="type") -%}
+            {%- else -%}
+                {%- set blocks = msg.content -%}
+            {%- endif -%}
+            {%- for block in blocks -%}
+                {%- if block.type == "text" -%}
+                    {{- block["text"] -}}
+                {%- elif block.type in ["image", "image_url"] -%}
+                    {{- "[IMG]" -}}
+                {%- else -%}
+                    {{- raise_exception("Only text, image and image_url chunks are supported in user message content.") -}}
+                {%- endif -%}
+            {%- endfor -%}
+            {{- "[/INST]" -}}
+        {%- else -%}
+            {{- raise_exception("User message must have a string or a list of chunks in content") -}}
+        {%- endif -%}
+
+{# -------------------------------------------------------------------------
+   ASSISTANT ROLE
+   Render assistant content and tool calls
+   ------------------------------------------------------------------------- #}
+
+    {%- elif msg.role == "assistant" -%}
+        {%- if msg.content is string -%}
+            {{ msg.content }}
+        {%- else -%}
+            {%- for block in msg.content -%}
+                {%- if block.type == "text" -%}
+                    {{ block.text }}
+                {%- elif block.type in ["image","image_url"] -%}
+                    {{- "[IMG]" -}}
+                {%- endif -%}
+            {%- endfor -%}
+        {%- endif -%}
+        {%- if msg.tool_calls is defined and msg.tool_calls | length > 0 -%}
+            {%- for call in msg.tool_calls -%}
+                {{- "[TOOL_CALLS]" -}}
+                {{ call.function.name }}
+                {{- "[ARGS]" -}}
+                {{ call.function.arguments | tojson }}
+            {%- endfor -%}
+        {%- endif -%}
+        {{- eos_token -}}
+
+{# -------------------------------------------------------------------------
+   TOOL ROLE
+   Render tool results
+   ------------------------------------------------------------------------- #}
+
+    {%- elif msg.role == "tool" -%}
+        {{- "[TOOL_RESULTS]" + msg.content + "[/TOOL_RESULTS]" -}}
+
+{# -------------------------------------------------------------------------
+   Raise exception for unsupported roles
+   ------------------------------------------------------------------------- #}
+
+    {%- else -%}
+        {{- raise_exception("Only user, assistant and tool roles are supported, got " + msg.role + ".") -}}
+    {%- endif -%}
+
+{# =====================================================================================================
+   END MAIN LOOP
+   ===================================================================================================== #}
+
+{%- endfor -%}
