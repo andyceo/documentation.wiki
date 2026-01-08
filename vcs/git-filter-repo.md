@@ -3,6 +3,8 @@ git-filter-repo
 
 С помощью этой утилиты можно вытащить в отдельный репозиторой папку из исходного репозитория, с историей.
 
+Репозиторий проекта: [git-filter-repo](https://github.com/newren/git-filter-repo)
+
 - установка:
 
       pip install git-filter-repo
