@@ -179,10 +179,11 @@ Always prioritize using tools to provide the most accurate and helpful response.
 {# -------------------------------------------------------------------------
    TOOL ROLE
    Render tool results
+   NOTE: here is andyceo's fixes in: {{- "[TOOL_RESULTS]" + msg.content|string + "[/TOOL_RESULTS]" }}
    ------------------------------------------------------------------------- #}
 
     {%- elif msg.role == "tool" -%}
-        {{- "[TOOL_RESULTS]" + msg.content + "[/TOOL_RESULTS]" -}}
+        {{- "[TOOL_RESULTS]" + msg.content|string + "[/TOOL_RESULTS]" }}
 
 {# -------------------------------------------------------------------------
    Raise exception for unsupported roles
