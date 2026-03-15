@@ -1,13 +1,17 @@
 Nvidia
 ======
 
-## Установка проприетарных драйверов Nvidia
+## Установка проприетарных драйверов Nvidia на Debian
 
 Основной источник: https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/index.html#debian-installation
 
 Инструкция и пояснения от Debian: https://wiki.debian.org/NvidiaGraphicsDrivers
 
-Установить `gcc`: `sudo apt isntall gcc`
+Для компиляции драйвера, надо установить заголовки Linux и компилятор `gcc`:
+
+    sudo apt install gcc linux-headers-amd64
+
+Если ядро Linux ставилось из бэкпортов, то и заголовки `linux-headers-amd64` тоже надо поставить из бэкпортов.
 
 Загрузить ключ в `/etc/apt/keyrings/` (ключ не должен хранится в `/etc/apt/trusted.gpg.d`, потому что ключи оттуда используются для любых репозиториев, у которых не указан `signed-by`):
 
@@ -40,6 +44,31 @@ Nvidia
     nvidia-smi
 
 Удалить драйвера можно командой: `sudo apt-get remove --purge nvidia-*`
+
+После можно установить CUDA Toolkit:
+
+     sudo apt install cuda-toolkit --no-install-recommends
+
+!Внимание! Не путать с пакетом `nvidia-cuda-toolkit`, который будет установлен из репозиториев Debian и потянет за собой установку драйверов из репозиториев Debian!
+
+
+## Установка проприетарных драйверов Nvidia на Ubuntu 24.04
+
+Можно установить утилиту `ubuntu-drivers`, чтобы удобно просмотреть доступные драйвера: 
+
+    sudo apt install ubuntu-drivers-common
+
+Посмотреть, какие драйвера доступны: `sudo ubuntu-drivers list`
+
+Установить с помощью этой утилиты можно, но она обычно выбирает не самый свежий драйвер: `sudo ubuntu-drivers install`
+
+Надо выбрать лучший для себя драйвер, и поставить только серверный пакет, чтобы не ставились всякие интеграции с X Server: `sudo apt install nvidia-driver-580-server`.
+
+Эта команда, если включена UEFI-загрузка и Secure Boot, потребует обновить MOK-ключ прошивки UEFI при перезагрузке. Если при перезагрузке, ключ не обновили (Enroll key), то драйвер не загрузится и в следующую перезагрузку окно смены ключа MOK не будет показано. Чтобы снова показать это окно при перезагрузке, выполнить: `sudo mokutil --import /var/lib/shim-signed/mok/MOK.der`. При перезагрузке: выбрать enroll, выбрать ключ, ввести пароль, который ввели при установке пакета (https://askubuntu.com/questions/1122855/mok-manager-nvidia-driver-issue-after-cuda-install).
+
+Установка CUDA: `sudo apt install nvidia-cuda-toolkit --no-install-recommends`. Без `--no-install-recommends`, установит 7 Gb пакетов!
+
+После этого, и перезагрузки и обновления MOK-ключа, можно компилировать программы с CUDA.
 
 
 ## Фиксирование определенной версии драйвера NVIDIA

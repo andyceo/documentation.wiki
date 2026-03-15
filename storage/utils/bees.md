@@ -34,7 +34,9 @@ bees
     cd /tmp
     git clone https://github.com/Zygo/bees
     cd bees
-    make
+    make -j $(($(nproc) / 2))
+
+Для пересборки, может понадобиться запустить `make clean` перед `make`.
 
 Собранную утилиту после успешной сборки можно найти в `bin/bees`.
 
