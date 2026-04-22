@@ -5,6 +5,7 @@ LLM (Large Language Models)
 
 Программы, позволяющие хостить LLM (производить инференс):
 
+- [llama.cpp](llama.cpp)
 - [Ollama](Ollama)
 - [MLC LLM](https://llm.mlc.ai/) ([Github](https://github.com/mlc-ai/mlc-llm))
 
