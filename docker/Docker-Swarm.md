@@ -39,13 +39,17 @@
 
 ## Разворачиваем Docker Swarm
 
-### Инициализация первого менеджера
+- инициализация первого менеджера
 
-    docker swarm init --advertise-addr [advertise ip]:2377
+      docker swarm init --advertise-addr [advertise ip]:2377
 
-### Присоединение воркеров
+- узнать токен для присоединения к кластеру в качестве менеджера/воркера (выполнить на любой ноде-менеджере)
 
-    docker swarm join --token [token] [manager ip]:[manager port]
+      docker swarm join-token manager|worker
+
+- присоединение воркеров
+
+      docker swarm join --token [token] [manager ip]:[manager port]
 
 ### Полезные команды
 

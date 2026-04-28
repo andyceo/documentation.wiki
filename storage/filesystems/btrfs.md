@@ -3,15 +3,59 @@
 
 ## Устройство BTRFS и некоторая терминология
 
-    sda1     sda2     sd..    sdn      <-- block devices (aka "Devices" in BTRFS terms) 
+    sda1     sda2     sd..    sdn      <-- block devices (aka "Devices" in BTRFS terms)
      |        |        |       |
      +--logical address space--+
      |        |        |       |
      +--metadata and extents---+
      |        |        |       |
-    @root   @usr     @home    @var     <-- subvolumes (root elements of filesystem, entry points) 
+    @root   @usr     @home    @var     <-- subvolumes (root elements of filesystem, entry points)
      |        |        |       |
      +----files and folders----+
+
+
+### Устройства
+
+Это блочные устройства, на которых живет BTRFS. Она одновременно может жить сразу на нескольких.
+
+- показать все файловые системы BTRFS и устройства: 
+
+      sudo btrfs filesystem show
+
+- показать все устройства на файловой системе BTRFS, примонтированной в `/`:
+
+      sudo btrfs device stats /
+
+- добавить устройство `/dev/sda2` к файловой системе BTRFS, примонтированной в `/`:
+
+      sudo btrfs device add /dev/sda2 /
+
+- после добавления нового устройства, можно конвертировать метаданные в формат RAID1 (был DUP), разместив вторую копию метаданных на новом устройстве:
+
+      sudo btrfs balance start -mconvert=raid1,soft --background /
+
+  -m: Tells Btrfs to only balance metadata block groups.
+  convert=raid1: Converts metadata to RAID1, creating a mirrored copy on the new drive.
+  ,soft: Highly recommended. This skips chunks that are already in the target profile (RAID1), which makes the process much faster and prevents unnecessary re-writing. 
+
+- чтобы также конвертировать данные в RAID1 (а не только метаданные), выполнить:
+
+      sudo btrfs balance start -dconvert=raid1,soft --background /
+
+      sudo btrfs balance start -dconvert=raid1,soft,limit=5 --background /
+
+- чтобы удалить BTRFS с устройства: 
+
+      sudo btrfs device remove /dev/sda2 --background /
+
+- если перед этим был RAID1 для метаданных или данных, сначала надо сконвертировать их обратно в DUP:
+
+      sudo btrfs balance start -mconvert=dup --background /
+
+- данные тоже сконвертировать обратно в single:
+
+      sudo btrfs balance start -dconvert=single --background /
+
 
 
 ### Субвольюмы
@@ -127,6 +171,8 @@
 
 
 ## Ошибки и решения
+
+Если работая, вы получаете сообщения о том, что места на диске не хватает, но при этом команда `btrfs ` показывает, что место есть - то может быть, место кончилось для метаданных и новое место для метаданных не может быть выделено. Тогда надо освободить немного места (удалив некоторые ненужные файлы/программы) и сделать rebalance для файловой системы.
 
 Часто встречается ошибка `BTRFS: could not find root 8` (Ubuntu 16.04). Можно попробовать такое решение:
 
