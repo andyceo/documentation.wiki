@@ -1,3 +1,6 @@
+Nextcloud
+=========
+
 ## Зайти в контейнер Nextcloud для последующего выполнения команд внутри
 
     sudo docker container exec -ti --user www-data:www-data $(sudo docker ps -q --filter "name=^infrastructure_nextcloud[^-cron]" --filter "status=running") bash -il
@@ -74,11 +77,11 @@
 - https://docs.nextcloud.com/server/13/admin_manual/configuration_server/server_tuning.html
 
 
-## Установка клиента Nextcloud на компьютер с Ubuntu
+## Установка клиента Nextcloud на desktop-компьютер (Debian/Ubuntu)
 
 ### Установка через обычные пакеты (предпочитаемый способ)
 
-Этот метод работает начиная с **Ubuntu Focal 20.04**, **Debian 12**:
+Этот метод работает начиная с **Debian 12-13**, **Ubuntu Focal 20.04**:
 
 	sudo apt install nextcloud-desktop
 

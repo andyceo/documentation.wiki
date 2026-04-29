@@ -25,6 +25,12 @@ Help -> Edit Custom VM Options
 Добавить строку `-Dperformance.watcher.unresponsive.interval.ms=0`
 
 
+## Настройка редактора
+
+Editor -> General -> On Save
+Editor -> General -> Appearance
+
+
 ## Интеграция с менеджером задач (Issue Tracker)
 
 Нужен включенный плагин: Task Management.

@@ -1,3 +1,29 @@
+## Установка на Debian 13
+
+      sudo apt install nodejs npm
+
+Проверка:
+
+      npm root -g
+      npm list -g --depth=0
+
+Настроить, чтобы `npm` для глобальных пакетов использовал локальную папку пользователя (из [документации Arch Linux](https://wiki.archlinux.org/title/Node.js#Managing_packages_with_npm)):
+
+      npm config set prefix '~/.local'
+
+Настроить SOCK5-прокси:
+
+      npm config get proxy
+      npm config get https-proxy
+
+      npm config set proxy socks5h://127.0.0.1:4444
+      npm config set https-proxy socks5h://127.0.0.1:4444
+
+Разовое указание прокси:
+
+      npm install -g cline --proxy=http://user:pass@addr:port --https-proxy=http://user:pass@addr:port
+
+
 ## Установка
 
 **Протестировано на Ubuntu 22.04**

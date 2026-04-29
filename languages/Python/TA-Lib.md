@@ -30,11 +30,26 @@ TA-Lib широко используется разработчиками тор
     tar -xzf ta-lib-0.4.0-src.tar.gz
     cd ta-lib/
 
-Теперь скомпилируем библиотеку из исходников:
- 
-    sudo ./configure  # or `./configure --prefix=/usr` if you want to install it to `/usr` instead of `/usr/local` 
-    sudo make
-    sudo make install
+Теперь скомпилируем библиотеку из исходников. Сначала установим инструменты для сборки:
+
+    sudo apt-get install automake libtool
+    chmod +x autogen.sh
+    ./autogen.sh
+
+Теперь, запустим скрипт конфигурации сборки `./configure` и пропишем нужную папку (префикс) для установки:
+
+- `--prefix=/usr/local`: место установки по умолчанию
+- `--prefix=/usr`: if you want to install it to `/usr` instead of `/usr/local`
+- `--prefix=/home/<USER>/.local`: для локальной установки в папку пользователя `<USER>`
+
+Запустите:
+
+    ./configure  # or `./configure --prefix=<YOUR-PREFIX>`
+    make
+
+Установим в систему. В зависимости от выбранного места установки, может потребоваться `sudo`:
+
+    make install  # or sudo make install
 
 Последние команда изменят файловую структуру следующим образом:
 
