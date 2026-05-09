@@ -57,7 +57,6 @@
       sudo btrfs balance start -dconvert=single --background /
 
 
-
 ### Субвольюмы
 
 В BTRFS нет томов, аналогичных томам в LVM. Есть `subvolume`. Это не блочное устройство и не может трактоваться так. Субвольюм гораздо ближе к понятию директория, чем к LVM-тому.
@@ -188,8 +187,46 @@
 - `btdu`: как `ncdu`, только для BTRFS. (В Arch Linux только в AUR)
 
 
+## Периодическое обслуживание
+
+В Debian/Ubuntu есть пакет `btrfsmaintenance`, который представляет из себя набор скриптов, написанных одним из авторов Btrfs, которые могут осуществлять периодические проверки файловой системы и ее обслуживание. Всего есть 4 вида периодических работ: `defrag`, `balance`, `scrub`, `trim`.
+
+ВАЖНО! Просто поставить пакет мало, нужно настроить расписание и включить сервисы `systemd` самостоятельно. Вот краткая инструкция, как это сделать:
+
+- установить пакет:
+
+      sudo apt install btrfsmaintenance
+
+- настроить расписание так, как нужно в файле `/etc/default/btrfsmaintenance`. Рекомендуется:
+
+      BTRFS_DEFRAG_PERIOD="none"
+      BTRFS_BALANCE_PERIOD="none"
+      BTRFS_SCRUB_PERIOD="weekly"
+      BTRFS_TRIM_PERIOD="weekly"
+
+  то есть дефрагментация и ребалансинг - отключены, `scrub` и `trim` выполняются раз в неделю. `trim` нужен только для ssd-дисков
+
+- запустить (разово) сервис, который читает конфиг и проставляет нужные скрипты в расписание, с указанной периодичностью:
+
+      sudo systemctl restart btrfsmaintenance-refresh
+
+- включить сервис-наблюдатель, который будет следить за конфигом и обновлять расписание проверок, если оно изменится:
+
+      sudo systemctl enable --now btrfsmaintenance-refresh.path
+
+- можно включить таймеры вручную:
+
+      sudo systemctl enable --now btrfs-scrub.timer
+
+- проверить, что необходимые таймеры запустились:
+
+      sudo systemctl list-timers "btrfs*"
+
+
 ## Ссылки
 
+- [Official docpage](https://btrfs.readthedocs.io/en/latest/Introduction.html)
+- [Sysadmin Guide (OBSOLETE)](https://archive.kernel.org/oldwiki/btrfs.wiki.kernel.org/index.php/SysadminGuide.html)
 - http://www.bog.pp.ru/work/btrfs.html
 - [BTRFS для самых маленьких](https://habr.com/ru/companies/veeam/articles/458250/)
 - [Btrfs Snapshot Disk Usage Analyzer (btsdu)](https://github.com/rkapl/btsdu)
