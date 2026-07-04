@@ -1,7 +1,7 @@
 coindicator
 ===========
 
-## Установка в виртуальном окружении на Debian
+## Установка в виртуальном окружении на Debian 13
 
 Сначала выкачать исходники:
 
@@ -11,12 +11,12 @@ coindicator
 Потом завести виртуальное окружение и активировать его:
 
     cd ~/Projects coindicator
-    python3 -m venv venv
-    source venv/bin/activate
+    python3 -m venv .venv
+    source .venv/bin/activate
 
 После этого установим системные пакеты, от которых будет зависеть это приложение:
 
-    sudo apt install libcairo2-dev libgirepository1.0-dev gir1.2-ayatanaappindicator3-0.1
+    sudo apt install libcairo2-dev libgirepository-1.0-dev gir1.2-ayatanaappindicator3-0.1 python3-dev
 
 Затем установим все нужные пакеты Python:
 

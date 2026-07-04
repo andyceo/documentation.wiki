@@ -25,10 +25,16 @@ Help -> Edit Custom VM Options
 Добавить строку `-Dperformance.watcher.unresponsive.interval.ms=0`
 
 
-## Настройка редактора
+## Настройка редактора: `Settings -> Editor`
 
-Editor -> General -> On Save
-Editor -> General -> Appearance
+- `General`:
+  - On Save: настроить удаление пробелов при сохранении и создание новой пустой строки в файлах
+  - Soft Wraps: Soft-wrap this files: *перечислить для каких типов файлов перенос включен*
+- `General -> Appearance`:
+  - smooth caret blinking
+  - full height caret
+- `File Types`:
+  - register `*.html.j2` extension as HTML file type
 
 
 ## Интеграция с менеджером задач (Issue Tracker)

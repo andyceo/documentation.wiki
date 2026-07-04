@@ -1,8 +1,11 @@
+MySQL
+=====
+
 ## Установка mysql
 
     sudo aptitude install mysql-server mysql-client
-   
-    
+
+
 ## Установка из Docker-образа
 
 Можно установить из официального образа [mysql](https://hub.docker.com/_/mysql/), и с помощью Ansible-роли [andyceo.docker](https://galaxy.ansible.com/andyceo/docker/): [Ansible Docker config](https://github.com/andyceo/ansible-role-docker/blob/master/defaults/example_containers.yml).
