@@ -1,7 +1,7 @@
 Rust
 ====
 
-Установка в Debian 12:
+Установка в Debian 12+:
 
     sudo apt install cargo  # пакетный менеджер
 
