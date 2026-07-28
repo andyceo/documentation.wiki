@@ -94,6 +94,7 @@
 ## Установка основных приложений (из репозиториев + flatpak)
 
 - По желанию: установка свежего ядра Linux из репозитория `backports` (этот репозиторий должен быть включен): `sudo apt install -t bookworm-backports linux-image-amd64`
+- По желанию: установка свежих драйверов Vulkan из репозитория `backports` (этот репозиторий должен быть включен): `sudo apt install -t bookworm-backports mesa-vulkan-drivers`
 - Установка `net-tools` (чтобы установить `netstat`, его современная замена `ss` уже должна быть установлена): `sudo apt install net-tools`
 - Установка базовых пакетов для Python: `sudo apt install python-is-python3 python3.11-venv`
 - Установка pipx для нормальной современной установки полезных приложений Python (вместо `pip`): `sudo apt install pipx`. Прописать директорию с бинарниками от pipx в `PATH`: `pipx ensurepath`
@@ -134,7 +135,27 @@
 - [Installing Debian with BTRFS, Snapper backups and GRUB-BTRFS](https://medium.com/@inatagan/installing-debian-with-btrfs-snapper-backups-and-grub-btrfs-27212644175f)
 
 
-## Обновление Debian 12 Bookworm -> 13 Trixie
+## Обновление Debian
+
+В общем случае, просто меняешь старое имя релиза в apt-репозитории на новое и делаешь `sudo apt full-upgrade`.
+
+Также смотри:
+
+- https://wiki.debian.org/DebianUpgrade
+- https://www.debian.org/releases/trixie/release-notes/upgrading.en.html - для Debian 13 Trixie, поправить `trixie` на другое имя релиза
+- https://www.debian.org/releases/trixie/release-notes/issues.en.html - аналогично
+
+Подробная инструкция:
+
+- `sudo apt update`
+- `sudo apt upgrade`
+- смена имени релиза в репозитории (можно поставить stable - тогда не надо будет менять вручную самому)
+- `sudo apt update` (снова)
+- `sudo apt full-upgrade`
+- `sudo reboot`
+
+
+### Обновление Debian 12 Bookworm -> 13 Trixie
 
 - ВАЖНО! Удостовериться, что EFI-раздел подключен в `/boot/efi`, иначе обновления пакета `grub-efi-amd64` не смогут обновить загрузчик 
 
