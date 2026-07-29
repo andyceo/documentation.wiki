@@ -99,3 +99,8 @@ Nextcloud
 
     sudo apt install snapd
     sudo snap install nextcloud-client
+
+
+## Полезные команды
+
+- `occ security:bruteforce:reset <ваш_IP_адрес>` - сбросить bruteforce-защиту, если сработала (QOwnNotes грешил этим)
