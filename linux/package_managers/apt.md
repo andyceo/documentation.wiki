@@ -168,3 +168,22 @@ apt
                 echo sudo apt-add-repository ppa:$USER/$PPA
             done
         done
+
+## extrepo
+
+Если вам нужны новейшие драйверы, вы всегда можете использовать extrepo, это самый простой способ загрузки и обновления таких пакетов.
+https://manpages.debian.org/trixie/extrepo/extrepo.1p.en.html
+В основном для NVIDIA нужно выполнить sudo extrepo install nvidia-cuda, затем sudo apt update & sudo apt upgrade, и после этого sudo apt install nvidia-open.
+Также стоит использовать nala в качестве менеджера пакетов, он намного лучше apt.
+
+Репозиторий CUDA:
+
+    Установите extrepo: sudo apt install extrepo
+    Включите репозиторий: sudo extrepo enable nvidia-cuda
+    Установите драйвер: sudo apt update && sudo apt install -y linux-headers-amd64 nvidia-open (или nvidia-driver, если у вас карта старше серии 16XX)
+
+
+nala
+====
+
+Альтернативный пакетный менеджер, который использует `apt` под капотом.

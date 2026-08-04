@@ -1,7 +1,25 @@
 Nvidia
 ======
 
-## Установка проприетарных драйверов Nvidia на Debian
+## Установка проприетарных драйверов Nvidia на Debian 13
+
+- установить заголовки ядра, инструменты сборки и dkms: `sudo apt install linux-headers-$(uname -r) build-essential dkms`
+- добавить ключ для репозитория: `curl -fsSL https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/8793F200.pub | sudo tee /etc/apt/keyrings/nvidia-8793F200.pub > /dev/null`
+- добавить сам репозиторий: `cat /etc/apt/sources.list.d/nvidia.sources`:
+
+      Architectures: amd64
+      Types: deb
+      Suites: /
+      URIs: https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64
+      Signed-By: /etc/apt/keyrings/nvidia-8793F200.pub
+
+- обновить пакеты: `sudo apt update && sudo apt upgrade`
+- установить драйверы: `sudo apt install nvidia-open`
+- установить CUDA-toolkit (опционально): `sudo apt install cuda-toolkit`. Можно добавить флаг `--no-install-recommends`
+- перезагрузиться
+
+
+## Установка проприетарных драйверов Nvidia на Debian 12
 
 Основной источник: https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/index.html#debian-installation
 

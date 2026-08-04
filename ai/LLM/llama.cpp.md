@@ -43,10 +43,20 @@ llama.cpp
 
 ### Компиляция
 
+Конфигурация для Debian 13, свежие актуальные драйвера Nvidia + старая AMD карта (Vulkan):
+
+    cmake -B build -DGGML_CUDA=ON -DGGML_VULKAN=ON -DLLAMA_BUILD_BORINGSSL=OFF -DLLAMA_BUILD_LIBRESSL=OFF -DLLAMA_CURL=OFF -DLLAMA_OPENSSL=ON -DGGML_RPC=ON -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc
+
+Конфигурация для компиляции на устаревшей системе, и без сборки фронтенда:
+
+Для CUDA 12.9, возможно, придется пропатчить: https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md#cuda (также нужно будет пропатчить и в строках 5978–6010, что не указано в данной инструкции)
+
+    cmake -B build -DGGML_CUDA=ON -DGGML_VULKAN=OFF -DLLAMA_BUILD_BORINGSSL=OFF -DLLAMA_BUILD_LIBRESSL=OFF -DLLAMA_CURL=OFF -DLLAMA_OPENSSL=ON -DGGML_RPC=ON -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc
+
 ```bash
 git clone https://github.com/ggml-org/llama.cpp
 cd llama.cpp
-cmake -B build -DGGML_CUDA=ON -DGGML_VULKAN=ON -DLLAMA_BUILD_BORINGSSL=OFF -DLLAMA_BUILD_LIBRESSL=OFF -DLLAMA_CURL=OFF -DLLAMA_OPENSSL=ON -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc
+cmake -B build -DGGML_CUDA=ON -DGGML_VULKAN=ON -DLLAMA_BUILD_BORINGSSL=OFF -DLLAMA_BUILD_LIBRESSL=OFF -DLLAMA_CURL=OFF -DLLAMA_OPENSSL=ON -DGGML_RPC=ON -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc
 cmake --build build --config Release --parallel $(($(nproc) / 2))
 ```
 

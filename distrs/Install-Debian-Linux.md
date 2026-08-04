@@ -1,14 +1,14 @@
 Установка Debian Linux
 ======================
 
-Актуальная версия: **[debian-12.1.0-amd64-netinst.iso](https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-12.1.0-amd64-netinst.iso)** (SHA-256: `9f181ae12b25840a508786b1756c6352a0e58484998669288c4eec2ab16b8559`)
+Актуальная версия: **[debian-13.6.0-amd64-netinst.iso](https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.6.0-amd64-netinst.iso)** (SHA-256: `65273beed27b2df543b68b65630ba525cfbad8df2b12035732b2dff87d6664e7`)
 
 
-## Установка Debian 12 (**Advanced Options/Expert Install**)
+## Установка Debian 13 (**Advanced Options/Expert Install**)
 
 - Скачать установочный образ и записать его на флешку:
 
-        cp debian-12.1.0-amd64-netinst.iso /dev/sdX
+        cp debian-13.6.0-amd64-netinst.iso /dev/sdX
 
 - Загрузиться с флешки и выбрать пункт меню **Advanced Options/Expert Install**
 - Попадаем в **Debian installer main menu**. Идем по нему сверху вниз, меню может обновится после выбора некоторых пунктов, например, оно обновится при выборе **Load installer components**
